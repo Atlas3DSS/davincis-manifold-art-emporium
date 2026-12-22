@@ -27,6 +27,14 @@ from typing import Any, Dict, Tuple
 import numpy as np
 
 from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_audio_handoff, dicke_fuse_hf_visual
+from davincis_sound_deck.babel_fish_deck import (
+    CONSENTED_VOICES,
+    LANGUAGE_CHARTS,
+    PROSODY_SCAFFOLDS,
+    render_audiobook_dialogue,
+    render_babel_fish_utterance,
+)
+from davincis_sound_deck.foveal_fusion_gauge import fuse_with_foveal_gauge
 from davincis_sound_deck.orchestral_manifold import (
     SR,
     NoteEvent,
@@ -320,6 +328,74 @@ class DaVinci_SoundDeck_FullSymphony_Node:
         return ({"waveform": mix[None, None, :], "sample_rate": SR}, json.dumps(meta))
 
 
+class DaVinci_FovealCollision_FusionGauge_Node:
+    """Scores and fuses two audio sources via the Low-Rank Perceptual Fovea & Plomp-Levelt Nogood Gauge."""
+    CATEGORY = "DaVinci Manifold Emporium/Sound Deck"
+    RETURN_TYPES = ("AUDIO", "STRING")
+    RETURN_NAMES = ("fused_audio", "foveal_gauge_json")
+    FUNCTION = "execute"
+
+    @classmethod
+    def INPUT_TYPES(cls) -> Dict[str, Any]:
+        return {
+            "required": {
+                "audio_a": ("AUDIO",),
+                "audio_b": ("AUDIO",),
+                "fusion_alpha": ("FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.05}),
+            }
+        }
+
+    def execute(self, audio_a: Dict[str, Any], audio_b: Dict[str, Any], fusion_alpha: float = 0.5):
+        wa = np.asarray(audio_a["waveform"]).reshape(-1)
+        wb = np.asarray(audio_b["waveform"]).reshape(-1)
+        out, meta = fuse_with_foveal_gauge(wa, wb, fusion_alpha=fusion_alpha, sr=SR)
+        return ({"waveform": out[None, None, :], "sample_rate": SR}, json.dumps(meta))
+
+
+class DaVinci_BabelFish_AudiobookDeck_Node:
+    """Consented-Voice Audiobook & Cross-Lingual Babel Fish Prosody Deck (zero unauthorized voice cloning)."""
+    CATEGORY = "DaVinci Manifold Emporium/Sound Deck"
+    RETURN_TYPES = ("AUDIO", "STRING")
+    RETURN_NAMES = ("speech_audio", "telemetry_json")
+    FUNCTION = "execute"
+
+    @classmethod
+    def INPUT_TYPES(cls) -> Dict[str, Any]:
+        return {
+            "required": {
+                "mode": (["utterance", "dialogue"], {"default": "utterance"}),
+                "voice_id": (list(CONSENTED_VOICES.keys()), {"default": "narrator_warm_baritone"}),
+                "language": (list(LANGUAGE_CHARTS.keys()), {"default": "english"}),
+                "scaffold_id": (list(PROSODY_SCAFFOLDS.keys()), {"default": "florence_discovery"}),
+                "dicke_direction": ("FLOAT", {"default": 0.35, "min": -1.0, "max": 1.0, "step": 0.05}),
+                "diphthong_bolt": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05}),
+            }
+        }
+
+    def execute(
+        self,
+        mode: str = "utterance",
+        voice_id: str = "narrator_warm_baritone",
+        language: str = "english",
+        scaffold_id: str = "florence_discovery",
+        dicke_direction: float = 0.35,
+        diphthong_bolt: float = 1.0,
+    ):
+        if mode == "dialogue":
+            wav, meta = render_audiobook_dialogue(
+                language=language, voice_a=voice_id, dicke_direction=dicke_direction, diphthong_bolt=diphthong_bolt
+            )
+        else:
+            wav, meta = render_babel_fish_utterance(
+                voice_id=voice_id,
+                language=language,
+                scaffold_id=scaffold_id,
+                dicke_direction=dicke_direction,
+                diphthong_bolt=diphthong_bolt,
+            )
+        return ({"waveform": wav[None, None, :], "sample_rate": SR}, json.dumps(meta))
+
+
 NODE_CLASS_MAPPINGS = {
     "DaVinci_Framer4Mat_OpticalBlend_Node": DaVinci_Framer4Mat_OpticalBlend_Node,
     "DaVinci_KubelkaMunk_PigmentMix_Node": DaVinci_KubelkaMunk_PigmentMix_Node,
@@ -329,6 +405,8 @@ NODE_CLASS_MAPPINGS = {
     "DaVinci_SoundDeck_OrchestralVoice_Node": DaVinci_SoundDeck_OrchestralVoice_Node,
     "DaVinci_SoundDeck_PercussionWrap_Node": DaVinci_SoundDeck_PercussionWrap_Node,
     "DaVinci_SoundDeck_FullSymphony_Node": DaVinci_SoundDeck_FullSymphony_Node,
+    "DaVinci_FovealCollision_FusionGauge_Node": DaVinci_FovealCollision_FusionGauge_Node,
+    "DaVinci_BabelFish_AudiobookDeck_Node": DaVinci_BabelFish_AudiobookDeck_Node,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -340,4 +418,6 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "DaVinci_SoundDeck_OrchestralVoice_Node": "Da Vinci Sound Deck: Orchestral Voice",
     "DaVinci_SoundDeck_PercussionWrap_Node": "Da Vinci Sound Deck: Percussion Wrap Hinge",
     "DaVinci_SoundDeck_FullSymphony_Node": "Da Vinci Sound Deck: Full 4-Family Symphony",
+    "DaVinci_FovealCollision_FusionGauge_Node": "Da Vinci Sound Deck: Foveal Collision Fusion Gauge",
+    "DaVinci_BabelFish_AudiobookDeck_Node": "Da Vinci Sound Deck: Consented-Voice Babel Fish Deck",
 }

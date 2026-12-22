@@ -38,7 +38,15 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_hf_visual
+from davincis_sound_deck.babel_fish_deck import (
+    CONSENTED_VOICES,
+    LANGUAGE_CHARTS,
+    PROSODY_SCAFFOLDS,
+    render_audiobook_dialogue,
+    render_babel_fish_utterance,
+)
 from davincis_sound_deck.etudes import ETUDES, render_etude
+from davincis_sound_deck.foveal_fusion_gauge import gauge_instrument_pair
 from davincis_sound_deck.orchestral_manifold import (
     SR,
     NoteEvent,
@@ -283,6 +291,53 @@ def render_audio_api(payload: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def render_foveal_gauge_api(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Run the Phengaris-inspired Foveal Collision Fusion Gauge on any two Sound Deck voices."""
+    fam_a = str(payload.get("family_a", "strings"))
+    inst_a = str(payload.get("instrument_a", "violin"))
+    freq_a = float(np.clip(_finite_float(payload, "freq_a", 440.0), 55.0, 2093.0))
+    fam_b = str(payload.get("family_b", "brass"))
+    inst_b = str(payload.get("instrument_b", "horn"))
+    freq_b = float(np.clip(_finite_float(payload, "freq_b", 440.0), 55.0, 2093.0))
+    alpha = float(np.clip(_finite_float(payload, "fusion_alpha", 0.5), 0.0, 1.0))
+    wav, meta = gauge_instrument_pair(fam_a, inst_a, freq_a, fam_b, inst_b, freq_b, dur_s=1.2, fusion_alpha=alpha)
+    return {
+        "ok": True,
+        "sample_rate": SR,
+        "audio_wav_data_url": _encode_wav_b64(wav, SR),
+        "telemetry": meta,
+    }
+
+
+def render_babelfish_api(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Run the Consented-Voice Audiobook & Babel Fish Prosody Deck (hard consent provenance gate)."""
+    mode = str(payload.get("mode", "utterance"))
+    voice_id = str(payload.get("voice_id", "narrator_warm_baritone"))
+    language = str(payload.get("language", "english"))
+    scaffold_id = str(payload.get("scaffold_id", "florence_discovery"))
+    dicke_dir = float(np.clip(_finite_float(payload, "dicke_direction", 0.35), -1.0, 1.0))
+    dip = float(np.clip(_finite_float(payload, "diphthong_bolt", 1.0), 0.0, 1.0))
+    if voice_id not in CONSENTED_VOICES:
+        raise ValueError(f"Unknown or unconsented voice_id: {voice_id}")
+    if mode == "dialogue":
+        voice_b = str(payload.get("voice_b", "apprentice_bright_alto"))
+        if voice_b not in CONSENTED_VOICES:
+            raise ValueError(f"Unknown or unconsented voice_b: {voice_b}")
+        wav, meta = render_audiobook_dialogue(
+            language=language, voice_a=voice_id, voice_b=voice_b, dicke_direction=dicke_dir, diphthong_bolt=dip
+        )
+    else:
+        wav, meta = render_babel_fish_utterance(
+            voice_id=voice_id, language=language, scaffold_id=scaffold_id, dicke_direction=dicke_dir, diphthong_bolt=dip
+        )
+    return {
+        "ok": True,
+        "sample_rate": SR,
+        "audio_wav_data_url": _encode_wav_b64(wav, SR),
+        "telemetry": meta,
+    }
+
+
 def list_bolts_api() -> Dict[str, Any]:
     bdir = REPO_ROOT / "presets_and_bolts"
     items = []
@@ -440,8 +495,62 @@ STUDIO_HTML = """<!DOCTYPE html>
     <div class="power-only"><pre id="a-tel">Ready.</pre></div>
   </section>
 
+  <section class="card">
+    <h2>3. Foveal Collision Fusion Gauge (Will Two Voices Fuse or Clash?)</h2>
+    <div class="sub">Operationalizes biological metamerism (Phengaris x Myrmica foveal lock) + Plomp-Levelt critical-band roughness before you fuse:</div>
+    <label for="f-pair">Instrument Fusion Pair</label>
+    <select id="f-pair">
+      <option value="strings:violin:440:brass:horn:440">Violin x French Horn (Unison 440 Hz — Warm Metamer)</option>
+      <option value="woodwinds:oboe:523.25:strings:violin:523.25">Oboe x Violin (C5 — Bright Singing Lock)</option>
+      <option value="brass:trumpet:440:woodwinds:oboe:466.16">Trumpet A4 x Oboe Bb4 (Minor 2nd — Nogood Clash Test)</option>
+      <option value="strings:cello:220:woodwinds:flute:659.25">Cello A3 x Flute E5 (Orthogonal Separation)</option>
+    </select>
+    <label for="f-alpha">Fusion Angle [0.0 = Voice A Untouched .. 1.0 = Voice B]: <span id="lbl-falpha">0.50</span></label>
+    <input id="f-alpha" type="range" min="0" max="1" step="0.05" value="0.50" />
+    <button id="btn-foveal-run" type="button" class="run">Gauge &amp; Audition Fusion</button>
+    <audio id="f-player" controls></audio>
+    <pre id="f-tel">Ready.</pre>
+  </section>
+
+  <section class="card">
+    <h2>4. Consented-Voice Babel Fish &amp; Audiobook Deck</h2>
+    <div class="sub">Preserves one speaker-centered prosodic scaffold across local language vocal-tract charts (strict consented/physical voices only):</div>
+    <div class="pill-grid">
+      <button type="button" class="pill active" data-bflang="english">English</button>
+      <button type="button" class="pill" data-bflang="spanish">Spanish</button>
+      <button type="button" class="pill" data-bflang="japanese">Japanese</button>
+      <button type="button" class="pill" data-bflang="french">French</button>
+    </div>
+    <label for="bf-mode">Audiobook Mode</label>
+    <select id="bf-mode">
+      <option value="utterance">Single Narrator (Cross-Lingual Prosody Transfer)</option>
+      <option value="dialogue">Two-Character Dialogue (Foveal Separation Audited)</option>
+    </select>
+    <label for="bf-voice">Consented / Physical Voice</label>
+    <select id="bf-voice">
+      <option value="narrator_warm_baritone">Studio Narrator (Warm Physical Baritone)</option>
+      <option value="apprentice_bright_alto">Apprentice Character (Clear Physical Alto)</option>
+      <option value="elder_gravitas_bass">Archivist Elder (Deep Physical Bass)</option>
+      <option value="consented_author_demo">Consented Author Voice Slot (Attested)</option>
+    </select>
+    <label for="bf-scaf">Prosody Scaffold</label>
+    <select id="bf-scaf">
+      <option value="florence_discovery">Renaissance Discovery (Wonder -> Resolution)</option>
+      <option value="storm_warning">Storm Warning (Urgent + Turn Handoff Accel)</option>
+      <option value="lullaby_cadence">Intimate Fireplace Cadence</option>
+    </select>
+    <label for="bf-dicke">Dicke Direction [-1.0 Intimate .. +1.0 Theatrical]: <span id="lbl-bfdicke">0.35</span></label>
+    <input id="bf-dicke" type="range" min="-1" max="1" step="0.05" value="0.35" />
+    <div class="btn-row">
+      <button id="btn-bf-living" type="button" class="run warm">Render Living Prosody (100%)</button>
+      <button id="btn-bf-flat" type="button" class="run secondary">Compare Flat Monotone (0%)</button>
+    </div>
+    <audio id="bf-player" controls></audio>
+    <div class="power-only"><pre id="bf-tel">Ready.</pre></div>
+  </section>
+
   <section class="card power-only">
-    <h2>3. Molt &amp; Bolt 6-Gon Key Rack (17-26 KB Portable Bolts)</h2>
+    <h2>5. Molt &amp; Bolt 6-Gon Key Rack (17-26 KB Portable Bolts)</h2>
     <div class="badge-row">
       <span class="badge">6-gon 3.0 bpw</span><span class="badge">Toggle-OFF = 0.0</span><span class="badge">Zero Scraped IP</span>
     </div>
@@ -555,8 +664,14 @@ class EmporiumHandler(BaseHTTPRequestHandler):
                 self._send_json(200, render_visual_api(payload))
             elif path == "/api/audio/render":
                 self._send_json(200, render_audio_api(payload))
+            elif path == "/api/fusion/gauge":
+                self._send_json(200, render_foveal_gauge_api(payload))
+            elif path == "/api/babelfish/render":
+                self._send_json(200, render_babelfish_api(payload))
             else:
                 self._send_json(404, {"ok": False, "error": "not_found"})
+        except PermissionError as exc:
+            self._send_json(403, {"ok": False, "error": "consent_required", "detail": str(exc)})
         except ValueError as exc:
             self._send_json(400, {"ok": False, "error": "invalid_parameter", "detail": str(exc)})
 

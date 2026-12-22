@@ -3,6 +3,7 @@
 let uiMode = "zero_chrome";
 let activeRecipe = "oil_knife_on_stone";
 let activeEtude = "full_overture";
+let activeBfLang = "english";
 
 const RECIPES = {
   oil_knife_on_stone: {
@@ -135,6 +136,46 @@ async function renderAudio(overrideDip) {
   document.getElementById("a-tel").textContent = JSON.stringify(d.telemetry || d, null, 2);
 }
 
+async function runFovealGauge() {
+  const parts = document.getElementById("f-pair").value.split(":");
+  const payload = {
+    family_a: parts[0], instrument_a: parts[1], freq_a: parseFloat(parts[2]),
+    family_b: parts[3], instrument_b: parts[4], freq_b: parseFloat(parts[5]),
+    fusion_alpha: parseFloat(document.getElementById("f-alpha").value),
+  };
+  const r = await fetch("/api/fusion/gauge", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const d = await r.json();
+  if (d.ok) {
+    document.getElementById("f-player").src = d.audio_wav_data_url;
+  }
+  document.getElementById("f-tel").textContent = JSON.stringify(d.telemetry || d, null, 2);
+}
+
+async function runBabelFish(dipVal) {
+  const payload = {
+    mode: document.getElementById("bf-mode").value,
+    voice_id: document.getElementById("bf-voice").value,
+    language: activeBfLang,
+    scaffold_id: document.getElementById("bf-scaf").value,
+    dicke_direction: parseFloat(document.getElementById("bf-dicke").value),
+    diphthong_bolt: dipVal,
+  };
+  const r = await fetch("/api/babelfish/render", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const d = await r.json();
+  if (d.ok) {
+    document.getElementById("bf-player").src = d.audio_wav_data_url;
+  }
+  document.getElementById("bf-tel").textContent = JSON.stringify(d.telemetry || d, null, 2);
+}
+
 async function loadBolts() {
   const r = await fetch("/api/bolts");
   const d = await r.json();
@@ -157,6 +198,20 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-render-visual").addEventListener("click", renderVisual);
   document.getElementById("btn-audio-living").addEventListener("click", () => renderAudio(1.0));
   document.getElementById("btn-audio-flat").addEventListener("click", () => renderAudio(0.0));
+  document.getElementById("btn-foveal-run").addEventListener("click", runFovealGauge);
+  document.getElementById("btn-bf-living").addEventListener("click", () => runBabelFish(1.0));
+  document.getElementById("btn-bf-flat").addEventListener("click", () => runBabelFish(0.0));
+  document.querySelectorAll("[data-bflang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeBfLang = btn.getAttribute("data-bflang");
+      document.querySelectorAll("[data-bflang]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-bflang") === activeBfLang);
+      });
+      runBabelFish(1.0);
+    });
+  });
+  bindSlider("f-alpha", "lbl-falpha");
+  bindSlider("bf-dicke", "lbl-bfdicke");
   document.querySelectorAll("[data-recipe]").forEach((btn) => {
     btn.addEventListener("click", () => selectRecipe(btn.getAttribute("data-recipe")));
   });

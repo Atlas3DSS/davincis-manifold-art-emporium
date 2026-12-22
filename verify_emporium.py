@@ -31,7 +31,14 @@ if str(ROOT) not in sys.path:
 
 from comfyui_nodes.nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_audio_handoff, dicke_fuse_hf_visual
+from davincis_sound_deck.babel_fish_deck import (
+    VoiceProfile,
+    render_audiobook_dialogue,
+    render_babel_fish_utterance,
+    verify_voice_consent,
+)
 from davincis_sound_deck.etudes import ETUDES, render_etude
+from davincis_sound_deck.foveal_fusion_gauge import fuse_with_foveal_gauge, gauge_instrument_pair
 from davincis_sound_deck.orchestral_manifold import NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
 from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
 from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
@@ -79,7 +86,7 @@ def verify_bolts() -> int:
 
 
 def verify_core_and_nodes() -> None:
-    assert len(NODE_CLASS_MAPPINGS) == 8 and len(NODE_DISPLAY_NAME_MAPPINGS) == 8
+    assert len(NODE_CLASS_MAPPINGS) == 10 and len(NODE_DISPLAY_NAME_MAPPINGS) == 10
     base = make_studio_canvas(128)
     img_f = (base.astype(np.float32) / 255.0)[None, ...]
 
@@ -138,7 +145,7 @@ def verify_core_and_nodes() -> None:
         assert render_lens_decomposition_map(sc).shape == (128, 128, 3)
     assert (ROOT / "docs" / "index.html").exists() and "<audio controls" in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 
-    # All 8 ComfyUI nodes smoke + Toggle-OFF = 0.0
+    # All 10 ComfyUI nodes smoke + Toggle-OFF = 0.0
     o1, _ = NODE_CLASS_MAPPINGS["DaVinci_Framer4Mat_OpticalBlend_Node"]().execute(img_f, "zero_chrome", 0.0)
     assert float(np.max(np.abs(o1 - img_f))) == 0.0
     o2, _ = NODE_CLASS_MAPPINGS["DaVinci_KubelkaMunk_PigmentMix_Node"]().execute(img_f, img_f, 0.0)
@@ -156,6 +163,32 @@ def verify_core_and_nodes() -> None:
     assert float(np.max(np.abs(a7["waveform"] - a6["waveform"]))) == 0.0
     _, t8 = NODE_CLASS_MAPPINGS["DaVinci_SoundDeck_FullSymphony_Node"]().execute("zero_chrome", True, 1.0)
     assert json.loads(t8)["n_families"] == 3
+
+    # Node 9: Foveal Collision Fusion Gauge (Toggle-OFF = 0.0 + roughness separates clash vs unison)
+    a9_off, t9_off = NODE_CLASS_MAPPINGS["DaVinci_FovealCollision_FusionGauge_Node"]().execute(a6, a6, 0.0)
+    assert float(np.max(np.abs(a9_off["waveform"] - a6["waveform"]))) == 0.0 and json.loads(t9_off)["toggle_off"] == 0.0
+    _, g_good = gauge_instrument_pair("strings", "violin", 440.0, "brass", "horn", 440.0, dur_s=0.6, fusion_alpha=0.5)
+    _, g_clash = gauge_instrument_pair("brass", "trumpet", 440.0, "woodwinds", "oboe", 466.16, dur_s=0.6, fusion_alpha=0.5)
+    assert g_clash["critical_band_roughness_nogood"] > g_good["critical_band_roughness_nogood"] + 0.10
+
+    # Node 10: Consented-Voice Babel Fish Deck (Hard consent gate + cross-lingual prosody + Toggle-OFF = 0.0)
+    try:
+        verify_voice_consent(VoiceProfile("unauth", "Unauth", "UNCONSENTED_CLONE", 140.0, 1.0, 0.05, 5.0, 0.01))
+        raise AssertionError("Consent gate must reject unconsented voice")
+    except PermissionError:
+        pass
+    a10_off1, t10_off = NODE_CLASS_MAPPINGS["DaVinci_BabelFish_AudiobookDeck_Node"]().execute(
+        "utterance", "narrator_warm_baritone", "english", "florence_discovery", 0.35, 0.0
+    )
+    a10_off2, _ = NODE_CLASS_MAPPINGS["DaVinci_BabelFish_AudiobookDeck_Node"]().execute(
+        "utterance", "narrator_warm_baritone", "english", "florence_discovery", 0.35, 0.0
+    )
+    assert np.array_equal(a10_off1["waveform"], a10_off2["waveform"]) and json.loads(t10_off)["toggle_off_exact"] is True
+    _, m_en = render_babel_fish_utterance("narrator_warm_baritone", "english", "florence_discovery", 0.35, 1.0)
+    _, m_jp = render_babel_fish_utterance("narrator_warm_baritone", "japanese", "florence_discovery", 0.35, 1.0)
+    assert float(np.corrcoef(m_en["syllable_mean_f0_hz"], m_jp["syllable_mean_f0_hz"])[0, 1]) > 0.99
+    _, m_dlg = render_audiobook_dialogue("english")
+    assert m_dlg["foveal_character_separation_audit"]["character_separation_clarity"] > 0.40
 
 
 def verify_http_ux() -> None:
@@ -213,6 +246,22 @@ def verify_http_ux() -> None:
         )
         ra = json.loads(urllib.request.urlopen(req_a, timeout=10).read().decode("utf-8"))
         assert ra["ok"] is True and ra["audio_wav_data_url"].startswith("data:audio/wav;base64,")
+
+        req_f = urllib.request.Request(
+            base_url + "/api/fusion/gauge",
+            data=json.dumps({"family_a": "strings", "instrument_a": "violin", "freq_a": 440.0, "family_b": "brass", "instrument_b": "horn", "freq_b": 440.0, "fusion_alpha": 0.5}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        rf = json.loads(urllib.request.urlopen(req_f, timeout=10).read().decode("utf-8"))
+        assert rf["ok"] is True and rf["audio_wav_data_url"].startswith("data:audio/wav;base64,")
+
+        req_bf = urllib.request.Request(
+            base_url + "/api/babelfish/render",
+            data=json.dumps({"mode": "dialogue", "voice_id": "narrator_warm_baritone", "language": "spanish", "diphthong_bolt": 1.0}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        rbf = json.loads(urllib.request.urlopen(req_bf, timeout=10).read().decode("utf-8"))
+        assert rbf["ok"] is True and rbf["audio_wav_data_url"].startswith("data:audio/wav;base64,")
     finally:
         srv.shutdown()
         srv.server_close()
@@ -231,7 +280,7 @@ def main() -> None:
     n_sums = verify_strict_sums() if args.strict_sums else 0
     print(
         f"VERIFY_EMPORIUM_OK | bolts={n_bolts} | etudes={len(ETUDES)} | recipes={len(PAINTER_RECIPES)} | "
-        f"comfyui_nodes=8/8 | ux_http_smoke=PASS | toggle_off=0.0 | strict_sums={n_sums}"
+        f"comfyui_nodes=10/10 | foveal_gauge=PASS | babelfish_consent_gate=PASS | ux_http_smoke=PASS | toggle_off=0.0 | strict_sums={n_sums}"
     )
 
 
