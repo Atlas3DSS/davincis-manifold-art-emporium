@@ -137,18 +137,43 @@ def verify_core_and_nodes() -> None:
 
 
 def verify_http_ux() -> None:
+    import urllib.error
+
     srv = make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
     base_url = f"http://127.0.0.1:{port}"
     try:
-        html = urllib.request.urlopen(base_url + "/", timeout=5).read().decode("utf-8")
+        resp_html = urllib.request.urlopen(base_url + "/", timeout=5)
+        html = resp_html.read().decode("utf-8")
         assert "Da Vinci's Manifold Art Emporium" in html and "Zero-Chrome" in html and "Power-User" in html
+        assert "<style" not in html and "onclick=" not in html and "oninput=" not in html
+        assert resp_html.headers.get("X-Frame-Options") == "DENY"
+        assert resp_html.headers.get("X-Content-Type-Options") == "nosniff"
+        assert "script-src 'self'" in (resp_html.headers.get("Content-Security-Policy") or "")
+
+        css = urllib.request.urlopen(base_url + "/static/studio.css", timeout=5).read().decode("utf-8")
+        js = urllib.request.urlopen(base_url + "/static/studio.js", timeout=5).read().decode("utf-8")
+        assert ".power-only" in css and "DOMContentLoaded" in js
+
         health = json.loads(urllib.request.urlopen(base_url + "/api/health", timeout=5).read().decode("utf-8"))
-        assert health["ok"] is True
+        assert health["ok"] is True and health["certifies_zero_unknowns"] is False
         bolts = json.loads(urllib.request.urlopen(base_url + "/api/bolts", timeout=5).read().decode("utf-8"))
         assert bolts["count"] >= 5
+
+        # Negative security guards: cross-site Origin -> 403, NaN JSON -> 400, oversize payload -> 413
+        for bad_req, exp_code in (
+            (urllib.request.Request(base_url + "/api/health", headers={"Origin": "https://evil.example"}), 403),
+            (urllib.request.Request(base_url + "/api/health", headers={"Sec-Fetch-Site": "cross-site"}), 403),
+            (urllib.request.Request(base_url + "/api/visual/render", data=b'{"dicke_polarity": NaN}', headers={"Content-Type": "application/json"}), 400),
+            (urllib.request.Request(base_url + "/api/visual/render", data=b"x" * 70000, headers={"Content-Type": "application/json"}), 413),
+        ):
+            try:
+                urllib.request.urlopen(bad_req, timeout=5)
+                raise AssertionError(f"Expected HTTP {exp_code} guard failure")
+            except urllib.error.HTTPError as herr:
+                assert herr.code == exp_code, f"Expected {exp_code}, got {herr.code}"
 
         req_v = urllib.request.Request(
             base_url + "/api/visual/render",

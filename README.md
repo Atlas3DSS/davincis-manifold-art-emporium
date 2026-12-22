@@ -15,7 +15,7 @@
 | **`davincis_dicke_fusion/`** | **Globalized Dicke Switch Fusion UX Tool** (`dicke_polarity in [-1.0, +1.0]`): replaces muddy linear averaging (`0.5 A + 0.5 B`) with optical micro-alternation, crisp palette-knife / percussion hinges (`p > 0`), or counter-phase divergence extraction (`p < 0`). | `dicke_polarity = 0.0` is bit-exact passthrough (`Toggle-OFF = 0.0`). |
 | **`molt_and_bolt/`** | Portable `6-gon 3.0-bpw` (`A_2` hexagonal codebook + `lzma`) `.key.xz` codec (`pack_tensors_6gon_xz`, `unpack_tensors_6gon_xz`) and simplex Bolt interpolation (`molt_blend_bolts`). | Ships 5 live-GPU verified Bolts totaling `128 KB` (`17.3–26.2 KB` each). |
 | **`comfyui_nodes/`** | **8 drop-in ComfyUI custom nodes** (one per authoring tool + Sound Deck + Globalized Dicke Switch + Molt & Bolt), each exposing `ui_mode: zero_chrome | power_user`. | All 8 nodes live-verified end-to-end with `Toggle-OFF = 0.0`. |
-| **`ux_studio/`** | Local zero-CDN browser studio (`http://127.0.0.1:8799`) with instant **Zero-Chrome 3-Dial Artist Mode $\leftrightarrow$ Power-User Knee-Dial Mode**, live visual Dicke Switch rendering, and live 44.1 kHz `.wav` Sound Deck playback. | Pure Python stdlib + NumPy + Pillow; zero external network calls. |
+| **`ux_studio/`** | Local zero-CDN hardened browser studio (`http://127.0.0.1:8787`, externalized CSS/JS, strict CSP, loopback Origin/Host guards) with instant **Zero-Chrome 3-Dial Artist Mode $\leftrightarrow$ Power-User Knee-Dial Mode**, live visual Dicke Switch rendering, and live 44.1 kHz `.wav` Sound Deck playback. | Pure Python stdlib + NumPy + Pillow; zero external network calls; `certifies_zero_unknowns: false`. |
 
 ---
 
@@ -72,8 +72,8 @@ python3 -B -W error verify_emporium.py --strict-sums
 # 2) Re-run quantitative knee sweeps & regenerate QA plates + 44.1 kHz WAV demos
 python3 -B experiments/run_knee_sweep_and_sound_deck_audit.py
 
-# 3) Launch Zero-Chrome <-> Power-User local browser studio (http://127.0.0.1:8799)
-python3 -B ux_studio/davinci_ux_server.py --port 8799
+# 3) Launch Zero-Chrome <-> Power-User local browser studio (http://127.0.0.1:8787)
+python3 -B ux_studio/davinci_ux_server.py --port 8787
 ```
 
 **ComfyUI Installation:** Symlink or copy `comfyui_nodes/` into `ComfyUI/custom_nodes/davincis_manifold_art_emporium` (with this repo on `PYTHONPATH`) to load all 8 nodes (`DaVinci_Framer4Mat_OpticalBlend_Node`, `DaVinci_KubelkaMunk_PigmentMix_Node`, `DaVinci_PlatonicStyleControl_Node`, `DaVinci_DickeSwitch_Fusion_Node`, `DaVinci_MoltAndBolt_KeyManager_Node`, `DaVinci_SoundDeck_OrchestralVoice_Node`, `DaVinci_SoundDeck_PercussionWrap_Node`, `DaVinci_SoundDeck_FullSymphony_Node`).
