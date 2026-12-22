@@ -5,6 +5,10 @@ from .multi_lens_atlas import (
     compute_partial_lens_weights,
     render_lens_decomposition_map,
 )
+from .residual_lattice_gate import (
+    residual_lattice_gate_np,
+    residual_lattice_loss_torch,
+)
 from .visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -26,4 +30,6 @@ __all__ = [
     "PAINTER_RECIPES",
     "PainterRecipe",
     "make_painter_scene",
+    "residual_lattice_gate_np",
+    "residual_lattice_loss_torch",
 ]

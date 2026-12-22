@@ -43,6 +43,7 @@ from davincis_sound_deck.orchestral_manifold import SR, NoteEvent, render_orches
 from davincis_sound_deck.phd_instrument_atlas import PHD_INSTRUMENT_ATLAS
 from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
 from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
+from davincis_visual_deck.residual_lattice_gate import residual_lattice_gate_np, residual_lattice_loss_torch
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -168,6 +169,15 @@ def verify_core_and_nodes() -> None:
         ml_on, ml_info = apply_multi_lens_medium(sc, style="charcoal_chiaroscuro", strength=1.0)
         assert ml_info["atlas"] == "multi_lens_6face" and float(np.max(np.abs(ml_on.astype(int) - sc.astype(int)))) > 10
         assert render_lens_decomposition_map(sc).shape == (128, 128, 3)
+
+    # Hardened native-1x full-Nyquist residual lattice gate (W10-22E v2) + Toggle-OFF = 0.0
+    yy_l, xx_l = np.mgrid[0:64, 0:64]
+    sc_base = make_painter_scene("sunlit_tuscan_arch", size=64).astype(np.float64) / 255.0
+    assert residual_lattice_gate_np(sc_base + 0.1, sc_base, enabled=False)["z_4fold"] == 0.0
+    assert residual_lattice_gate_np(sc_base, sc_base)["pass_gate"] is True
+    chk_bad = np.clip(sc_base + 0.04 * (((-1.0) ** (xx_l + yy_l))[..., None]), 0.0, 1.0)
+    g_bad = residual_lattice_gate_np(chk_bad, sc_base)
+    assert g_bad["pass_gate"] is False and g_bad["nyquist_corner_z"] > 100.0, f"Lattice gate missed stride-2: {g_bad}"
     assert (ROOT / "docs" / "index.html").exists() and "<audio controls" in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 
     # All 10 ComfyUI nodes smoke + Toggle-OFF = 0.0
