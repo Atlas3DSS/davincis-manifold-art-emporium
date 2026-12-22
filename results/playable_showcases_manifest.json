@@ -16,10 +16,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 3.648,
-        "acoustic_atlas": "multi_filter_4stage_schroeder"
+        "crest_factor": 3.944,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
-      "flat_off_delta_rms": 0.47092
+      "flat_off_delta_rms": 0.36002
     },
     "brass_fanfare": {
       "wav_living": "media/etudes/etude_02_brass_fanfare_living.wav",
@@ -34,46 +34,46 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.008,
-        "acoustic_atlas": "multi_filter_4stage_schroeder"
+        "crest_factor": 4.089,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
-      "flat_off_delta_rms": 0.33591
+      "flat_off_delta_rms": 0.34679
     },
     "strings_nocturne": {
       "wav_living": "media/etudes/etude_03_strings_nocturne_living.wav",
       "living_meta": {
         "etude_id": "strings_nocturne",
         "title": "Etude III: Florence Rain Nocturne",
-        "family_focus": "Strings (Violin & Cello)",
+        "family_focus": "Bowed Strings (Violin, Viola, Cello, Double Bass)",
         "duration_s": 6.69,
-        "n_notes": 18,
+        "n_notes": 27,
         "diphthong_bolt": 1.0,
         "wrap_percussion_hinges": false,
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 2.884,
-        "acoustic_atlas": "multi_filter_4stage_schroeder"
+        "crest_factor": 5.148,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
-      "flat_off_delta_rms": 0.27284
+      "flat_off_delta_rms": 0.45935
     },
     "percussion_clockwork": {
       "wav_living": "media/etudes/etude_04_percussion_clockwork_living.wav",
       "living_meta": {
         "etude_id": "percussion_clockwork",
         "title": "Etude IV: Clockmaker's Polyrhythm",
-        "family_focus": "Percussion (Marimba, Timpani, Snare, Cymbal)",
-        "duration_s": 4.82,
-        "n_notes": 28,
+        "family_focus": "Percussion (Marimba, Vibes, Chimes, Timpani, Snare, Cymbal)",
+        "duration_s": 5.49,
+        "n_notes": 29,
         "diphthong_bolt": 1.0,
         "wrap_percussion_hinges": false,
         "n_families": 0,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 5.551,
-        "acoustic_atlas": "multi_filter_4stage_schroeder"
+        "crest_factor": 5.965,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
-      "flat_off_delta_rms": 0.29266
+      "flat_off_delta_rms": 0.3254
     },
     "full_overture": {
       "wav_living": "media/etudes/etude_05_full_overture_living.wav",
@@ -88,10 +88,10 @@
         "n_families": 3,
         "n_handoffs": 3,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 3.815,
-        "acoustic_atlas": "multi_filter_4stage_schroeder"
+        "crest_factor": 4.302,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
-      "flat_off_delta_rms": 0.47905,
+      "flat_off_delta_rms": 0.41726,
       "wav_flat_score_off": "media/etudes/etude_05_full_overture_flat_score_off.wav",
       "flat_score_meta": {
         "etude_id": "full_overture",
@@ -107,6 +107,42 @@
         "crest_factor": 3.333,
         "acoustic_atlas": "flat_scaffold_off"
       }
+    },
+    "plucked_chamber": {
+      "wav_living": "media/etudes/etude_06_plucked_chamber_living.wav",
+      "living_meta": {
+        "etude_id": "plucked_chamber",
+        "title": "Etude VI: Villa Medici Plucked & Struck Suite",
+        "family_focus": "Plucked/Struck (Grand Piano, Harp, Guitar, Harpsichord)",
+        "duration_s": 8.25,
+        "n_notes": 29,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 1,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 7.348,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+      },
+      "flat_off_delta_rms": 0.26108
+    },
+    "reeds_and_low_brass": {
+      "wav_living": "media/etudes/etude_07_reeds_and_low_brass_living.wav",
+      "living_meta": {
+        "etude_id": "reeds_and_low_brass",
+        "title": "Etude VII: Twilight Reeds & Low Brass",
+        "family_focus": "Saxophone, Clarinet, Trombone & Concert Tuba",
+        "duration_s": 6.35,
+        "n_notes": 18,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 2,
+        "n_handoffs": 9,
+        "pitched_interfamily_overlap": 0.060999,
+        "crest_factor": 4.016,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+      },
+      "flat_off_delta_rms": 0.35876
     }
   },
   "certifies_zero_unknowns": false

@@ -152,6 +152,8 @@ def build_sound_etudes_showcase(etude_dir: Path, out_png: Path) -> Dict[str, obj
         "strings_nocturne",
         "percussion_clockwork",
         "full_overture",
+        "plucked_chamber",
+        "reeds_and_low_brass",
     ]
     rows_meta: Dict[str, object] = {}
     rendered: List[Tuple[str, str, str, np.ndarray]] = []
@@ -175,39 +177,38 @@ def build_sound_etudes_showcase(etude_dir: Path, out_png: Path) -> Dict[str, obj
         rows_meta[eid] = row_info
         rendered.append((spec.title, spec.family_focus, spec.subtitle, wav_on))
 
-    # Render clean 5-row musical scorecard PNG
-    W, row_h, pad, hdr = 1120, 128, 12, 74
+    # Render clean 7-row musical scorecard PNG with generous text column width
+    W, row_h, pad, hdr = 1240, 134, 12, 74
     H = hdr + len(rendered) * (row_h + pad) + pad
     img = Image.new("RGB", (W, H), (20, 18, 15))
     d = ImageDraw.Draw(img)
-    f_h1 = _font("DejaVuSans-Bold.ttf", 21)
+    f_h1 = _font("DejaVuSans-Bold.ttf", 19)
     f_sub = _font("DejaVuSans.ttf", 13)
-    f_t = _font("DejaVuSans-Bold.ttf", 14)
-    f_f = _font("DejaVuSansMono.ttf", 11)
+    f_t = _font("DejaVuSans-Bold.ttf", 13)
+    f_f = _font("DejaVuSansMono.ttf", 10)
     f_b = _font("DejaVuSans.ttf", 11)
 
-    d.text((18, 14), "Da Vinci's Sound Deck — Five Playable Orchestral Etudes (44.1 kHz, Zero Scraped Audio)", fill=(238, 210, 134), font=f_h1)
-    d.text((18, 42), "Listen to media/etudes/*.wav or open ux_studio/davinci_ux_server.py to A/B Flat MIDI Score (0%) vs Living Instrument (100%).", fill=(185, 175, 156), font=f_sub)
+    d.text((18, 14), "Da Vinci's Sound Deck — Seven Playable PhD-Grounded Etudes (23 Instruments, 5 Families, 44.1 kHz)", fill=(238, 210, 134), font=f_h1)
+    d.text((18, 42), "Listen inline on GitHub Pages or open ux_studio/davinci_ux_server.py to A/B Flat MIDI Score (0%) vs Living PhD Instrument (100%).", fill=(185, 175, 156), font=f_sub)
 
-    spec_x, spec_w = 370, W - 388
+    spec_x, spec_w = 438, W - 456
     for i, (title, fam, sub, wav) in enumerate(rendered):
         y0 = hdr + i * (row_h + pad)
         d.rounded_rectangle([14, y0, W - 14, y0 + row_h], radius=8, fill=(28, 25, 21), outline=(56, 49, 39), width=1)
-        d.text((26, y0 + 12), title, fill=(242, 212, 128), font=f_t)
-        d.text((26, y0 + 34), fam, fill=(140, 205, 190), font=f_f)
-        # Wrap subtitle cleanly onto 3 lines
+        d.text((26, y0 + 10), title, fill=(242, 212, 128), font=f_t)
+        d.text((26, y0 + 30), fam[:64], fill=(140, 205, 190), font=f_f)
         words, lines, cur = sub.split(), [], ""
         for w in words:
-            if len(cur) + len(w) + 1 > 46:
+            if len(cur) + len(w) + 1 > 58:
                 lines.append(cur)
                 cur = w
             else:
                 cur = (cur + " " + w).strip()
         if cur:
             lines.append(cur)
-        for li, ln in enumerate(lines[:3]):
-            d.text((26, y0 + 56 + li * 17), ln, fill=(214, 206, 190), font=f_b)
-        sp = stft_mag_image(wav, max_hz=5200.0)
+        for li, ln in enumerate(lines[:4]):
+            d.text((26, y0 + 50 + li * 16), ln, fill=(214, 206, 190), font=f_b)
+        sp = stft_mag_image(wav, max_hz=5800.0)
         img.paste(Image.fromarray(sp).resize((spec_w, row_h - 16), Image.BICUBIC), (spec_x, y0 + 8))
         d.rectangle([spec_x, y0 + 8, spec_x + spec_w - 1, y0 + row_h - 9], outline=(68, 60, 48), width=1)
 
@@ -242,7 +243,16 @@ def main() -> None:
         + "\n",
         encoding="utf-8",
     )
-    print(f"[PLAYABLE SHOWCASES OK] 5 etudes ({len(list(etude_dir.glob('*.wav')))} wavs) + 4x5 painter showcase -> {out_json}", flush=True)
+    # Mirror generated audio & showcase plates into docs/media/ so GitHub Pages always stays in lockstep!
+    import shutil
+    docs_med = REPO_ROOT / "docs" / "media"
+    (docs_med / "etudes").mkdir(parents=True, exist_ok=True)
+    for wp in etude_dir.glob("*.wav"):
+        shutil.copy2(wp, docs_med / "etudes" / wp.name)
+    for png in (vis_png, ab_png, aud_png):
+        shutil.copy2(png, docs_med / png.name)
+
+    print(f"[PLAYABLE SHOWCASES OK] {len(etudes_meta)} etudes ({len(list(etude_dir.glob('*.wav')))} wavs) + 4x5 painter showcase -> {out_json}", flush=True)
 
 
 if __name__ == "__main__":

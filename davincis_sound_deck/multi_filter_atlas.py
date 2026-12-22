@@ -25,6 +25,8 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
+from .phd_instrument_atlas import PHD_INSTRUMENT_ATLAS
+
 SR = 44100
 
 
@@ -62,74 +64,9 @@ def _biquad_mag_response(freqs: np.ndarray, f0: float, q: float, gain_db: float,
     return np.abs(H).astype(np.float64)
 
 
-# Verified physical acoustic body formant tables (Fletcher & Rossing 1991; Meyer 2009)
-# Each entry: (kind, center_hz, Q, gain_db)
+# Single authoritative source: derived directly from PHD_INSTRUMENT_ATLAS (21 instruments, 5 families)
 INSTRUMENT_BODY_FILTERS: Dict[str, List[Tuple[str, float, float, float]]] = {
-    "flute": [
-        ("peak", 520.0, 1.6, 3.0),
-        ("peak", 1850.0, 2.2, 2.5),
-        ("lowpass", 2900.0, 0.72, 0.0),
-    ],
-    "clarinet": [
-        ("peak", 380.0, 1.8, 3.5),
-        ("peak", 1450.0, 2.6, 4.5),
-        ("lowpass", 3100.0, 0.75, 0.0),
-    ],
-    "oboe": [
-        ("peak", 1120.0, 3.2, 6.5),   # iconic conical double-reed main formant
-        ("peak", 2750.0, 3.0, 4.5),   # nasal singing brilliance
-        ("lowpass", 4200.0, 0.75, 0.0),
-    ],
-    "bassoon": [
-        ("peak", 460.0, 2.8, 6.0),    # warm woody bassoon core formant
-        ("peak", 1180.0, 2.5, 3.5),
-        ("lowpass", 2100.0, 0.72, 0.0),
-    ],
-    "horn": [
-        ("peak", 340.0, 1.9, 5.0),    # velvety golden French horn chest warmth
-        ("peak", 780.0, 2.0, 2.5),
-        ("lowpass", 1750.0, 0.70, 0.0),
-    ],
-    "trumpet": [
-        ("peak", 1220.0, 2.4, 5.5),   # brass bell brilliance formant
-        ("peak", 2550.0, 2.6, 4.0),
-        ("lowpass", 4600.0, 0.78, 0.0),
-    ],
-    "trombone": [
-        ("peak", 520.0, 2.2, 5.0),
-        ("peak", 1350.0, 2.2, 3.0),
-        ("lowpass", 2600.0, 0.72, 0.0),
-    ],
-    "violin": [
-        ("peak", 280.0, 4.2, 4.5),    # A0 f-hole Helmholtz air resonance
-        ("peak", 520.0, 3.5, 5.0),    # B1 main wood body resonance
-        ("peak", 2550.0, 2.3, 5.5),   # Singer's / Bridge Hill resonance
-        ("lowpass", 4400.0, 0.74, 0.0),
-    ],
-    "cello": [
-        ("peak", 108.0, 3.8, 5.0),    # Cello A0 deep air cavity
-        ("peak", 235.0, 3.4, 5.5),    # B1 rich spruce/maple wood resonance
-        ("peak", 1080.0, 2.4, 3.5),   # singing upper body formant
-        ("lowpass", 2700.0, 0.70, 0.0),
-    ],
-    "timpani": [
-        ("peak", 145.0, 2.0, 4.5),    # copper kettle air body
-        ("lowpass", 1400.0, 0.72, 0.0),
-    ],
-    "marimba": [
-        ("peak", 520.0, 1.8, 4.0),    # rosewood bar + tuned tube resonator
-        ("lowpass", 3400.0, 0.72, 0.0),
-    ],
-    "snare": [
-        ("highpass", 160.0, 0.75, 0.0),
-        ("peak", 2400.0, 1.8, 4.0),   # crisp snare wire resonance
-        ("lowpass", 7500.0, 0.75, 0.0),
-    ],
-    "cymbal": [
-        ("highpass", 650.0, 0.75, 0.0),
-        ("peak", 4200.0, 1.6, 3.5),   # silky bronze shimmer band
-        ("lowpass", 9200.0, 0.75, 0.0),
-    ],
+    name: list(spec.body_filters) for name, spec in PHD_INSTRUMENT_ATLAS.items()
 }
 
 

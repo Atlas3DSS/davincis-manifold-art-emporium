@@ -55,8 +55,8 @@ def main() -> None:
 
     # 1. Foveal Collision Fusion Gauge across 4 diagnostic pairs
     pairs = [
-        ("Violin x Horn\n(A4 Unison)", "strings", "violin", 440.0, "brass", "horn", 440.0, "foveal_violin_horn_metamer.wav"),
-        ("Oboe x Violin\n(C5 Unison)", "woodwinds", "oboe", 523.25, "strings", "violin", 523.25, None),
+        ("Violin x Viola\n(A4 Unison)", "strings", "violin", 440.0, "strings", "viola", 440.0, "foveal_violin_viola_metamer.wav"),
+        ("Violin x Horn\n(A4 Orthogonal)", "strings", "violin", 440.0, "brass", "horn", 440.0, "foveal_violin_horn_metamer.wav"),
         ("Trumpet x Oboe\n(A4/Bb4 m2)", "brass", "trumpet", 440.0, "woodwinds", "oboe", 466.16, "foveal_trumpet_oboe_clash.wav"),
         ("Cello x Flute\n(A3 / E5)", "strings", "cello", 220.0, "woodwinds", "flute", 659.25, None),
     ]

@@ -132,51 +132,118 @@ ETUDES: Dict[str, EtudeSpec] = {
     "strings_nocturne": EtudeSpec(
         id="strings_nocturne",
         title="Etude III: Florence Rain Nocturne",
-        family_focus="Strings (Violin & Cello)",
-        subtitle="Lyrical D-minor chamber duet showcasing Helmholtz bow-rosin bite, wood-body warmth, and singing vibrato.",
-        what_to_listen_for="Hear the subtle tactile grip of bow hair catching the string on each note onset, followed by human-paced vibrato blossoming on every long note.",
+        family_focus="Bowed Strings (Violin, Viola, Cello, Double Bass)",
+        subtitle="Lyrical D-minor string quartet built on Helmholtz 26-harmonic sawtooth bows, Jansson Bridge Hill formants, Mathews-Kohut wood dips, and continuous rosin silk.",
+        what_to_listen_for="Hear the unmistakable bowed horsehair rosin bite and soaring Violin Bridge Hill brilliance over warm Viola harmony, woody Cello arpeggios, and deep Double Bass pedal — zero brass-horn mud.",
         events=tuple(
-            # Flowing cello arpeggio cradle
-            _seq("strings", "cello", [
+            # Deep Double Bass pizz/arco ground
+            _seq("strings", "double_bass", [
+                ("D2", 0.00, 2.50, 0.72), ("Bb1", 2.56, 1.24, 0.74), ("A1", 3.84, 1.24, 0.76), ("D2", 5.12, 1.15, 0.80),
+            ])
+            # Flowing woody Cello arpeggio cradle
+            + _seq("strings", "cello", [
                 ("D3", 0.00, 0.68, 0.72), ("A3", 0.64, 0.68, 0.68), ("F3", 1.28, 0.68, 0.70), ("A3", 1.92, 0.68, 0.68),
                 ("Bb2", 2.56, 0.68, 0.74), ("F3", 3.20, 0.68, 0.70), ("A2", 3.84, 0.68, 0.74), ("E3", 4.48, 0.68, 0.70),
                 ("D3", 5.12, 1.15, 0.78),
             ])
-            # Singing cantabile violin melody
+            # Warm velvety Viola inner voice (Hutchins alto formant)
+            + _seq("strings", "viola", [
+                ("F4", 0.64, 1.20, 0.56), ("E4", 1.92, 0.64, 0.54), ("D4", 2.56, 1.24, 0.58),
+                ("C#4", 3.84, 1.24, 0.58), ("F4", 5.12, 1.15, 0.60),
+            ])
+            # Singing cantabile Violin melody on A & E strings (unmistakably violin!)
             + _seq("strings", "violin", [
-                ("A4", 0.40, 0.88, 0.80), ("Bb4", 1.28, 0.64, 0.84), ("A4", 1.92, 0.62, 0.78),
-                ("G4", 2.56, 0.66, 0.76), ("F4", 3.20, 0.64, 0.80), ("E4", 3.84, 0.66, 0.78),
-                ("G4", 4.48, 0.62, 0.82), ("F4", 5.10, 0.36, 0.78), ("D4", 5.44, 0.85, 0.80),
+                ("A5", 0.40, 0.88, 0.84), ("Bb5", 1.28, 0.64, 0.88), ("A5", 1.92, 0.62, 0.82),
+                ("G5", 2.56, 0.66, 0.80), ("F5", 3.20, 0.64, 0.84), ("E5", 3.84, 0.66, 0.82),
+                ("G5", 4.48, 0.62, 0.86), ("F5", 5.10, 0.36, 0.82), ("D5", 5.44, 0.85, 0.84),
             ])
         ),
     ),
     "percussion_clockwork": EtudeSpec(
         id="percussion_clockwork",
         title="Etude IV: Clockmaker's Polyrhythm",
-        family_focus="Percussion (Marimba, Timpani, Snare, Cymbal)",
-        subtitle="Playful rhythmic groove built from Perry Cook PhISM modal membranes, tuned wooden bars, wires, and bronze shimmer.",
-        what_to_listen_for="Toggle between Flat Score (0%) and Full Manifold (100%): flat 'x' score ticks turn into resonant tuned timpani pitch glides, warm wooden marimba bars, crisp wire snare, and silky cymbal shimmer.",
+        family_focus="Percussion (Marimba, Vibes, Chimes, Timpani, Snare, Cymbal)",
+        subtitle="Playful rhythmic showcase of Rayleigh circular drums, Rossing 1:4:10 bars, motorized vibraphone tremolo, cathedral chimes, and PhISM wires/bronze.",
+        what_to_listen_for="Hear the wooden rosewood marimba trade phrases with shimmering motorized-tremolo vibraphone and cathedral tubular bells over tuned timpani pitch glides.",
         events=tuple(
-            # Sparkling C-major pentatonic marimba riff
             _seq("percussion", "marimba", [
                 ("C5", 0.00, 0.28, 0.86), ("E5", 0.24, 0.28, 0.82), ("G5", 0.48, 0.30, 0.88), ("A5", 0.72, 0.30, 0.85),
                 ("G5", 0.96, 0.28, 0.82), ("E5", 1.20, 0.28, 0.80), ("D5", 1.44, 0.30, 0.84), ("C5", 1.68, 0.32, 0.86),
-                ("E5", 1.92, 0.28, 0.86), ("G5", 2.16, 0.28, 0.88), ("C6", 2.40, 0.36, 0.92), ("A5", 2.68, 0.28, 0.84),
-                ("G5", 2.92, 0.30, 0.86), ("E5", 3.16, 0.28, 0.82), ("D5", 3.40, 0.30, 0.84), ("C5", 3.64, 0.55, 0.90),
             ])
-            # Tuned timpani fifths with circular-membrane tension glide
+            + _seq("percussion", "vibraphone", [
+                ("E5", 1.92, 0.75, 0.84), ("G5", 2.16, 0.75, 0.86), ("C6", 2.40, 0.95, 0.90),
+                ("A5", 2.88, 0.75, 0.82), ("G5", 3.16, 0.85, 0.84), ("E5", 3.64, 1.00, 0.88),
+            ])
+            + _seq("percussion", "tubular_bells", [
+                ("C5", 1.92, 1.35, 0.65), ("G4", 2.88, 1.35, 0.62), ("C5", 3.64, 1.45, 0.78),
+            ])
             + _seq("percussion", "timpani", [
                 ("C3", 0.00, 0.52, 0.85), ("G2", 0.96, 0.52, 0.82),
                 ("C3", 1.92, 0.52, 0.88), ("G2", 2.88, 0.52, 0.84), ("C3", 3.64, 0.68, 0.92),
             ])
-            # Brushed snare backbeat & ghost strokes
             + _seq("percussion", "snare", [
                 ("D4", 0.48, 0.18, 0.62), ("D4", 1.44, 0.18, 0.68),
                 ("D4", 2.40, 0.18, 0.65), ("D4", 3.16, 0.14, 0.45), ("D4", 3.40, 0.18, 0.72),
             ])
-            # Shimmering suspended cymbal accents (low crest glare!)
             + _seq("percussion", "cymbal", [
                 ("G4", 1.90, 0.65, 0.42), ("C5", 3.62, 0.80, 0.52),
+            ])
+        ),
+    ),
+    "plucked_chamber": EtudeSpec(
+        id="plucked_chamber",
+        title="Etude VI: Villa Medici Plucked & Struck Suite",
+        family_focus="Plucked/Struck (Grand Piano, Harp, Guitar, Harpsichord)",
+        subtitle="New 5th family grounded in Fletcher/Weinreich coupled piano strings, Le Carrou concert harp, Richardson nylon guitar, and Fletcher/Valimaki harpsichord.",
+        what_to_listen_for="Compare the Piano's two-stage prompt+aftersound bloom, the Harp's rounded crystalline arpeggio, the Nylon Guitar's woody soundhole warmth, and the Harpsichord's bright metallic quill pluck.",
+        events=tuple(
+            # Bar 1-2: Concert Grand Piano chords & melody (Fletcher inharmonicity + Weinreich two-stage decay)
+            _seq("plucked_struck", "piano", [
+                ("C3", 0.00, 1.40, 0.78), ("G3", 0.02, 1.38, 0.70), ("E4", 0.04, 1.36, 0.76),
+                ("G4", 0.45, 0.65, 0.82), ("A4", 0.90, 0.55, 0.80), ("G4", 1.35, 0.80, 0.84),
+                ("F3", 1.45, 1.30, 0.76), ("C4", 1.47, 1.28, 0.72), ("A4", 1.49, 1.26, 0.78),
+            ])
+            # Bar 3: Concert Pedal Harp sweeping crystalline arpeggio (Le Carrou beta=0.28)
+            + _seq("plucked_struck", "harp", [
+                ("C4", 2.65, 1.25, 0.78), ("E4", 2.82, 1.20, 0.80), ("G4", 2.99, 1.15, 0.82),
+                ("B4", 3.16, 1.15, 0.84), ("D5", 3.33, 1.15, 0.86), ("G5", 3.50, 1.30, 0.88),
+            ])
+            # Bar 4: Classical Nylon Guitar woody phrase (Richardson A0 98 Hz + T(1,1) 205 Hz)
+            + _seq("plucked_struck", "guitar", [
+                ("A2", 4.10, 1.10, 0.76), ("E3", 4.32, 0.90, 0.74), ("A3", 4.54, 0.85, 0.78),
+                ("C4", 4.76, 0.85, 0.80), ("B3", 5.05, 0.85, 0.76), ("A3", 5.35, 1.00, 0.80),
+            ])
+            # Bar 5: Baroque Harpsichord sparkling cadence (bridge-close beta=0.11 quill pluck)
+            + _seq("plucked_struck", "harpsichord", [
+                ("G4", 5.75, 0.42, 0.82), ("F4", 6.00, 0.42, 0.80), ("E4", 6.25, 0.42, 0.82),
+                ("D4", 6.50, 0.45, 0.84), ("C4", 6.80, 1.05, 0.88), ("C3", 6.80, 1.05, 0.84), ("E4", 6.82, 1.03, 0.82), ("G4", 6.84, 1.01, 0.82),
+            ])
+        ),
+    ),
+    "reeds_and_low_brass": EtudeSpec(
+        id="reeds_and_low_brass",
+        title="Etude VII: Twilight Reeds & Low Brass",
+        family_focus="Saxophone, Clarinet, Trombone & Concert Tuba",
+        subtitle="Showcasing Benade/Scavone wide-conical Saxophone, Benade 1.5 kHz cutoff Clarinet, Gilbert cylindrical Trombone, and Myers/Campbell velvet Tuba.",
+        what_to_listen_for="Hear the Saxophone's expressive scoop and full even+odd velvet warmth answer the Clarinet's hollow woody chalumeau over a deep resonant Tuba pedal.",
+        events=tuple(
+            # Concert Tuba velvet pedal ground
+            _seq("brass", "tuba", [
+                ("F2", 0.00, 1.55, 0.80), ("Bb1", 1.60, 1.55, 0.82), ("C2", 3.20, 1.40, 0.82), ("F2", 4.65, 1.30, 0.86),
+            ])
+            # Tenor Trombone warm midrange counter-line
+            + _seq("brass", "trombone", [
+                ("C3", 0.40, 1.10, 0.72), ("D3", 1.60, 1.10, 0.74), ("E3", 3.20, 1.25, 0.76), ("F3", 4.65, 1.25, 0.80),
+            ])
+            # Bb Clarinet opening woody chalumeau/clarion phrase
+            + _seq("woodwinds", "clarinet", [
+                ("A4", 0.15, 0.48, 0.78), ("G4", 0.62, 0.44, 0.76), ("F4", 1.06, 0.56, 0.80),
+                ("D4", 1.68, 0.62, 0.78), ("F4", 2.32, 0.72, 0.82),
+            ])
+            # Alto Saxophone expressive velvet answer
+            + _seq("woodwinds", "saxophone", [
+                ("C5", 2.95, 0.54, 0.84), ("Bb4", 3.48, 0.46, 0.82), ("A4", 3.94, 0.48, 0.84),
+                ("G4", 4.42, 0.36, 0.80), ("A4", 4.78, 1.15, 0.88),
             ])
         ),
     ),

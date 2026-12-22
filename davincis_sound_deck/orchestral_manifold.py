@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """
-Da Vinci's Sound Deck — Zero-IP-Scraping Orchestral Physical-Manifold Engine (44.1 kHz).
+Da Vinci's Sound Deck — Zero-IP-Scraping 21-Instrument, 5-Family PhD Physical-Manifold Engine (44.1 kHz).
 
-Implements all 4 core orchestral families with explicit acoustic diphthongs on the
-continuous curve manifold (no scraped recordings, no multi-GB weights):
-  1. Woodwinds  (Flute, Oboe, Bassoon, Clarinet):
-     Jet-drive chiff / double-reed attack diphthong + cylindrical/conical overtone curves
-     (Helmholtz 1863; Fletcher & Rossing 1991; Julius O. Smith III Digital Waveguides).
-  2. Brass      (French Horn, Trumpet, Trombone):
-     Lip-buzz pitch-scoop onset diphthong + Risset (1969) nonlinear dynamic spectral flare.
-  3. Strings    (Violin, Cello):
-     Helmholtz stick-slip bow-rosin onset diphthong + damped wood-body formants + vibrato curve.
-  4. Percussion (Timpani, Brushed Snare, Suspended Cymbal, Marimba):
-     Perry Cook PhISM multi-DOF modal wrap that breaks outgoing pitched resonance
-     (overlap -> 0.0), clears harmonic beating, and blends cleanly into the next group
-     (Stephen McAdams orchestral blend; John M. Grey 1977 3D timbre space;
-      Xavier Serra 1989 SMS deterministic + stochastic decomposition).
+Every instrument's dense local acoustic chart is grounded in published musical acoustics PhDs
+(see `phd_instrument_atlas.py` for full per-instrument lineage & formant tables):
+  1. Bowed Strings (violin, viola, cello, double_bass):
+     Helmholtz (1863) 26-harmonic stick-slip sawtooth + bow-point comb (beta~1/9) + wood-box k=1
+     radiation roll-in + McIntyre/Schumacher/Woodhouse (1983) bow-hair micro-friction jitter &
+     continuous rosin silk + Jansson (1997) / Mathews-Kohut (1973) sharp wood peaks & mid-box dip.
+  2. Woodwinds (flute, clarinet, oboe, bassoon, saxophone):
+     - Flute: Fabre & Hirschberg (2000) edge-tone octave overblow chiff + continuous airy jet turbulence.
+     - Clarinet: Benade (1976) / Wolfe & Smith (UNSW) 1.5 kHz tone-hole cutoff (odd harmonics below 1.5 kHz,
+       even harmonics smoothly admitted above 1.5 kHz).
+     - Oboe & Bassoon: Meyer (2009) weakened fundamental + twin conical double-reed formants + reed crow.
+     - Saxophone: Benade / Scavone wide conical single-reed bore (full even+odd harmonics + reed air).
+  3. Brass (horn, trumpet, trombone, tuba):
+     Risset (1969) velocity-coupled harmonic onset delay + Gilbert & Campbell nonlinear shock-wave
+     cuivre flare at fortissimo + Meyer (2009) directional bell cutoff.
+  4. Plucked & Struck Strings (piano, harp, guitar, harpsichord):
+     - Piano: Fletcher (1964) string stiffness inharmonicity B*k^2 + Weinreich (1977) coupled unison
+       two-stage decay (fast prompt + slow aftersound) + Askenfelt/Jansson felt hammer brightness.
+     - Harp: Le Carrou & Gautier (CNRS) soft beta=0.28 pluck comb + A0/T1 soundbox coupling.
+     - Guitar: Richardson (Cardiff) nylon beta=0.18 pluck + nail transient + coupled A0/T(1,1) wood body.
+     - Harpsichord: Fletcher (1977) / Valimaki bridge-close beta=0.11 quill pluck + bright wire upper harmonics.
+  5. Percussion (timpani, marimba, vibraphone, tubular_bells, snare, cymbal):
+     Rayleigh (1877) circular membrane + Rossing (1976-2000) arch-cut 1:4:10 bars, butterfly-valve
+     vibraphone tremolo, virtual chime strike-tone + Cook (1997) PhISM + Touze/Chaigne bronze shimmer.
 
 Every expressive diphthong / percussion-wrap bolt guarantees bit-exact Toggle-OFF = 0.0
 relative to the flat printed-score scaffold!
@@ -40,20 +50,12 @@ SR = 44100
 
 @dataclass(frozen=True)
 class NoteEvent:
-    family: str       # woodwinds | brass | strings | percussion
-    instrument: str   # flute, oboe, bassoon, clarinet, horn, trumpet, trombone, violin, cello, timpani, snare, cymbal, marimba
+    family: str       # woodwinds | brass | strings | plucked_struck | percussion
+    instrument: str   # any of the 21 instruments in PHD_INSTRUMENT_ATLAS
     freq_hz: float
     start_s: float
     dur_s: float
     velocity: float = 0.8
-
-
-def _band_noise(rng: np.random.Generator, n: int, smooth_k: int = 5) -> np.ndarray:
-    raw = rng.standard_normal(n).astype(np.float64)
-    if smooth_k > 1:
-        ker = np.ones(smooth_k, dtype=np.float64) / float(smooth_k)
-        raw = np.convolve(raw, ker, mode="same")
-    return raw / max(float(np.std(raw)), 1e-6)
 
 
 def synth_note_on_manifold(
@@ -70,7 +72,7 @@ def synth_note_on_manifold(
     t = np.arange(n, dtype=np.float64) / SR
     rng = np.random.default_rng(seed)
 
-    # 1) Flat Printed-Score Scaffold (thin `ee-nah` pitch + simple linear ADSR -> literally flat!)
+    # 1) Flat Printed-Score Scaffold (thin `ee-nah` pitch + linear ADSR -> Toggle-OFF = 0.0!)
     atk = min(int(0.025 * SR), n // 4)
     rel = min(int(0.040 * SR), n // 4)
     env_flat = np.ones(n, dtype=np.float64)
@@ -79,91 +81,265 @@ def synth_note_on_manifold(
     if rel > 0:
         env_flat[-rel:] = np.linspace(1.0, 0.0, rel)
 
+    base_phase = 2.0 * np.pi * ev.freq_hz * t
     if ev.family == "percussion":
-        # Flat 1-bit 'x' notation: sterile narrow decay click
-        base_phase = 2.0 * np.pi * ev.freq_hz * t
         flat = np.exp(-t / 0.04) * np.sin(base_phase) * ev.velocity * 0.5
+    elif ev.family == "plucked_struck":
+        flat = np.exp(-t / 0.25) * np.sin(base_phase) * ev.velocity * 0.5
     else:
-        base_phase = 2.0 * np.pi * ev.freq_hz * t
         flat = env_flat * np.sin(base_phase) * ev.velocity * 0.5
 
     if diphthong_bolt == 0.0:
         return flat.astype(np.float32)
 
-    # 2) Thick Local Curve-Manifold Acoustic Diphthongs + Non-Monolithic 4-Filter Acoustic Atlas
+    # 2) Thick PhD-Grounded Local Acoustic Charts across all 5 Families (21 Instruments)
     inst = ev.instrument.lower()
+
     if ev.family == "woodwinds":
-        # Embouchure onset diphthong: bandpass-shaped breath chiff + gentle pitch settle + vibrato bloom
-        vib_delay = np.clip((t - 0.14) / 0.22, 0.0, 1.0)
-        pitch_curve = ev.freq_hz * (1.0 - 0.012 * np.exp(-t / 0.024) + 0.006 * vib_delay * np.sin(2.0 * np.pi * 5.2 * t))
-        ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
+        vib_delay = np.clip((t - 0.13) / 0.20, 0.0, 1.0)
         if inst == "flute":
-            det = 1.0 * np.sin(ph) + 0.26 * np.sin(2 * ph + 0.2) + 0.07 * np.sin(3 * ph)
-            chiff = 0.22 * np.exp(-t / 0.032) * shape_attack_band_noise(rng.standard_normal(n), 2400.0, q=2.4)
+            # Fabre & Hirschberg (2000): edge-tone octave overblow chiff (2*f0 spikes in first 32 ms)
+            # + continuous airy jet breath turbulence (1.8-6 kHz) + gentle embouchure vibrato
+            pitch_curve = ev.freq_hz * (1.0 - 0.011 * np.exp(-t / 0.022) + 0.007 * vib_delay * np.sin(2.0 * np.pi * 5.4 * t))
+            ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
+            overblow = 0.65 * np.exp(-t / 0.026) * np.sin(2.0 * ph + 0.3)
+            det = 1.0 * np.sin(ph) + (0.28 + 0.14 * ev.velocity) * np.sin(2.0 * ph + 0.2) + 0.08 * np.sin(3.0 * ph) + overblow
+            jet_hi = shape_attack_band_noise(rng.standard_normal(n), 3100.0, q=1.3)
+            chiff = (0.30 * np.exp(-t / 0.032) + 0.065) * jet_hi
         elif inst == "clarinet":
-            det = 1.0 * np.sin(ph) + 0.05 * np.sin(2 * ph) + 0.52 * np.sin(3 * ph) + 0.22 * np.sin(5 * ph) + 0.09 * np.sin(7 * ph)
-            chiff = 0.12 * np.exp(-t / 0.022) * shape_attack_band_noise(rng.standard_normal(n), 1500.0, q=2.8)
+            # Benade (1976) / Wolfe & Smith (UNSW): odd harmonics strictly dominate BELOW 1,500 Hz
+            # tone-hole cutoff f_c, while even harmonics enter smoothly ABOVE 1,500 Hz!
+            pitch_curve = ev.freq_hz * (1.0 - 0.008 * np.exp(-t / 0.018) + 0.004 * vib_delay * np.sin(2.0 * np.pi * 5.0 * t))
+            ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
+            det = np.zeros(n, dtype=np.float64)
+            f_cut = 1500.0
+            max_k = min(14, max(6, int((SR * 0.40) / max(ev.freq_hz, 80.0))))
+            for k in range(1, max_k + 1):
+                fk = k * ev.freq_hz
+                if k % 2 == 1:
+                    odd_w = 1.0
+                else:
+                    # Smooth sigmoid transition at Benade's 1,500 Hz tone-hole cutoff!
+                    odd_w = 0.04 + 0.58 / (1.0 + math.exp(-(fk - f_cut) / 260.0))
+                det += (odd_w / (k ** 0.92)) * np.sin(k * ph)
+            chiff = (0.14 * np.exp(-t / 0.020) + 0.025) * shape_attack_band_noise(rng.standard_normal(n), 1700.0, q=2.2)
         elif inst in ("oboe", "bassoon"):
-            f_mult = 0.5 if inst == "bassoon" else 1.0
-            ph2 = ph * f_mult
-            det = 0.55 * np.sin(ph2) + 0.85 * np.sin(2 * ph2) + 0.65 * np.sin(3 * ph2 + 0.4) + 0.35 * np.sin(4 * ph2) + 0.14 * np.sin(5 * ph2)
-            chiff = 0.11 * np.exp(-t / 0.018) * shape_attack_band_noise(rng.standard_normal(n), 1200.0 if inst == "oboe" else 620.0, q=2.6)
+            # Meyer (2009) / Almeida & Wolfe (UNSW): conical double-reed with weakened k=1,
+            # rich upper spectrum through twin fixed formants, and crisp double-reed crow onset!
+            pitch_curve = ev.freq_hz * (1.0 - 0.009 * np.exp(-t / 0.016) + 0.0065 * vib_delay * np.sin(2.0 * np.pi * (5.6 if inst == "oboe" else 4.8) * t))
+            ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
+            max_k = min(16, max(7, int((SR * 0.40) / max(ev.freq_hz, 55.0))))
+            det = np.zeros(n, dtype=np.float64)
+            for k in range(1, max_k + 1):
+                # Conical double reed suppresses k=1 relative to k=2..4!
+                w_k = (0.48 if inst == "oboe" else 0.52) if k == 1 else (1.0 / (k ** 0.78))
+                det += w_k * np.sin(k * ph + 0.25 * k)
+            chiff = (0.15 * np.exp(-t / 0.018) + 0.022) * shape_attack_band_noise(rng.standard_normal(n), 1400.0 if inst == "oboe" else 680.0, q=2.4)
+        elif inst == "saxophone":
+            # Benade (1976) / Scavone (McGill) / Wolfe & Smith: wide conical single-reed bore
+            # -> full even+odd harmonic series + expressive pitch scoop + warm reed breath!
+            pitch_curve = ev.freq_hz * (1.0 - 0.018 * np.exp(-t / 0.028) + 0.009 * vib_delay * np.sin(2.0 * np.pi * 5.2 * t))
+            ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
+            max_k = min(16, max(8, int((SR * 0.40) / max(ev.freq_hz, 80.0))))
+            det = np.zeros(n, dtype=np.float64)
+            for k in range(1, max_k + 1):
+                det += (1.0 / (k ** 0.88)) * np.sin(k * ph + 0.15 * k)
+            chiff = (0.16 * np.exp(-t / 0.026) + 0.040) * shape_attack_band_noise(rng.standard_normal(n), 1850.0, q=1.8)
         else:
-            det = np.sin(ph)
+            det = np.sin(base_phase)
             chiff = np.zeros(n)
-        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
-        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.78 + chiff) * ev.velocity
+        body = apply_body_resonator_bank(det / max(float(np.std(det)), 1e-6) * 0.42 + chiff, inst, velocity=ev.velocity)
+        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.80) * ev.velocity
 
     elif ev.family == "brass":
-        # Risset (1969) nonlinear brightness flare + lip-buzz scoop + resonant brass bell filter
-        swell = np.sin(np.minimum(t / max(ev.dur_s * 0.38, 0.07), 1.0) * (np.pi / 2.0))
-        lip_scoop = ev.freq_hz * (1.0 - 0.022 * np.exp(-t / 0.020) + 0.0035 * np.sin(2.0 * np.pi * 4.5 * t))
+        # Risset (1969) harmonic onset delay + Gilbert & Campbell nonlinear shock-wave cuivre flare!
+        swell_t = {"trumpet": 0.24, "horn": 0.42, "trombone": 0.34, "tuba": 0.48}.get(inst, 0.35)
+        swell = np.sin(np.minimum(t / max(ev.dur_s * swell_t, 0.06), 1.0) * (np.pi / 2.0))
+        scoop = {"trumpet": 0.018, "horn": 0.022, "trombone": 0.024, "tuba": 0.026}.get(inst, 0.020)
+        lip_scoop = ev.freq_hz * (1.0 - scoop * np.exp(-t / 0.022) + 0.0035 * np.sin(2.0 * np.pi * 4.5 * t))
         ph = 2.0 * np.pi * np.cumsum(lip_scoop) / SR
-        n_harm = 7 if inst == "trumpet" else (5 if inst == "horn" else 6)
+        n_harm = {"trumpet": 12, "trombone": 10, "horn": 6, "tuba": 5}.get(inst, 7)
+        # Nonlinear brassiness index (cylindrical bores shock-steepen sharply at high velocity!)
+        cuivre = {"trumpet": 1.0, "trombone": 0.85, "horn": 0.42, "tuba": 0.30}.get(inst, 0.6)
         det = np.zeros(n, dtype=np.float64)
         for k in range(1, n_harm + 1):
-            hk_env = (swell ** (0.48 * k)) * (ev.velocity ** (0.28 * (k - 1)))
-            det += (hk_env / (k ** 0.85)) * np.sin(k * ph + 0.1 * k)
-        buzz = 0.10 * np.exp(-t / 0.020) * shape_attack_band_noise(rng.standard_normal(n), 1300.0 if inst == "trumpet" else 650.0, q=2.5)
-        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
-        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82 + buzz) * ev.velocity
+            hk_env = (swell ** (0.45 * k)) * (ev.velocity ** (0.30 * (k - 1) * (1.3 - 0.5 * cuivre)))
+            roll = 0.72 if cuivre > 0.7 else 1.05
+            det += (hk_env / (k ** roll)) * np.sin(k * ph + 0.12 * k)
+        buzz_f = {"trumpet": 1450.0, "trombone": 820.0, "horn": 620.0, "tuba": 320.0}.get(inst, 900.0)
+        buzz = 0.11 * np.exp(-t / 0.020) * shape_attack_band_noise(rng.standard_normal(n), buzz_f, q=2.4)
+        body = apply_body_resonator_bank(det / max(float(np.std(det)), 1e-6) * 0.42 + buzz, inst, velocity=ev.velocity)
+        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82) * ev.velocity
 
     elif ev.family == "strings":
-        # Helmholtz stick-slip bow-rosin onset + real wooden violin/cello body resonator bank (A0, B1, Bridge Hill)
-        bow_bite = np.exp(-t / 0.042) * shape_attack_band_noise(rng.standard_normal(n), 2100.0 if inst == "violin" else 900.0, q=2.2) * 0.16
-        vib_env = np.clip((t - 0.11) / 0.20, 0.0, 1.0)
-        f_bow = ev.freq_hz * (1.0 + 0.0085 * vib_env * np.sin(2.0 * np.pi * 5.6 * t))
+        # Helmholtz (1863) / McIntyre-Schumacher-Woodhouse (1983) / Jansson (1997) / Mathews-Kohut (1973):
+        # Full 26-harmonic bowed sawtooth + bow-bridge comb + wood-box k=1 radiation roll-in +
+        # continuous horsehair rosin silk + 22 Hz bow-friction micro-jitter + sharp wood resonances & dip!
+        cfg = {
+            "violin":      (6.0, 0.0115, 1.0 / 9.2, 0.58, 3900.0, 1950.0, 0.075, 0.020),
+            "viola":       (5.6, 0.0102, 1.0 / 8.8, 0.52, 3100.0, 1450.0, 0.070, 0.024),
+            "cello":       (5.2, 0.0092, 1.0 / 8.5, 0.46, 2350.0, 1050.0, 0.068, 0.030),
+            "double_bass": (4.4, 0.0070, 1.0 / 8.0, 0.42, 1450.0, 620.0,  0.075, 0.042),
+        }.get(inst, (5.8, 0.010, 1.0 / 9.0, 0.55, 3200.0, 1500.0, 0.070, 0.025))
+        vib_rate, vib_depth, beta, k1_rad, ros_hi_f, ros_mid_f, silk_lvl, atk_s = cfg
+
+        vib_delay = np.clip((t - 0.10) / 0.16, 0.0, 1.0)
+        f_bow = ev.freq_hz * (1.0 - 0.0075 * np.exp(-t / 0.016) + vib_depth * vib_delay * np.sin(2.0 * np.pi * vib_rate * t))
         ph = 2.0 * np.pi * np.cumsum(f_bow) / SR
+
+        max_k = min(26, max(10, int((SR * 0.43) / max(ev.freq_hz, 40.0))))
         det = np.zeros(n, dtype=np.float64)
-        for k in range(1, 9):
-            det += (1.0 / (k ** 1.05)) * np.sin(k * ph)
-        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
-        # Soft bow attack curve (50ms smooth bow catch instead of sharp digital click)
-        bow_env = env_flat.copy()
-        b_atk = min(int(0.055 * SR), n // 3)
+        for k in range(1, max_k + 1):
+            comb = abs(math.sin(k * math.pi * beta) / max(k * math.pi * beta, 1e-6))
+            rad_eff = k1_rad if k == 1 else (0.92 if k == 2 else 1.0)
+            amp_k = rad_eff * (0.30 + 0.70 * comb) / (k ** 0.70)
+            sign_k = 1.0 if (k % 2 == 1) else -1.0
+            det += (sign_k * amp_k) * np.sin(k * ph)
+
+        bow_jitter = 1.0 + 0.055 * shape_attack_band_noise(rng.standard_normal(n), 22.0, q=0.9)
+        det = det * bow_jitter
+
+        rosin_hi = shape_attack_band_noise(rng.standard_normal(n), ros_hi_f, q=1.2)
+        rosin_mid = shape_attack_band_noise(rng.standard_normal(n), ros_mid_f, q=1.6)
+        bow_catch = np.exp(-t / (atk_s * 1.15)) * (0.34 * rosin_hi + 0.16 * rosin_mid)
+        bow_sustain_silk = silk_lvl * (0.72 + 0.28 * np.sin(2.0 * np.pi * vib_rate * t)) * rosin_hi
+
+        excited = det / max(float(np.std(det)), 1e-6) * 0.42 + bow_catch + bow_sustain_silk
+        body = apply_body_resonator_bank(excited, inst, velocity=ev.velocity)
+
+        bow_env = np.ones(n, dtype=np.float64)
+        b_atk = min(int(atk_s * SR), n // 3)
+        b_rel = min(int(0.052 * SR), n // 3)
         if b_atk > 0:
-            bow_env[:b_atk] = np.sin(np.linspace(0.0, np.pi / 2.0, b_atk))
-        rich = bow_env * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.80 + bow_bite) * ev.velocity
+            bow_env[:b_atk] = np.sin(np.linspace(0.0, np.pi / 2.0, b_atk)) ** 0.80
+        if b_rel > 0:
+            bow_env[-b_rel:] = np.cos(np.linspace(0.0, np.pi / 2.0, b_rel))
+        arch = 0.82 + 0.18 * np.sin(np.pi * np.clip(t / max(ev.dur_s, 0.05), 0.0, 1.0))
+        rich = bow_env * arch * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+    elif ev.family == "plucked_struck":
+        # NEW 5th Family: Piano (Fletcher 1964 + Weinreich 1977), Harp (Le Carrou), Guitar (Richardson), Harpsichord (Fletcher 1977)
+        if inst == "piano":
+            # Fletcher (1964) stiffness inharmonicity B*k^2 + Weinreich (1977) coupled unison two-stage decay!
+            B = 0.00018 * (ev.freq_hz / 261.63) ** 0.65
+            beta = 1.0 / 7.8  # classic hammer strike position ~1/8 string length
+            max_k = min(18, max(8, int((SR * 0.42) / max(ev.freq_hz, 40.0))))
+            det = np.zeros(n, dtype=np.float64)
+            # Pitch-dependent decay (low notes sustain longer, high notes decay faster)
+            tau_base = max(0.32, 1.35 * (261.63 / max(ev.freq_hz, 60.0)) ** 0.45)
+            for k in range(1, max_k + 1):
+                fk = k * ev.freq_hz * math.sqrt(1.0 + B * k * k)
+                if fk >= SR * 0.45:
+                    break
+                comb = abs(math.sin(k * math.pi * beta))
+                # Askenfelt-Jansson felt hammer velocity brightness: loud strikes excite upper harmonics!
+                vel_bright = (ev.velocity ** (0.35 * (k - 1)))
+                # Weinreich (1977) two-stage coupled decay: fast prompt sound + slow sympathetic aftersound!
+                tau_prompt = tau_base / (k ** 1.15) * 0.42
+                tau_after = tau_base / (k ** 0.85) * 1.45
+                env_k = 0.68 * np.exp(-t / max(tau_prompt, 0.015)) + 0.32 * np.exp(-t / max(tau_after, 0.04))
+                # Subtle 3-string unison mistuning beat (~0.65 Hz) for authentic grand-piano warmth!
+                beat = 0.62 * np.sin(2.0 * np.pi * fk * t) + 0.38 * np.sin(2.0 * np.pi * (fk + 0.45 + 0.08 * k) * t + 0.4)
+                det += (vel_bright * (0.25 + 0.75 * comb) / (k ** 0.95)) * env_k * beat
+            hammer_thump = 0.20 * np.exp(-t / 0.009) * shape_attack_band_noise(rng.standard_normal(n), 1250.0, q=1.5)
+            atk_s = np.sin(np.minimum(t / 0.005, 1.0) * (np.pi / 2.0))
+            excited = atk_s * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.82 + hammer_thump)
+        elif inst == "harp":
+            # Le Carrou & Gautier (Sorbonne/CNRS): soft finger pluck beta=0.28 + rounded crystalline decay!
+            beta = 0.28
+            max_k = min(16, max(7, int((SR * 0.42) / max(ev.freq_hz, 60.0))))
+            det = np.zeros(n, dtype=np.float64)
+            tau_base = max(0.45, 1.65 * (261.63 / max(ev.freq_hz, 65.0)) ** 0.40)
+            for k in range(1, max_k + 1):
+                comb = abs(math.sin(k * math.pi * beta))
+                env_k = np.exp(-t / max(tau_base / (k ** 1.25), 0.015))
+                det += ((0.15 + 0.85 * comb) / (k ** 1.15)) * env_k * np.sin(2.0 * np.pi * k * ev.freq_hz * t)
+            finger_pl = 0.14 * np.exp(-t / 0.012) * shape_attack_band_noise(rng.standard_normal(n), 1400.0, q=1.8)
+            atk_s = np.sin(np.minimum(t / 0.007, 1.0) * (np.pi / 2.0))
+            excited = atk_s * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.82 + finger_pl)
+        elif inst == "guitar":
+            # Richardson (Cardiff): nylon string plucked near soundhole beta=0.18 + fingernail click + wood decay!
+            beta = 0.18
+            max_k = min(18, max(8, int((SR * 0.42) / max(ev.freq_hz, 75.0))))
+            det = np.zeros(n, dtype=np.float64)
+            tau_base = max(0.35, 1.15 * (220.0 / max(ev.freq_hz, 80.0)) ** 0.35)
+            for k in range(1, max_k + 1):
+                comb = abs(math.sin(k * math.pi * beta))
+                env_k = np.exp(-t / max(tau_base / (k ** 1.10), 0.012))
+                # Brief pluck pitch drop from string tension release
+                ph_k = 2.0 * np.pi * k * ev.freq_hz * (t + 0.00018 * (1.0 - np.exp(-t / 0.015)))
+                det += ((0.20 + 0.80 * comb) / (k ** 0.98)) * env_k * np.sin(ph_k)
+            nail_click = 0.24 * np.exp(-t / 0.007) * shape_attack_band_noise(rng.standard_normal(n), 2800.0, q=1.6)
+            atk_s = np.sin(np.minimum(t / 0.004, 1.0) * (np.pi / 2.0))
+            excited = atk_s * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.82 + nail_click)
+        else:
+            # Harpsichord (Fletcher 1977 / Valimaki): stiff quill close to bridge (beta=0.11), sparkling metal wire!
+            beta = 0.11
+            max_k = min(24, max(10, int((SR * 0.43) / max(ev.freq_hz, 65.0))))
+            det = np.zeros(n, dtype=np.float64)
+            tau_base = max(0.28, 0.95 * (261.63 / max(ev.freq_hz, 65.0)) ** 0.35)
+            for k in range(1, max_k + 1):
+                comb = abs(math.sin(k * math.pi * beta))
+                env_k = np.exp(-t / max(tau_base / (k ** 0.82), 0.018))
+                det += ((0.25 + 0.75 * comb) / (k ** 0.72)) * env_k * np.sin(2.0 * np.pi * k * ev.freq_hz * t)
+            quill = 0.30 * np.exp(-t / 0.006) * shape_attack_band_noise(rng.standard_normal(n), 4600.0, q=1.4)
+            atk_s = np.sin(np.minimum(t / 0.003, 1.0) * (np.pi / 2.0))
+            excited = atk_s * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.82 + quill)
+
+        body = apply_body_resonator_bank(excited, inst, velocity=ev.velocity)
+        # Smooth damper release on final 35 ms
+        rel_p = min(int(0.035 * SR), n // 4)
+        if rel_p > 0:
+            body[-rel_p:] *= np.linspace(1.0, 0.0, rel_p)
+        rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
 
     elif ev.family == "percussion":
-        # Perry Cook PhISM multi-DOF modal synthesis + acoustic kettle/bar/wire body resonators
+        # Rayleigh (1877) + Rossing (1976-2000) + Cook (1997) PhISM + Chaigne / Touze
         if inst == "timpani":
             f_glide = ev.freq_hz * (1.14 - 0.14 * np.exp(-t / 0.045))
             ph = 2.0 * np.pi * np.cumsum(f_glide) / SR
             atk_s = np.sin(np.minimum(t / 0.018, 1.0) * (np.pi / 2.0))
             det = (
-                1.00 * np.exp(-t / 0.24) * np.sin(ph)
-                + 0.45 * np.exp(-t / 0.15) * np.sin(1.594 * ph)
-                + 0.22 * np.exp(-t / 0.09) * np.sin(2.136 * ph)
-                + 0.12 * np.exp(-t / 0.06) * np.sin(2.296 * ph)
+                1.00 * np.exp(-t / 0.28) * np.sin(ph)
+                + 0.45 * np.exp(-t / 0.17) * np.sin(1.504 * ph)   # Rossing air-loaded near-fifth!
+                + 0.24 * np.exp(-t / 0.11) * np.sin(1.995 * ph)   # Air-loaded octave!
+                + 0.12 * np.exp(-t / 0.07) * np.sin(2.440 * ph)
             )
             body = apply_body_resonator_bank(atk_s * det, "timpani", velocity=ev.velocity)
             rich = body * 0.85 * ev.velocity
+        elif inst == "vibraphone":
+            # Rossing (2000): aluminum bar 1 : 4.0 : 9.98 + motorized 5.5 Hz butterfly-valve tremolo!
+            atk_s = np.sin(np.minimum(t / 0.006, 1.0) * (np.pi / 2.0))
+            trem = 0.72 + 0.28 * np.sin(2.0 * np.pi * 5.5 * t)
+            ph = 2.0 * np.pi * ev.freq_hz * t
+            det = atk_s * (
+                1.00 * trem * np.exp(-t / 0.85) * np.sin(ph)
+                + 0.22 * np.exp(-t / 0.18) * np.sin(4.0 * ph)
+                + 0.07 * np.exp(-t / 0.05) * np.sin(9.98 * ph)
+            )
+            body = apply_body_resonator_bank(det, "vibraphone", velocity=ev.velocity)
+            rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82) * ev.velocity
+        elif inst == "tubular_bells":
+            # Rossing & Perrin (1987): virtual strike-tone chime ratios (0.50, 1.00, 1.50, 2.00, 2.76, 3.76)
+            atk_s = np.sin(np.minimum(t / 0.004, 1.0) * (np.pi / 2.0))
+            ph = 2.0 * np.pi * ev.freq_hz * t
+            det = atk_s * (
+                0.28 * np.exp(-t / 1.10) * np.sin(0.50 * ph)
+                + 0.85 * np.exp(-t / 0.90) * np.sin(1.00 * ph)
+                + 0.60 * np.exp(-t / 0.65) * np.sin(1.50 * ph)
+                + 0.42 * np.exp(-t / 0.45) * np.sin(2.00 * ph)
+                + 0.25 * np.exp(-t / 0.28) * np.sin(2.76 * ph)
+                + 0.14 * np.exp(-t / 0.16) * np.sin(3.76 * ph)
+            )
+            body = apply_body_resonator_bank(det, "tubular_bells", velocity=ev.velocity)
+            rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82) * ev.velocity
         elif inst == "cymbal":
             atk_s = np.sin(np.minimum(t / 0.040, 1.0) * (np.pi / 2.0))
-            sh = shape_attack_band_noise(rng.standard_normal(n), 4600.0, q=1.2) * np.exp(-t / 0.30) * 0.50
-            modes = sum(0.16 * np.exp(-t / (0.22 + 0.04 * i)) * np.sin(2.0 * np.pi * (ev.freq_hz * r) * t)
-                        for i, r in enumerate((1.0, 1.47, 2.09, 2.86, 3.71, 4.93)))
+            sh = shape_attack_band_noise(rng.standard_normal(n), 4800.0, q=1.1) * np.exp(-t / 0.34) * 0.52
+            modes = sum(
+                0.16 * np.exp(-t / (0.24 + 0.04 * i)) * np.sin(2.0 * np.pi * (ev.freq_hz * r) * t)
+                for i, r in enumerate((1.0, 1.47, 2.09, 2.86, 3.71, 4.93))
+            )
             body = apply_body_resonator_bank(atk_s * (sh + modes), "cymbal", velocity=ev.velocity)
             rich = body * 0.72 * ev.velocity
         elif inst == "snare":
@@ -173,9 +349,14 @@ def synth_note_on_manifold(
             body = apply_body_resonator_bank(atk_s * (shell + wires), "snare", velocity=ev.velocity)
             rich = body * 0.78 * ev.velocity
         else:
+            # Rosewood Marimba (Rossing 1:4:10 arch-cut bar)
             atk_s = np.sin(np.minimum(t / 0.005, 1.0) * (np.pi / 2.0))
             ph = 2.0 * np.pi * ev.freq_hz * t
-            det = atk_s * (np.exp(-t / 0.20) * np.sin(ph) + 0.20 * np.exp(-t / 0.045) * np.sin(4.0 * ph))
+            det = atk_s * (
+                np.exp(-t / 0.22) * np.sin(ph)
+                + 0.22 * np.exp(-t / 0.050) * np.sin(4.0 * ph)
+                + 0.06 * np.exp(-t / 0.018) * np.sin(10.0 * ph)
+            )
             body = apply_body_resonator_bank(det, "marimba", velocity=ev.velocity)
             rich = body * 0.85 * ev.velocity
     else:
@@ -191,17 +372,14 @@ def render_orchestral_passage_with_percussion_wrap(
     diphthong_bolt: float = 1.0,
 ) -> Tuple[np.ndarray, Dict[str, float]]:
     """
-    Renders a multi-family orchestral passage (e.g. Flute -> Brass -> Strings -> Oboe+Bassoon).
-    When wrap_percussion_hinges=True (and diphthong_bolt > 0): automatically inserts
-    a multi-DOF Timpani+Cymbal Percussion Wrap across family handoffs while damping
-    outgoing continuous pitched resonance to zero inter-manifold harmonic clash!
+    Renders a multi-family orchestral passage with optional Percussion-Wrap Hinges
+    that clear inter-family harmonic clash and exact Toggle-OFF = 0.0 parity.
     """
     total_s = max(ev.start_s + ev.dur_s for ev in events) + 0.4
     n_tot = int(math.ceil(total_s * SR))
     mix = np.zeros(n_tot, dtype=np.float64)
     fam_envs: Dict[str, np.ndarray] = {}
 
-    # Detect family handoff timestamps
     handoffs: List[Tuple[float, float]] = []
     sorted_evs = sorted(events, key=lambda e: e.start_s)
     for i in range(1, len(sorted_evs)):
@@ -214,12 +392,10 @@ def render_orchestral_passage_with_percussion_wrap(
         s1 = min(s0 + len(sig), n_tot)
         seg = sig[: s1 - s0].copy()
 
-        # Apply clean breath-release window right before a family handoff when percussion wrap is ON!
         if wrap_percussion_hinges and diphthong_bolt > 0.0 and ev.family != "percussion":
             for t_h, _ in handoffs:
                 h_samp = int(round(t_h * SR))
                 if s0 < h_samp < s1:
-                    # Smoothly release outgoing pitched resonance 30ms before handoff
                     cut_end = max(s0, h_samp - int(0.025 * SR))
                     fade_len = min(int(0.060 * SR), cut_end - s0)
                     if fade_len > 0:
@@ -232,7 +408,6 @@ def render_orchestral_passage_with_percussion_wrap(
                 fam_envs[ev.family] = np.zeros(n_tot, dtype=np.float64)
             fam_envs[ev.family][s0:s1] = np.maximum(fam_envs[ev.family][s0:s1], np.abs(seg))
 
-    # Add multi-DOF Percussion Wrap at each family handoff!
     if wrap_percussion_hinges and diphthong_bolt > 0.0:
         for hi, (t_h, next_f) in enumerate(handoffs):
             t_start = max(0.0, t_h - 0.03)
@@ -243,14 +418,12 @@ def render_orchestral_passage_with_percussion_wrap(
                 s1 = min(s0 + len(p_sig), n_tot)
                 mix[s0:s1] += p_sig[: s1 - s0]
 
-    # Measure pairwise pitched inter-family overlap energy
     fams = list(fam_envs.keys())
     overlap = 0.0
     for i in range(len(fams)):
         for j in range(i + 1, len(fams)):
             overlap += float(np.mean(fam_envs[fams[i]] * fam_envs[fams[j]]))
 
-    # Apply subtle wooden-chamber early reflections strictly when diphthong_bolt > 0 (Toggle-OFF = 0.0!)
     if diphthong_bolt > 0.0:
         mix = apply_chamber_air_reflections(mix, wet=0.22 * float(diphthong_bolt)).astype(np.float64)
 
@@ -261,5 +434,5 @@ def render_orchestral_passage_with_percussion_wrap(
         "n_handoffs": len(handoffs),
         "pitched_interfamily_overlap": round(overlap, 6),
         "crest_factor": round(peak / max(rms, 1e-6), 3),
-        "acoustic_atlas": "multi_filter_4stage_schroeder" if diphthong_bolt > 0.0 else "flat_scaffold_off",
+        "acoustic_atlas": "phd_21instrument_5family_schroeder" if diphthong_bolt > 0.0 else "flat_scaffold_off",
     }

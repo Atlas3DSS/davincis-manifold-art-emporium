@@ -1,150 +1,150 @@
 {
   "foveal_gauge_pairs": {
-    "Violin x Horn (A4 Unison)": {
+    "Violin x Viola (A4 Unison)": {
       "goal": "fuse",
       "verdict": "CONSTRUCTIVE_FOVEAL_METAMER",
-      "foveal_lock_score": 0.8093,
-      "foveal_distance": 0.4989,
-      "critical_band_roughness_nogood": 0.0181,
-      "fusion_coherence_score": 0.7969,
-      "character_separation_clarity": 0.1907,
+      "foveal_lock_score": 0.9428,
+      "foveal_distance": 0.2631,
+      "critical_band_roughness_nogood": 0.0961,
+      "fusion_coherence_score": 0.8658,
+      "character_separation_clarity": 0.0572,
       "recommended_dicke_alpha": 0.5,
       "recommend_percussion_wrap": false,
       "signature_a": {
         "fpeak_hz": 440.08,
-        "thirdq_hz": 874.45,
-        "stdev_bw_hz": 653.06,
-        "centroid_hz": 756.12,
-        "rms": 0.325302,
-        "attack_sustain_ratio": 0.7736
+        "thirdq_hz": 2658.0,
+        "stdev_bw_hz": 1545.44,
+        "centroid_hz": 1931.03,
+        "rms": 0.120666,
+        "attack_sustain_ratio": 0.9505
       },
       "signature_b": {
         "fpeak_hz": 440.08,
-        "thirdq_hz": 444.8,
-        "stdev_bw_hz": 310.91,
-        "centroid_hz": 591.63,
-        "rms": 0.360863,
-        "attack_sustain_ratio": 0.286
+        "thirdq_hz": 1776.83,
+        "stdev_bw_hz": 1119.24,
+        "centroid_hz": 1655.18,
+        "rms": 0.137595,
+        "attack_sustain_ratio": 0.8985
       },
       "fusion_alpha": 0.5,
       "fused_signature": {
         "fpeak_hz": 440.08,
-        "thirdq_hz": 440.76,
-        "stdev_bw_hz": 416.91,
-        "centroid_hz": 588.65,
-        "rms": 0.41752,
-        "attack_sustain_ratio": 0.552
+        "thirdq_hz": 2216.24,
+        "stdev_bw_hz": 1357.47,
+        "centroid_hz": 1633.66,
+        "rms": 0.144356,
+        "attack_sustain_ratio": 1.1306
       },
-      "pair": "violin(440.0Hz) x horn(440.0Hz)"
+      "pair": "violin(440.0Hz) x viola(440.0Hz)"
     },
-    "Oboe x Violin (C5 Unison)": {
+    "Violin x Horn (A4 Orthogonal)": {
       "goal": "fuse",
       "verdict": "ORTHOGONAL_HARMONY",
-      "foveal_lock_score": 0.2439,
-      "foveal_distance": 1.2884,
-      "critical_band_roughness_nogood": 0.0617,
-      "fusion_coherence_score": 0.2311,
-      "character_separation_clarity": 0.7561,
+      "foveal_lock_score": 0.1459,
+      "foveal_distance": 1.5049,
+      "critical_band_roughness_nogood": 0.0489,
+      "fusion_coherence_score": 0.1398,
+      "character_separation_clarity": 0.8541,
       "recommended_dicke_alpha": 0.35,
       "recommend_percussion_wrap": false,
       "signature_a": {
-        "fpeak_hz": 1046.38,
-        "thirdq_hz": 1052.44,
-        "stdev_bw_hz": 375.53,
-        "centroid_hz": 1156.76,
-        "rms": 0.304973,
-        "attack_sustain_ratio": 0.8601
+        "fpeak_hz": 440.08,
+        "thirdq_hz": 2658.0,
+        "stdev_bw_hz": 1545.44,
+        "centroid_hz": 1931.03,
+        "rms": 0.120666,
+        "attack_sustain_ratio": 0.9505
       },
       "signature_b": {
-        "fpeak_hz": 523.19,
-        "thirdq_hz": 528.57,
-        "stdev_bw_hz": 594.44,
-        "centroid_hz": 746.48,
-        "rms": 0.417715,
-        "attack_sustain_ratio": 0.7727
+        "fpeak_hz": 440.08,
+        "thirdq_hz": 440.42,
+        "stdev_bw_hz": 251.72,
+        "centroid_hz": 539.07,
+        "rms": 0.396077,
+        "attack_sustain_ratio": 0.305
       },
       "fusion_alpha": 0.5,
       "fused_signature": {
-        "fpeak_hz": 523.19,
-        "thirdq_hz": 1046.38,
-        "stdev_bw_hz": 555.59,
-        "centroid_hz": 864.31,
-        "rms": 0.386079,
-        "attack_sustain_ratio": 0.8122
+        "fpeak_hz": 440.08,
+        "thirdq_hz": 440.42,
+        "stdev_bw_hz": 580.13,
+        "centroid_hz": 613.65,
+        "rms": 0.31853,
+        "attack_sustain_ratio": 0.4313
       },
-      "pair": "oboe(523.2Hz) x violin(523.2Hz)"
+      "pair": "violin(440.0Hz) x horn(440.0Hz)"
     },
     "Trumpet x Oboe (A4/Bb4 m2)": {
       "goal": "fuse",
       "verdict": "DISSONANT_NOGOOD_CLASH",
-      "foveal_lock_score": 0.2305,
-      "foveal_distance": 1.314,
-      "critical_band_roughness_nogood": 0.2598,
-      "fusion_coherence_score": 0.1796,
-      "character_separation_clarity": 0.7695,
+      "foveal_lock_score": 0.1945,
+      "foveal_distance": 1.388,
+      "critical_band_roughness_nogood": 0.307,
+      "fusion_coherence_score": 0.1437,
+      "character_separation_clarity": 0.8055,
       "recommended_dicke_alpha": 0.2,
       "recommend_percussion_wrap": true,
       "signature_a": {
         "fpeak_hz": 440.08,
-        "thirdq_hz": 1319.92,
-        "stdev_bw_hz": 649.41,
-        "centroid_hz": 949.71,
-        "rms": 0.279088,
-        "attack_sustain_ratio": 0.2382
+        "thirdq_hz": 1324.96,
+        "stdev_bw_hz": 914.38,
+        "centroid_hz": 1233.26,
+        "rms": 0.258246,
+        "attack_sustain_ratio": 0.2711
       },
       "signature_b": {
         "fpeak_hz": 932.32,
-        "thirdq_hz": 1393.94,
-        "stdev_bw_hz": 378.92,
-        "centroid_hz": 1083.18,
-        "rms": 0.282259,
-        "attack_sustain_ratio": 0.8718
+        "thirdq_hz": 2785.86,
+        "stdev_bw_hz": 1288.34,
+        "centroid_hz": 1781.67,
+        "rms": 0.200217,
+        "attack_sustain_ratio": 0.8804
       },
       "fusion_alpha": 0.5,
       "fused_signature": {
         "fpeak_hz": 440.08,
-        "thirdq_hz": 1324.63,
-        "stdev_bw_hz": 544.61,
-        "centroid_hz": 1011.88,
-        "rms": 0.28067,
-        "attack_sustain_ratio": 0.631
+        "thirdq_hz": 1768.41,
+        "stdev_bw_hz": 1091.14,
+        "centroid_hz": 1424.34,
+        "rms": 0.231212,
+        "attack_sustain_ratio": 0.5711
       },
       "pair": "trumpet(440.0Hz) x oboe(466.2Hz)"
     },
     "Cello x Flute (A3 / E5)": {
       "goal": "fuse",
       "verdict": "ORTHOGONAL_HARMONY",
-      "foveal_lock_score": 0.027,
-      "foveal_distance": 2.0616,
-      "critical_band_roughness_nogood": 0.0128,
-      "fusion_coherence_score": 0.0267,
-      "character_separation_clarity": 0.973,
+      "foveal_lock_score": 0.0433,
+      "foveal_distance": 1.9216,
+      "critical_band_roughness_nogood": 0.017,
+      "fusion_coherence_score": 0.0427,
+      "character_separation_clarity": 0.9567,
       "recommended_dicke_alpha": 0.35,
       "recommend_percussion_wrap": false,
       "signature_a": {
         "fpeak_hz": 220.04,
-        "thirdq_hz": 220.38,
-        "stdev_bw_hz": 240.45,
-        "centroid_hz": 306.74,
-        "rms": 0.41208,
-        "attack_sustain_ratio": 0.7805
+        "thirdq_hz": 1314.53,
+        "stdev_bw_hz": 920.88,
+        "centroid_hz": 1085.34,
+        "rms": 0.128592,
+        "attack_sustain_ratio": 0.9074
       },
       "signature_b": {
         "fpeak_hz": 659.12,
-        "thirdq_hz": 659.79,
-        "stdev_bw_hz": 168.26,
-        "centroid_hz": 698.41,
-        "rms": 0.427198,
-        "attack_sustain_ratio": 0.8807
+        "thirdq_hz": 664.16,
+        "stdev_bw_hz": 518.64,
+        "centroid_hz": 806.02,
+        "rms": 0.186638,
+        "attack_sustain_ratio": 0.9632
       },
       "fusion_alpha": 0.5,
       "fused_signature": {
-        "fpeak_hz": 220.04,
-        "thirdq_hz": 659.45,
-        "stdev_bw_hz": 288.13,
-        "centroid_hz": 507.49,
-        "rms": 0.416304,
-        "attack_sustain_ratio": 0.8735
+        "fpeak_hz": 659.12,
+        "thirdq_hz": 1094.83,
+        "stdev_bw_hz": 716.54,
+        "centroid_hz": 914.59,
+        "rms": 0.159466,
+        "attack_sustain_ratio": 1.0122
       },
       "pair": "cello(220.0Hz) x flute(659.2Hz)"
     }
@@ -158,28 +158,28 @@
   "audiobook_dialogue_audit": {
     "goal": "separate",
     "verdict": "CLEAR_CHARACTER_SEPARATION",
-    "foveal_lock_score": 0.3757,
-    "foveal_distance": 1.0731,
-    "critical_band_roughness_nogood": 0.135,
-    "fusion_coherence_score": 0.3326,
-    "character_separation_clarity": 0.5526,
+    "foveal_lock_score": 0.376,
+    "foveal_distance": 1.0727,
+    "critical_band_roughness_nogood": 0.1366,
+    "fusion_coherence_score": 0.3324,
+    "character_separation_clarity": 0.5515,
     "recommended_dicke_alpha": 0.0,
     "recommend_percussion_wrap": false,
     "signature_a": {
       "fpeak_hz": 131.22,
       "thirdq_hz": 306.85,
-      "stdev_bw_hz": 297.97,
-      "centroid_hz": 275.74,
-      "rms": 0.257078,
-      "attack_sustain_ratio": 0.735
+      "stdev_bw_hz": 298.86,
+      "centroid_hz": 275.8,
+      "rms": 0.257115,
+      "attack_sustain_ratio": 0.7362
     },
     "signature_b": {
       "fpeak_hz": 234.85,
-      "thirdq_hz": 469.36,
-      "stdev_bw_hz": 461.12,
-      "centroid_hz": 412.68,
-      "rms": 0.274728,
-      "attack_sustain_ratio": 0.9592
+      "thirdq_hz": 469.69,
+      "stdev_bw_hz": 459.51,
+      "centroid_hz": 412.37,
+      "rms": 0.274877,
+      "attack_sustain_ratio": 0.9562
     }
   },
   "toggle_off_exact": true

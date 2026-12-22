@@ -41,6 +41,7 @@ from davincis_sound_deck.orchestral_manifold import (
     render_orchestral_passage_with_percussion_wrap,
     synth_note_on_manifold,
 )
+from davincis_sound_deck.phd_instrument_atlas import PHD_INSTRUMENT_ATLAS
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -245,7 +246,7 @@ class DaVinci_MoltAndBolt_KeyManager_Node:
 
 
 class DaVinci_SoundDeck_OrchestralVoice_Node:
-    """Synthesizes Woodwinds, Brass, or Strings on the acoustic curve manifold with embouchure/bow diphthongs."""
+    """Synthesizes any of 21 PhD-grounded instruments across 5 families on the acoustic curve manifold."""
     CATEGORY = "DaVinci Manifold Emporium/Sound Deck"
     RETURN_TYPES = ("AUDIO", "STRING")
     RETURN_NAMES = ("audio", "telemetry_json")
@@ -255,19 +256,30 @@ class DaVinci_SoundDeck_OrchestralVoice_Node:
     def INPUT_TYPES(cls) -> Dict[str, Any]:
         return {
             "required": {
-                "family": (["woodwinds", "brass", "strings", "percussion"], {"default": "woodwinds"}),
-                "instrument": (["flute", "oboe", "bassoon", "clarinet", "horn", "trumpet", "trombone", "violin", "cello", "timpani", "snare", "cymbal", "marimba"], {"default": "flute"}),
-                "freq_hz": ("FLOAT", {"default": 523.25, "min": 55.0, "max": 2093.0, "step": 1.0}),
+                "family": (["woodwinds", "brass", "strings", "plucked_struck", "percussion"], {"default": "strings"}),
+                "instrument": (sorted(PHD_INSTRUMENT_ATLAS.keys()), {"default": "violin"}),
+                "freq_hz": ("FLOAT", {"default": 523.25, "min": 32.0, "max": 3520.0, "step": 1.0}),
                 "dur_s": ("FLOAT", {"default": 1.5, "min": 0.1, "max": 10.0, "step": 0.1}),
                 "diphthong_bolt": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05}),
             }
         }
 
     def execute(self, family: str, instrument: str, freq_hz: float = 523.25, dur_s: float = 1.5, diphthong_bolt: float = 1.0):
-        ev = NoteEvent(family, instrument, freq_hz, 0.0, dur_s, 0.85)
+        spec = PHD_INSTRUMENT_ATLAS.get(instrument.lower())
+        eff_family = spec.family if spec is not None else family
+        ev = NoteEvent(eff_family, instrument, freq_hz, 0.0, dur_s, 0.85)
         wav = synth_note_on_manifold(ev, diphthong_bolt=diphthong_bolt)
         audio_dict = {"waveform": wav[None, None, :], "sample_rate": SR}
-        return (audio_dict, json.dumps({"family": family, "instrument": instrument, "diphthong_bolt": diphthong_bolt, "samples": len(wav)}))
+        return (
+            audio_dict,
+            json.dumps({
+                "family": eff_family,
+                "instrument": instrument,
+                "diphthong_bolt": diphthong_bolt,
+                "samples": len(wav),
+                "phd_lineage": list(spec.phd_lineage) if spec else [],
+            }),
+        )
 
 
 class DaVinci_SoundDeck_PercussionWrap_Node:

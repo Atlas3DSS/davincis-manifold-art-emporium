@@ -28,12 +28,20 @@ from .orchestral_manifold import (
     render_orchestral_passage_with_percussion_wrap,
     synth_note_on_manifold,
 )
+from .phd_instrument_atlas import (
+    PHD_INSTRUMENT_ATLAS,
+    InstrumentPhDSpec,
+    list_instruments_by_family,
+)
 
 __all__ = [
     "SR",
     "NoteEvent",
     "synth_note_on_manifold",
     "render_orchestral_passage_with_percussion_wrap",
+    "PHD_INSTRUMENT_ATLAS",
+    "InstrumentPhDSpec",
+    "list_instruments_by_family",
     "ETUDES",
     "EtudeSpec",
     "hz",

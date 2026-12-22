@@ -39,7 +39,8 @@ from davincis_sound_deck.babel_fish_deck import (
 )
 from davincis_sound_deck.etudes import ETUDES, render_etude
 from davincis_sound_deck.foveal_fusion_gauge import fuse_with_foveal_gauge, gauge_instrument_pair
-from davincis_sound_deck.orchestral_manifold import NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
+from davincis_sound_deck.orchestral_manifold import SR, NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
+from davincis_sound_deck.phd_instrument_atlas import PHD_INSTRUMENT_ATLAS
 from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
 from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
 from davincis_visual_deck.visual_manifold import (
@@ -111,11 +112,29 @@ def verify_core_and_nodes() -> None:
     hfo, _ = dicke_fuse_hf_visual(hfa, hfb, dicke_polarity=0.0)
     assert np.array_equal(hfo, hfa)
 
-    # Sound Deck 4-family Toggle-OFF = 0.0 + percussion wrap overlap reduction
-    for fam, inst in (("woodwinds", "flute"), ("brass", "horn"), ("strings", "cello"), ("percussion", "timpani")):
-        w0 = synth_note_on_manifold(NoteEvent(fam, inst, 330.0, 0.0, 0.4, 0.8), diphthong_bolt=0.0)
-        w1 = synth_note_on_manifold(NoteEvent(fam, inst, 330.0, 0.0, 0.4, 0.8), diphthong_bolt=1.0)
-        assert np.max(np.abs(w1 - w0)) > 1e-3
+    # Sound Deck 5-family, 23-instrument PhD acoustic atlas verification + Toggle-OFF = 0.0
+    assert len(PHD_INSTRUMENT_ATLAS) == 23
+    for inst_name, spec in PHD_INSTRUMENT_ATLAS.items():
+        assert len(spec.phd_lineage) >= 2, f"Missing PhD lineage for {inst_name}"
+        f_test = max(spec.typical_range_hz[0] * 1.4, min(spec.typical_range_hz[1] * 0.6, 440.0))
+        w0 = synth_note_on_manifold(NoteEvent(spec.family, inst_name, f_test, 0.0, 0.5, 0.8), diphthong_bolt=0.0)
+        w1 = synth_note_on_manifold(NoteEvent(spec.family, inst_name, f_test, 0.0, 0.5, 0.8), diphthong_bolt=1.0)
+        assert float(np.max(np.abs(w1 - w0))) > 1e-3, f"Zero manifold effect for {inst_name}"
+
+    # Anti-Horn-Collapse Acoustic Separation Gate (Human-Ear QA Regression Guard!)
+    def _band_frac(sig: np.ndarray, lo: float, hi: float) -> float:
+        y = sig.astype(np.float64)
+        nfft = 1 << (len(y) - 1).bit_length()
+        S = np.abs(np.fft.rfft(y * np.hanning(len(y)), n=nfft)) ** 2
+        fr = np.fft.rfftfreq(nfft, 1.0 / SR)
+        return float(S[(fr >= lo) & (fr < hi)].sum() / (S.sum() + 1e-18))
+
+    v_a4 = synth_note_on_manifold(NoteEvent("strings", "violin", 440.0, 0.0, 0.8, 0.82), diphthong_bolt=1.0)
+    h_a4 = synth_note_on_manifold(NoteEvent("brass", "horn", 440.0, 0.0, 0.8, 0.82), diphthong_bolt=1.0)
+    assert _band_frac(v_a4, 1800.0, 4500.0) > _band_frac(h_a4, 1800.0, 4500.0) * 15.0, "Violin collapsed toward Horn!"
+    c_d3 = synth_note_on_manifold(NoteEvent("strings", "cello", 146.83, 0.0, 0.8, 0.82), diphthong_bolt=1.0)
+    assert _band_frac(c_d3, 900.0, 4500.0) > 0.22, "Cello too dark/horn-like!"
+
     evs = [
         NoteEvent("woodwinds", "flute", 587.33, 0.0, 1.15, 0.85),
         NoteEvent("brass", "horn", 349.23, 1.0, 1.15, 0.85),
@@ -126,8 +145,8 @@ def verify_core_and_nodes() -> None:
     _, m_yes = render_orchestral_passage_with_percussion_wrap(evs, wrap_percussion_hinges=True, diphthong_bolt=1.0)
     assert m_yes["pitched_interfamily_overlap"] < m_no["pitched_interfamily_overlap"] * 0.05
 
-    # Verify all 5 playable musical etudes + Toggle-OFF = 0.0 determinism + 4 painter scenes
-    assert len(ETUDES) == 5 and len(PAINTER_RECIPES) == 6
+    # Verify all 7 playable musical etudes + Toggle-OFF = 0.0 determinism + 4 painter scenes
+    assert len(ETUDES) == 7 and len(PAINTER_RECIPES) == 6
     for eid in ETUDES:
         w_on, m_on = render_etude(eid, diphthong_bolt=1.0)
         w_off1, _ = render_etude(eid, diphthong_bolt=0.0)
@@ -279,7 +298,7 @@ def main() -> None:
     verify_http_ux()
     n_sums = verify_strict_sums() if args.strict_sums else 0
     print(
-        f"VERIFY_EMPORIUM_OK | bolts={n_bolts} | etudes={len(ETUDES)} | recipes={len(PAINTER_RECIPES)} | "
+        f"VERIFY_EMPORIUM_OK | bolts={n_bolts} | instruments={len(PHD_INSTRUMENT_ATLAS)} | etudes={len(ETUDES)} | recipes={len(PAINTER_RECIPES)} | "
         f"comfyui_nodes=10/10 | foveal_gauge=PASS | babelfish_consent_gate=PASS | ux_http_smoke=PASS | toggle_off=0.0 | strict_sums={n_sums}"
     )
 
