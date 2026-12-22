@@ -2,29 +2,38 @@
   --bg: #12110f;
   --panel: #1b1915;
   --ink: #ede6d6;
-  --muted: #a69c88;
+  --muted: #b3a892;
   --accent: #d4a448;
   --accent2: #4f8ca8;
+  --accent3: #5d8f68;
   --border: #2f2a22;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: ui-serif, Georgia, serif; background: var(--bg); color: var(--ink); }
-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--border); background: #161410; }
-h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.04em; color: var(--accent); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 22px; border-bottom: 1px solid var(--border); background: #161410; }
+h1 { margin: 0; font-size: 1.3rem; letter-spacing: 0.03em; color: var(--accent); }
 .sub { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--muted); }
-.mode-bar button { padding: 7px 14px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); cursor: pointer; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+.mode-bar button { padding: 7px 14px; border: 1px solid var(--border); background: var(--panel); color: var(--ink); cursor: pointer; font-family: ui-monospace, monospace; font-size: 0.8rem; border-radius: 4px; }
 .mode-bar button.active { background: var(--accent); color: #12110f; font-weight: 700; }
-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; padding: 20px; max-width: 1320px; margin: 0 auto; }
-.card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
-.card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent); }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; padding: 20px; max-width: 1380px; margin: 0 auto; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.card h2 { margin: 0 0 6px; font-size: 1.08rem; color: var(--accent); }
+.blurb { margin: 6px 0 10px; font-size: 0.9rem; line-height: 1.45; color: #dfd7c5; background: #14120f; border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 0 4px 4px 0; }
+.pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.pill { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--border); background: #23201a; color: var(--ink); cursor: pointer; font-size: 0.79rem; font-family: system-ui, sans-serif; }
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active { background: var(--accent); color: #12110f; border-color: var(--accent); font-weight: 700; }
 label { display: block; margin: 8px 0 4px; font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
 select, input[type=range], button.run { width: 100%; }
 select { background: #11100d; color: var(--ink); border: 1px solid var(--border); padding: 6px; border-radius: 4px; }
-button.run { margin-top: 12px; padding: 9px; background: var(--accent2); color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+button.run { margin-top: 10px; padding: 9px; background: var(--accent2); color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+button.run.secondary { background: #302b23; border: 1px solid var(--border); color: var(--ink); }
+button.run.warm { background: var(--accent3); }
 .power-only { display: none; border-top: 1px dashed var(--border); margin-top: 10px; padding-top: 8px; }
 body.power-user .power-only { display: block; }
 .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.img-row img { width: 100%; border-radius: 4px; border: 1px solid var(--border); image-rendering: pixelated; }
+.img-row img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
 pre { background: #0e0d0b; border: 1px solid var(--border); padding: 10px; border-radius: 4px; font-size: 0.74rem; overflow-x: auto; color: #c7d6c2; }
 audio { width: 100%; margin-top: 10px; }
 .badge-row { margin-bottom: 8px; }

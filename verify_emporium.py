@@ -31,7 +31,9 @@ if str(ROOT) not in sys.path:
 
 from comfyui_nodes.nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_audio_handoff, dicke_fuse_hf_visual
+from davincis_sound_deck.etudes import ETUDES, render_etude
 from davincis_sound_deck.orchestral_manifold import NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
+from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -116,6 +118,19 @@ def verify_core_and_nodes() -> None:
     _, m_yes = render_orchestral_passage_with_percussion_wrap(evs, wrap_percussion_hinges=True, diphthong_bolt=1.0)
     assert m_yes["pitched_interfamily_overlap"] < m_no["pitched_interfamily_overlap"] * 0.05
 
+    # Verify all 5 playable musical etudes + Toggle-OFF = 0.0 determinism + 4 painter scenes
+    assert len(ETUDES) == 5 and len(PAINTER_RECIPES) == 6
+    for eid in ETUDES:
+        w_on, m_on = render_etude(eid, diphthong_bolt=1.0)
+        w_off1, _ = render_etude(eid, diphthong_bolt=0.0)
+        w_off2, _ = render_etude(eid, diphthong_bolt=0.0)
+        assert np.array_equal(w_off1, w_off2) and float(np.max(np.abs(w_on - w_off1))) > 1e-3
+    for sid in ("sunlit_tuscan_arch", "coastal_wave_lantern", "sunday_garden_bouquet", "candlelit_plaster_bust"):
+        sc = make_painter_scene(sid, size=128)
+        assert sc.shape == (128, 128, 3) and sc.dtype == np.uint8
+        rec_off, _ = apply_curve_style_physical(sc, style="impasto_palette_knife", strength=0.0)
+        assert np.array_equal(rec_off, sc)
+
     # All 8 ComfyUI nodes smoke + Toggle-OFF = 0.0
     o1, _ = NODE_CLASS_MAPPINGS["DaVinci_Framer4Mat_OpticalBlend_Node"]().execute(img_f, "zero_chrome", 0.0)
     assert float(np.max(np.abs(o1 - img_f))) == 0.0
@@ -147,7 +162,8 @@ def verify_http_ux() -> None:
     try:
         resp_html = urllib.request.urlopen(base_url + "/", timeout=5)
         html = resp_html.read().decode("utf-8")
-        assert "Da Vinci's Manifold Art Emporium" in html and "Zero-Chrome" in html and "Power-User" in html
+        assert "Da Vinci's Manifold Art Emporium" in html and "Artist Workshop" in html and "Power-User" in html
+        assert "The Painting Bench" in html and "Playable Musical Etudes" in html
         assert "<style" not in html and "onclick=" not in html and "oninput=" not in html
         assert resp_html.headers.get("X-Frame-Options") == "DENY"
         assert resp_html.headers.get("X-Content-Type-Options") == "nosniff"
@@ -185,7 +201,7 @@ def verify_http_ux() -> None:
 
         req_a = urllib.request.Request(
             base_url + "/api/audio/render",
-            data=json.dumps({"mode": "symphony", "diphthong_bolt": 1.0, "wrap_percussion_hinges": True}).encode("utf-8"),
+            data=json.dumps({"mode": "etude", "etude_id": "full_overture", "diphthong_bolt": 1.0}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )
         ra = json.loads(urllib.request.urlopen(req_a, timeout=10).read().decode("utf-8"))
@@ -207,8 +223,8 @@ def main() -> None:
     verify_http_ux()
     n_sums = verify_strict_sums() if args.strict_sums else 0
     print(
-        f"VERIFY_EMPORIUM_OK | bolts={n_bolts} | comfyui_nodes=8/8 | "
-        f"ux_http_smoke=PASS | toggle_off=0.0 | strict_sums={n_sums}"
+        f"VERIFY_EMPORIUM_OK | bolts={n_bolts} | etudes={len(ETUDES)} | recipes={len(PAINTER_RECIPES)} | "
+        f"comfyui_nodes=8/8 | ux_http_smoke=PASS | toggle_off=0.0 | strict_sums={n_sums}"
     )
 
 

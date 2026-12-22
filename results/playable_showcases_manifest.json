@@ -1,0 +1,107 @@
+{
+  "schema": "davinci_playable_showcases/v1",
+  "visual_showcase_png": "media/play_visual_recipes_showcase.png",
+  "sound_etudes_showcase_png": "media/play_sound_etudes_showcase.png",
+  "etudes": {
+    "woodwinds_birdsong": {
+      "wav_living": "media/etudes/etude_01_woodwinds_birdsong_living.wav",
+      "living_meta": {
+        "etude_id": "woodwinds_birdsong",
+        "title": "Etude I: Morning Birdsong Arpeggio",
+        "family_focus": "Woodwinds (Flute, Clarinet, Oboe, Bassoon)",
+        "duration_s": 6.2,
+        "n_notes": 24,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 1,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 3.656
+      },
+      "flat_off_delta_rms": 0.45473
+    },
+    "brass_fanfare": {
+      "wav_living": "media/etudes/etude_02_brass_fanfare_living.wav",
+      "living_meta": {
+        "etude_id": "brass_fanfare",
+        "title": "Etude II: Renaissance Courtyard Fanfare",
+        "family_focus": "Brass (Trumpet, French Horn, Trombone)",
+        "duration_s": 6.02,
+        "n_notes": 18,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 1,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 4.06
+      },
+      "flat_off_delta_rms": 0.32286
+    },
+    "strings_nocturne": {
+      "wav_living": "media/etudes/etude_03_strings_nocturne_living.wav",
+      "living_meta": {
+        "etude_id": "strings_nocturne",
+        "title": "Etude III: Florence Rain Nocturne",
+        "family_focus": "Strings (Violin & Cello)",
+        "duration_s": 6.69,
+        "n_notes": 18,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 1,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 3.308
+      },
+      "flat_off_delta_rms": 0.29402
+    },
+    "percussion_clockwork": {
+      "wav_living": "media/etudes/etude_04_percussion_clockwork_living.wav",
+      "living_meta": {
+        "etude_id": "percussion_clockwork",
+        "title": "Etude IV: Clockmaker's Polyrhythm",
+        "family_focus": "Percussion (Marimba, Timpani, Snare, Cymbal)",
+        "duration_s": 4.82,
+        "n_notes": 28,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 0,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 6.321
+      },
+      "flat_off_delta_rms": 0.29305
+    },
+    "full_overture": {
+      "wav_living": "media/etudes/etude_05_full_overture_living.wav",
+      "living_meta": {
+        "etude_id": "full_overture",
+        "title": "Etude V: Da Vinci's Workshop Overture",
+        "family_focus": "All 4 Families + Percussion-Wrap Hinges",
+        "duration_s": 8.28,
+        "n_notes": 25,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": true,
+        "n_families": 3,
+        "n_handoffs": 3,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 4.245
+      },
+      "flat_off_delta_rms": 0.47345,
+      "wav_flat_score_off": "media/etudes/etude_05_full_overture_flat_score_off.wav",
+      "flat_score_meta": {
+        "etude_id": "full_overture",
+        "title": "Etude V: Da Vinci's Workshop Overture",
+        "family_focus": "All 4 Families + Percussion-Wrap Hinges",
+        "duration_s": 8.28,
+        "n_notes": 25,
+        "diphthong_bolt": 0.0,
+        "wrap_percussion_hinges": true,
+        "n_families": 3,
+        "n_handoffs": 3,
+        "pitched_interfamily_overlap": 0.001665,
+        "crest_factor": 3.333
+      }
+    }
+  },
+  "certifies_zero_unknowns": false
+}

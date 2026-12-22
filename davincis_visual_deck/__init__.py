@@ -1,4 +1,5 @@
-"""Da Vinci's Visual Deck — Zero-IP-Scraping Physical-Manifold Visual Engine."""
+"""Da Vinci's Visual Deck — Zero-IP-Scraping Physical-Manifold Visual Engine & Painter Scenes."""
+from .canvas_scenes import PAINTER_RECIPES, PainterRecipe, make_painter_scene
 from .visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -17,4 +18,7 @@ __all__ = [
     "kubelka_munk_mix_rgb",
     "apply_framer_4mat_optical_blend",
     "apply_curve_style_physical",
+    "PAINTER_RECIPES",
+    "PainterRecipe",
+    "make_painter_scene",
 ]

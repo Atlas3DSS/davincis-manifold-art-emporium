@@ -8,9 +8,10 @@ Hardened loopback server (default http://127.0.0.1:8787):
   - Strict CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff
   - Loopback Host, Origin, and Sec-Fetch-Site validation on every request
   - 64 KiB Content-Length cap + strict finite JSON parsing (rejects NaN/Infinity)
-  - Instant Zero-Chrome (3-dial artist preset) <-> Power-User (full knee dials) toggle
-  - Globalized Dicke Switch Fusion UX slider [-1.0 .. +1.0] with exact Toggle-OFF = 0.0
-  - Da Vinci's Sound Deck (all 4 orchestral families + Percussion-Wrap Symphony -> live 44.1 kHz WAV)
+  - Zero-Chrome Workshop Floor: 6 one-click Painter's Recipes across 4 recognizable scenes +
+    5 playable orchestral Études with instant Flat-Score (0%) vs Living-Manifold (100%) A/B buttons!
+  - Power-User Knee Dials: unlocks every underlying physics slider, Globalized Dicke Switch [-1..+1],
+    single-voice audition, and live telemetry JSON.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ import sys
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict
 from urllib.parse import urlparse
 
 import numpy as np
@@ -37,12 +38,14 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_hf_visual
+from davincis_sound_deck.etudes import ETUDES, render_etude
 from davincis_sound_deck.orchestral_manifold import (
     SR,
     NoteEvent,
     render_orchestral_passage_with_percussion_wrap,
     synth_note_on_manifold,
 )
+from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -112,7 +115,7 @@ def _is_loopback_origin(origin_header: str) -> bool:
 
 
 def make_studio_canvas(size: int = 256) -> np.ndarray:
-    """Deterministic Renaissance still-life geometry & pigment test plate (zero external files)."""
+    """Classic still-life sphere plate retained alongside the 4 recognizable painter scenes."""
     yy, xx = np.meshgrid(np.linspace(-1.0, 1.0, size), np.linspace(-1.0, 1.0, size), indexing="ij")
     r = np.clip(188.0 - 52.0 * xx - 38.0 * yy, 25, 245)
     g = np.clip(154.0 - 44.0 * xx - 34.0 * yy, 20, 235)
@@ -164,15 +167,17 @@ def _encode_wav_b64(samples_f32: np.ndarray, sr: int = SR) -> str:
 
 
 def render_visual_api(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """Executes Globalized Dicke Switch visual fusion / style / Framer 4-Mat / Kubelka-Munk."""
-    base = make_studio_canvas(256)
+    """Executes Globalized Dicke Switch visual fusion / style / Framer 4-Mat / Kubelka-Munk on chosen scene."""
+    scene = str(payload.get("scene", "sunlit_tuscan_arch"))
+    base = make_studio_canvas(256) if scene == "still_life_spheres" else make_painter_scene(scene, 256)
+
     ui_mode = str(payload.get("ui_mode", "zero_chrome"))
     preset_name = str(payload.get("preset", "palette_knife_hinge"))
     style_a = str(payload.get("style_a", "impasto_palette_knife"))
     style_b = str(payload.get("style_b", "ukiyo_woodblock_ink"))
-    strength = _finite_float(payload, "strength", 1.0)
+    strength = _finite_float(payload, "strength", 1.35)
 
-    if preset_name in PRESETS and ui_mode == "zero_chrome":
+    if preset_name in PRESETS and ui_mode == "zero_chrome" and payload.get("tool") == "dicke_fusion" and "dicke_polarity" not in payload:
         pr = PRESETS[preset_name]
         polarity = pr.dicke_polarity
         mix_ratio = pr.mix_ratio
@@ -183,7 +188,7 @@ def render_visual_api(payload: Dict[str, Any]) -> Dict[str, Any]:
         hinge = _finite_float(payload, "hinge_sharpness", 0.75)
 
     chroma_amp = _finite_float(payload, "chroma_amp", 14.0)
-    tool = str(payload.get("tool", "dicke_fusion"))
+    tool = str(payload.get("tool", "single_style"))
 
     if tool == "framer_4mat":
         out, info = apply_framer_4mat_optical_blend(base, dicke_polarity=polarity, chroma_amp=chroma_amp)
@@ -222,6 +227,7 @@ def render_visual_api(payload: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "ok": True,
         "ui_mode": ui_mode,
+        "scene": scene,
         "tool": tool,
         "image_png_data_url": _encode_png_b64(out),
         "scaffold_png_data_url": _encode_png_b64(base),
@@ -230,12 +236,15 @@ def render_visual_api(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def render_audio_api(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """Executes Da Vinci's Sound Deck voice or 4-family symphony render -> WAV data URL."""
-    mode = str(payload.get("mode", "symphony"))
+    """Executes Da Vinci's Sound Deck playable Étude, single voice, or legacy 4-note passage -> WAV data URL."""
+    mode = str(payload.get("mode", "etude"))
     diphthong_bolt = float(np.clip(_finite_float(payload, "diphthong_bolt", 1.0), 0.0, 1.0))
-    wrap = bool(payload.get("wrap_percussion_hinges", True))
+    wrap = payload.get("wrap_percussion_hinges", None)
 
-    if mode == "voice":
+    if mode == "etude":
+        etude_id = str(payload.get("etude_id", "full_overture"))
+        wav, meta = render_etude(etude_id, diphthong_bolt=diphthong_bolt, wrap_percussion_hinges=(None if wrap is None else bool(wrap)))
+    elif mode == "voice":
         fam = str(payload.get("family", "woodwinds"))
         inst = str(payload.get("instrument", "flute"))
         freq = float(np.clip(_finite_float(payload, "freq_hz", 523.25), 55.0, 2093.0))
@@ -259,10 +268,10 @@ def render_audio_api(payload: Dict[str, Any]) -> Dict[str, Any]:
             NoteEvent("woodwinds", "oboe", 440.00, 3.0, 1.15, 0.85),
         ]
         wav, meta = render_orchestral_passage_with_percussion_wrap(
-            evs, wrap_percussion_hinges=wrap, diphthong_bolt=diphthong_bolt
+            evs, wrap_percussion_hinges=bool(True if wrap is None else wrap), diphthong_bolt=diphthong_bolt
         )
         meta["diphthong_bolt"] = diphthong_bolt
-        meta["wrap_percussion_hinges"] = wrap
+        meta["wrap_percussion_hinges"] = bool(True if wrap is None else wrap)
 
     return {
         "ok": True,
@@ -300,39 +309,59 @@ STUDIO_HTML = """<!DOCTYPE html>
 <header>
   <div>
     <h1>Da Vinci's Manifold Art Emporium</h1>
-    <div class="sub">Zero-IP-Scraping Physical-Manifold Authoring Tools | Toggle-OFF = 0.0 | ker(LL) + Acoustic Diphthongs</div>
+    <div class="sub">Playable Paint, Ink, Optical Color &amp; Live 4-Family Orchestral Etudes — Zero Scraped IP, Exact Off-Switch</div>
   </div>
   <div class="mode-bar">
-    <button id="btn-zero" type="button" class="active">Zero-Chrome Artist Mode</button>
-    <button id="btn-power" type="button">Power-User Knee Dials</button>
+    <button id="btn-zero" type="button" class="active">Artist Workshop (Simple)</button>
+    <button id="btn-power" type="button">Power-User Physics Dials</button>
   </div>
 </header>
 <main>
   <section class="card">
-    <h2>1. Globalized Dicke Switch Fusion &amp; Visual Deck</h2>
-    <label for="v-tool">Tool</label>
-    <select id="v-tool">
-      <option value="dicke_fusion">Globalized Dicke Switch Fusion (Style A x Style B)</option>
-      <option value="single_style">Platonic Curve-Style Control (Single Style)</option>
-      <option value="framer_4mat">Framer 4-Mat Optical Blend (ker LL)</option>
-      <option value="kubelka_munk">Kubelka-Munk Subtractive Pigment vs Naive RGB</option>
+    <h2>1. The Painting Bench — Pick a Recipe &amp; Play</h2>
+    <div class="sub">Click any card to see how physical paint, ink, or light transforms the canvas:</div>
+    <div class="pill-grid">
+      <button type="button" class="pill active" data-recipe="oil_knife_on_stone">Thick Oil on Stone</button>
+      <button type="button" class="pill" data-recipe="woodblock_midnight_wave">Woodblock Wave</button>
+      <button type="button" class="pill" data-recipe="seurat_sunflower_shimmer">Seurat Sunflowers</button>
+      <button type="button" class="pill" data-recipe="charcoal_studio_bust">Charcoal Sketch</button>
+      <button type="button" class="pill" data-recipe="dicke_split_oil_meets_ink">Split: Oil Meets Ink</button>
+      <button type="button" class="pill" data-recipe="real_paint_vs_muddy_rgb">Real Paint vs RGB Mud</button>
+    </div>
+    <div id="v-blurb" class="blurb">Pick a recipe above to see how each physical brush or pigment tool behaves.</div>
+    <label for="v-scene">Canvas Subject</label>
+    <select id="v-scene">
+      <option value="sunlit_tuscan_arch">Sunlit Tuscan Archway</option>
+      <option value="coastal_wave_lantern">Midnight Wave &amp; Paper Lantern</option>
+      <option value="sunday_garden_bouquet">Sunflowers &amp; Cobalt Vase</option>
+      <option value="candlelit_plaster_bust">Candlelit Plaster Bust</option>
+      <option value="still_life_spheres">Renaissance Still-Life Spheres</option>
     </select>
-    <label for="v-preset">Artist Preset</label>
-    <select id="v-preset">
-      <option value="palette_knife_hinge">Palette-Knife Hinge (+1.0)</option>
-      <option value="framer_4mat_optical">Framer 4-Mat Optical (+0.85)</option>
-      <option value="counterphase_ringing_cancel">Counter-Phase Divergence (-0.65)</option>
-      <option value="toggle_off_passthrough">Bit-Exact Toggle-OFF (0.0)</option>
-    </select>
+    <label for="v-str">Brush / Effect Strength [0.0 = Original Untouched .. 2.0 = Bold]: <span id="lbl-str">1.35</span></label>
+    <input id="v-str" type="range" min="0" max="2" step="0.05" value="1.35" />
     <div class="power-only">
-      <label for="v-sa">Style A</label>
+      <label for="v-tool">Underlying Operator</label>
+      <select id="v-tool">
+        <option value="single_style">Platonic Curve-Style Control (Single Medium)</option>
+        <option value="dicke_fusion">Globalized Dicke Switch Fusion (Style A x Style B)</option>
+        <option value="framer_4mat">Framer 4-Mat Optical Blend (ker LL)</option>
+        <option value="kubelka_munk">Kubelka-Munk Subtractive Pigment vs Naive RGB</option>
+      </select>
+      <label for="v-preset">Dicke Fusion Preset</label>
+      <select id="v-preset">
+        <option value="palette_knife_hinge">Palette-Knife Hinge (+1.0)</option>
+        <option value="framer_4mat_optical">Framer 4-Mat Optical (+0.85)</option>
+        <option value="counterphase_ringing_cancel">Counter-Phase Divergence (-0.65)</option>
+        <option value="toggle_off_passthrough">Bit-Exact Toggle-OFF (0.0)</option>
+      </select>
+      <label for="v-sa">Medium A</label>
       <select id="v-sa">
         <option value="impasto_palette_knife">Impasto Palette-Knife</option>
         <option value="ukiyo_woodblock_ink">Ukiyo Woodblock Ink</option>
         <option value="pointillist_4mat_optical">Pointillist 4-Mat Optical</option>
         <option value="charcoal_chiaroscuro">Charcoal Chiaroscuro</option>
       </select>
-      <label for="v-sb">Style B</label>
+      <label for="v-sb">Medium B</label>
       <select id="v-sb">
         <option value="ukiyo_woodblock_ink">Ukiyo Woodblock Ink</option>
         <option value="impasto_palette_knife">Impasto Palette-Knife</option>
@@ -345,35 +374,55 @@ STUDIO_HTML = """<!DOCTYPE html>
       <input id="v-hs" type="range" min="0" max="1" step="0.05" value="0.75" />
       <label for="v-mix">Mix Ratio [0.0 .. 1.0]: <span id="lbl-mix">0.50</span></label>
       <input id="v-mix" type="range" min="0" max="1" step="0.05" value="0.50" />
-      <label for="v-str">Style Strength [0.0 = OFF .. 2.0]: <span id="lbl-str">1.0</span></label>
-      <input id="v-str" type="range" min="0" max="2" step="0.05" value="1.0" />
     </div>
-    <button id="btn-render-visual" type="button" class="run">Render on Curve Manifold</button>
+    <button id="btn-render-visual" type="button" class="run">Paint Canvas</button>
     <div class="img-row">
-      <div><div class="sub">Scaffold (LL preserved)</div><img id="img-base" alt="scaffold" /></div>
-      <div><div class="sub">Dicke / Curve Output</div><img id="img-out" alt="output" /></div>
+      <div><div class="sub">Before (Original Subject)</div><img id="img-base" alt="original" /></div>
+      <div><div class="sub">After (Workshop Output)</div><img id="img-out" alt="output" /></div>
     </div>
-    <pre id="v-tel">Ready.</pre>
+    <div class="power-only"><pre id="v-tel">Ready.</pre></div>
   </section>
 
   <section class="card">
-    <h2>2. Da Vinci's Sound Deck (4 Orchestral Families + Diphthongs)</h2>
-    <label for="a-mode">Playback Mode</label>
-    <select id="a-mode">
-      <option value="symphony">Full 4-Family Symphony (Flute -&gt; Horn -&gt; Cello -&gt; Oboe)</option>
-      <option value="voice">Single Orchestral Voice Audition</option>
-    </select>
-    <label for="a-dip">Acoustic Diphthong Bolt [0.0 Flat Score .. 1.0 Full Manifold]: <span id="lbl-dip">1.0</span></label>
+    <h2>2. Da Vinci's Sound Deck — Playable Musical Etudes</h2>
+    <div class="sub">Pick an orchestral family etude, then A/B compare Flat MIDI Score vs Living Instrument:</div>
+    <div class="pill-grid">
+      <button type="button" class="pill" data-etude="woodwinds_birdsong">I. Woodwinds Birdsong</button>
+      <button type="button" class="pill" data-etude="brass_fanfare">II. Brass Fanfare</button>
+      <button type="button" class="pill" data-etude="strings_nocturne">III. Strings Nocturne</button>
+      <button type="button" class="pill" data-etude="percussion_clockwork">IV. Percussion Clockwork</button>
+      <button type="button" class="pill active" data-etude="full_overture">V. Full Orchestra Overture</button>
+    </div>
+    <div id="a-blurb" class="blurb">Select any etude to hear how physical breath, bow rosin, brass flare, and percussion wraps bring sheet music alive.</div>
+    <label for="a-dip">Living Expression [0.0 Flat MIDI Beep .. 1.0 Living Instrument]: <span id="lbl-dip">1.0</span></label>
     <input id="a-dip" type="range" min="0" max="1" step="0.05" value="1.0" />
+    <div class="btn-row">
+      <button id="btn-audio-living" type="button" class="run warm">Play Living Instrument (100%)</button>
+      <button id="btn-audio-flat" type="button" class="run secondary">Compare Flat Score (0%)</button>
+    </div>
     <div class="power-only">
-      <label for="a-fam">Family (Voice Mode)</label>
-      <select id="a-fam">
-        <option value="woodwinds">Woodwinds (Jet / Reed Diphthong)</option>
-        <option value="brass">Brass (Lip-Buzz + Risset Flare)</option>
-        <option value="strings">Strings (Helmholtz Bow Stick-Slip)</option>
-        <option value="percussion">Percussion (PhISM Modal Wrap)</option>
+      <label for="a-mode">Synthesis Mode</label>
+      <select id="a-mode">
+        <option value="etude">Playable Musical Etude</option>
+        <option value="voice">Single Instrument Note Audition</option>
+        <option value="symphony">4-Note Handoff Test</option>
       </select>
-      <label for="a-inst">Instrument</label>
+      <label for="a-etude">Etude Selection</label>
+      <select id="a-etude">
+        <option value="woodwinds_birdsong">Etude I: Morning Birdsong (Woodwinds)</option>
+        <option value="brass_fanfare">Etude II: Renaissance Fanfare (Brass)</option>
+        <option value="strings_nocturne">Etude III: Florence Rain Nocturne (Strings)</option>
+        <option value="percussion_clockwork">Etude IV: Clockmaker Polyrhythm (Percussion)</option>
+        <option value="full_overture" selected>Etude V: Da Vinci Workshop Overture (All 4)</option>
+      </select>
+      <label for="a-fam">Single Voice Family</label>
+      <select id="a-fam">
+        <option value="woodwinds">Woodwinds</option>
+        <option value="brass">Brass</option>
+        <option value="strings">Strings</option>
+        <option value="percussion">Percussion</option>
+      </select>
+      <label for="a-inst">Single Voice Instrument</label>
       <select id="a-inst">
         <option value="flute">Flute</option><option value="clarinet">Clarinet</option>
         <option value="oboe">Oboe</option><option value="bassoon">Bassoon</option>
@@ -383,16 +432,15 @@ STUDIO_HTML = """<!DOCTYPE html>
         <option value="cymbal">Suspended Cymbal</option><option value="snare">Brushed Snare</option>
         <option value="marimba">Marimba</option>
       </select>
-      <label for="a-wrap">Percussion-Wrap Handoff Hinges (Symphony Mode)</label>
-      <select id="a-wrap"><option value="true">ON (Zero Pitched Overlap)</option><option value="false">OFF (Direct Unwrapped Clash)</option></select>
+      <label for="a-wrap">Percussion-Wrap Handoff Hinges</label>
+      <select id="a-wrap"><option value="true">ON (Zero Pitched Clash)</option><option value="false">OFF (Direct Unwrapped Clash)</option></select>
     </div>
-    <button id="btn-render-audio" type="button" class="run">Synthesize 44.1 kHz WAV</button>
     <audio id="a-player" controls></audio>
-    <pre id="a-tel">Ready.</pre>
+    <div class="power-only"><pre id="a-tel">Ready.</pre></div>
   </section>
 
-  <section class="card">
-    <h2>3. Molt &amp; Bolt 6-Gon Key Rack (~17-29 KB Portable Bolts)</h2>
+  <section class="card power-only">
+    <h2>3. Molt &amp; Bolt 6-Gon Key Rack (17-26 KB Portable Bolts)</h2>
     <div class="badge-row">
       <span class="badge">6-gon 3.0 bpw</span><span class="badge">Toggle-OFF = 0.0</span><span class="badge">Zero Scraped IP</span>
     </div>
@@ -473,7 +521,18 @@ class EmporiumHandler(BaseHTTPRequestHandler):
                 },
             )
         elif path == "/api/presets":
-            self._send_json(200, {"ok": True, "presets": {k: vars(v) for k, v in PRESETS.items()}})
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "presets": {k: vars(v) for k, v in PRESETS.items()},
+                    "recipes": {k: vars(v) for k, v in PAINTER_RECIPES.items()},
+                    "etudes": {
+                        k: {"title": v.title, "family_focus": v.family_focus, "subtitle": v.subtitle}
+                        for k, v in ETUDES.items()
+                    },
+                },
+            )
         elif path == "/api/bolts":
             self._send_json(200, list_bolts_api())
         else:

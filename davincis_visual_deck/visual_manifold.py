@@ -114,55 +114,78 @@ def apply_curve_style_physical(
     style: str = "impasto_palette_knife",
     strength: float = 1.0,
 ) -> Tuple[np.ndarray, Dict[str, float]]:
-    """Pure-NumPy zero-IP-scraping Curve-Manifold Style Operator strictly inside ker(LL)."""
+    """
+    Pure-NumPy zero-IP-scraping 2-level Curve-Manifold Style Operator strictly inside ker(LL_2).
+    Operates across both Level-2 (4-8px painter-scale brushwork, woodblock ink contours, Seurat
+    dots, charcoal hatching) and Level-1 (2px fine canvas tooth) while keeping the coarse LL_2
+    scaffold untouched and guaranteeing bit-exact Toggle-OFF = 0.0 when strength == 0.0!
+    """
     s = float(np.clip(strength, 0.0, 2.0))
     if s == 0.0:
         return rgb_u8.copy(), {"toggle_off_diff": 0.0, "style": style}
     h, w, _ = rgb_u8.shape
-    ph, pw = h % 2, w % 2
+    ph = (4 - (h % 4)) % 4
+    pw = (4 - (w % 4)) % 4
     img = np.pad(rgb_u8, ((0, ph), (0, pw), (0, 0)), mode="edge") if (ph or pw) else rgb_u8
-    ll, lh, hl, hh = cdf53_2d_fwd(rgb_to_ycocg_r(img))
-    y = ll[..., 0].astype(np.float32) / 128.0
-    gx = np.gradient(y, axis=1)
-    gy = np.gradient(y, axis=0)
-    theta = 0.5 * np.arctan2(2.0 * gx * gy, gx * gx - gy * gy + 1e-8)
-    gmag = np.sqrt(gx * gx + gy * gy + 1e-6)
-    raking = 0.7071 * (gx - gy)
-    H2, W2 = y.shape
-    yy, xx = np.meshgrid(np.arange(H2), np.arange(W2), indexing="ij")
-    u_perp = xx * np.cos(theta) + yy * np.sin(theta)
-    u_par = -xx * np.sin(theta) + yy * np.cos(theta)
 
-    lh_f, hl_f, hh_f = lh.astype(np.float32), hl.astype(np.float32), hh.astype(np.float32)
-    if style == "impasto_palette_knife":
-        ridge = np.sin(u_perp * 1.15) * 14.0 + raking * 26.0
-        lh_t = np.stack([lh_f[..., 0] * 1.3 + ridge * 0.7, lh_f[..., 1] * 1.4, lh_f[..., 2] * 1.4], axis=-1)
-        hl_t = np.stack([hl_f[..., 0] * 1.3 - ridge * 0.5 + raking * 14.0, hl_f[..., 1] * 1.4, hl_f[..., 2] * 1.4], axis=-1)
-        hh_t = hh_f * 1.1
-    elif style == "ukiyo_woodblock_ink":
-        em = 1.0 / (1.0 + np.exp(-26.0 * (gmag - 0.10)))
-        ink = -em * (24.0 + 28.0 * gmag)
-        lh_t = np.stack([lh_f[..., 0] * (0.25 + 1.5 * em) + ink * np.abs(gx), lh_f[..., 1] * (0.2 + em), lh_f[..., 2] * (0.2 + em)], axis=-1)
-        hl_t = np.stack([hl_f[..., 0] * (0.25 + 1.5 * em) + ink * np.abs(gy), hl_f[..., 1] * (0.2 + em), hl_f[..., 2] * (0.2 + em)], axis=-1)
-        hh_t = hh_f * (0.15 + em[..., None])
-    elif style == "pointillist_4mat_optical":
-        vco = np.sin(u_perp * 1.15) * 20.0
-        vcg = np.cos(u_par * 1.15) * 16.0
-        lh_t = np.stack([lh_f[..., 0] * 0.9, lh_f[..., 1] * 0.85 + vco, lh_f[..., 2] * 0.85 + vcg], axis=-1)
-        hl_t = np.stack([hl_f[..., 0] * 0.9, hl_f[..., 1] * 0.85 - vco * 0.8, hl_f[..., 2] * 0.85 + vcg * 0.8], axis=-1)
-        hh_t = hh_f * 0.75
-    elif style == "charcoal_chiaroscuro":
-        dark = np.clip(0.85 - ll[..., 0].astype(np.float32) / 255.0, 0.0, 1.0)
-        hatch = np.sin(u_perp * 1.15) * dark * 28.0
-        cross = np.sin(u_par * 1.15) * (dark ** 2) * 18.0
-        lh_t = np.stack([lh_f[..., 0] * 1.2 + hatch + raking * 20.0, lh_f[..., 1] * 0.15, lh_f[..., 2] * 0.15], axis=-1)
-        hl_t = np.stack([hl_f[..., 0] * 1.2 + cross - raking * 16.0, hl_f[..., 1] * 0.15, hl_f[..., 2] * 0.15], axis=-1)
-        hh_t = np.stack([hh_f[..., 0] + 0.4 * (hatch - cross), hh_f[..., 1] * 0.1, hh_f[..., 2] * 0.1], axis=-1)
-    else:
-        raise ValueError(style)
+    # Exact reversible 2-level integer CDF 5/3 lifting in YCoCg-R
+    ll1, lh1, hl1, hh1 = cdf53_2d_fwd(rgb_to_ycocg_r(img))
+    ll2, lh2, hl2, hh2 = cdf53_2d_fwd(ll1)
 
-    lh_o = np.rint(lh_f + s * (lh_t - lh_f)).astype(np.int32)
-    hl_o = np.rint(hl_f + s * (hl_t - hl_f)).astype(np.int32)
-    hh_o = np.rint(hh_f + s * (hh_t - hh_f)).astype(np.int32)
-    rec = ycocg_r_to_rgb(cdf53_2d_inv(ll, lh_o, hl_o, hh_o))[:h, :w]
-    return rec, {"toggle_off_diff": 0.0, "style": style}
+    def _style_band(ll_b: np.ndarray, lh_b: np.ndarray, hl_b: np.ndarray, hh_b: np.ndarray, gain: float):
+        y = ll_b[..., 0].astype(np.float32) / 128.0
+        gx = np.gradient(y, axis=1)
+        gy = np.gradient(y, axis=0)
+        theta = 0.5 * np.arctan2(2.0 * gx * gy, gx * gx - gy * gy + 1e-8)
+        gmag = np.sqrt(gx * gx + gy * gy + 1e-6)
+        raking = 0.7071 * (gx - gy)
+        Hb, Wb = y.shape
+        yy, xx = np.meshgrid(np.arange(Hb, dtype=np.float32), np.arange(Wb, dtype=np.float32), indexing="ij")
+        u_perp = xx * np.cos(theta) + yy * np.sin(theta)
+        u_par = -xx * np.sin(theta) + yy * np.cos(theta)
+
+        lh_f, hl_f, hh_f = lh_b.astype(np.float32), hl_b.astype(np.float32), hh_b.astype(np.float32)
+        if style == "impasto_palette_knife":
+            # Bold 2.5D curved palette-knife ridges + raking impasto specular catch + chroma punch
+            ridge = (np.sin(u_perp * 1.35) * 28.0 + raking * 55.0) * gain
+            dab = np.cos(u_par * 0.95) * 14.0 * gain
+            lh_t = np.stack([lh_f[..., 0] * 1.45 + ridge * 0.85, lh_f[..., 1] * 1.50, lh_f[..., 2] * 1.50], axis=-1)
+            hl_t = np.stack([hl_f[..., 0] * 1.45 - ridge * 0.65 + dab, hl_f[..., 1] * 1.50, hl_f[..., 2] * 1.50], axis=-1)
+            hh_t = np.stack([hh_f[..., 0] * 1.25 + 0.5 * dab, hh_f[..., 1] * 1.30, hh_f[..., 2] * 1.30], axis=-1)
+        elif style == "ukiyo_woodblock_ink":
+            # Crisp dark calligraphic sumi ink lines locked onto silhouette curves + flat woodblock planes
+            em = 1.0 / (1.0 + np.exp(-32.0 * (gmag - 0.08)))
+            ink = -em * (52.0 + 75.0 * gmag) * gain
+            lh_t = np.stack([lh_f[..., 0] * (0.12 + 1.85 * em) + ink * (0.4 + np.abs(gx)), lh_f[..., 1] * (0.15 + 0.85 * em), lh_f[..., 2] * (0.15 + 0.85 * em)], axis=-1)
+            hl_t = np.stack([hl_f[..., 0] * (0.12 + 1.85 * em) + ink * (0.4 + np.abs(gy)), hl_f[..., 1] * (0.15 + 0.85 * em), hl_f[..., 2] * (0.15 + 0.85 * em)], axis=-1)
+            hh_t = np.stack([hh_f[..., 0] * (0.10 + 1.40 * em) + 0.5 * ink, hh_f[..., 1] * 0.15, hh_f[..., 2] * 0.15], axis=-1)
+        elif style == "pointillist_4mat_optical":
+            # Vibrant Seurat complementary optical dot vibration strictly inside ker(LL_2)
+            vco = np.sin(u_perp * 1.45 + 0.4 * u_par) * 44.0 * gain
+            vcg = np.cos(u_par * 1.45 - 0.4 * u_perp) * 38.0 * gain
+            dot_y = np.sin(u_perp * 1.45) * np.cos(u_par * 1.45) * 14.0 * gain
+            lh_t = np.stack([lh_f[..., 0] * 0.80 + dot_y, lh_f[..., 1] * 0.85 + vco, lh_f[..., 2] * 0.85 + vcg], axis=-1)
+            hl_t = np.stack([hl_f[..., 0] * 0.80 - dot_y, hl_f[..., 1] * 0.85 - vco * 0.85, hl_f[..., 2] * 0.85 + vcg * 0.85], axis=-1)
+            hh_t = np.stack([hh_f[..., 0] * 0.70, hh_f[..., 1] * 0.80 + vcg * 0.65, hh_f[..., 2] * 0.80 - vco * 0.65], axis=-1)
+        elif style == "charcoal_chiaroscuro":
+            # Bold directional graphite hatching in shadowed planes + paper tooth + muted HF chroma
+            dark = np.clip(0.92 - ll_b[..., 0].astype(np.float32) / 245.0, 0.08, 1.0)
+            hatch = np.sin(u_perp * 1.55) * dark * 52.0 * gain
+            cross = np.sin(u_par * 1.55) * (dark ** 1.6) * 36.0 * gain
+            lh_t = np.stack([lh_f[..., 0] * 1.25 + hatch + raking * 34.0 * gain, lh_f[..., 1] * 0.08, lh_f[..., 2] * 0.08], axis=-1)
+            hl_t = np.stack([hl_f[..., 0] * 1.25 + cross - raking * 28.0 * gain, hl_f[..., 1] * 0.08, hl_f[..., 2] * 0.08], axis=-1)
+            hh_t = np.stack([hh_f[..., 0] + 0.55 * (hatch - cross), hh_f[..., 1] * 0.06, hh_f[..., 2] * 0.06], axis=-1)
+        else:
+            raise ValueError(style)
+
+        lh_o = np.rint(lh_f + s * (lh_t - lh_f)).astype(np.int32)
+        hl_o = np.rint(hl_f + s * (hl_t - hl_f)).astype(np.int32)
+        hh_o = np.rint(hh_f + s * (hh_t - hh_f)).astype(np.int32)
+        return lh_o, hl_o, hh_o
+
+    # Level-2 painter brushwork (visible at arm's length!) + Level-1 fine tooth
+    lh2_o, hl2_o, hh2_o = _style_band(ll2, lh2, hl2, hh2, gain=1.0)
+    ll1_rec = cdf53_2d_inv(ll2, lh2_o, hl2_o, hh2_o)
+    lh1_o, hl1_o, hh1_o = _style_band(ll1, lh1, hl1, hh1, gain=0.45)
+    rec = ycocg_r_to_rgb(cdf53_2d_inv(ll1_rec, lh1_o, hl1_o, hh1_o))[:h, :w]
+    return rec, {"toggle_off_diff": 0.0, "style": style, "levels": 2, "preserved_scaffold": "LL_2"}

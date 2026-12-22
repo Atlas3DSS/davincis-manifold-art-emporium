@@ -1,75 +1,75 @@
 {
   "schema": "davincis_manifold_art_emporium_audit/v1",
-  "created_utc": "2026-12-22T17:20:57Z",
+  "created_utc": "2026-12-22T17:49:01Z",
   "zero_scraped_ip": true,
   "dicke_visual_polarity_knee_sweep": [
     {
       "dicke_polarity": -1.0,
-      "energy_retention_vs_naive": 1.1645,
-      "hf_std": 9.056
+      "energy_retention_vs_naive": 1.4995,
+      "hf_std": 11.614
     },
     {
       "dicke_polarity": -0.65,
-      "energy_retention_vs_naive": 1.1222,
-      "hf_std": 8.727
+      "energy_retention_vs_naive": 1.3808,
+      "hf_std": 10.694
     },
     {
       "dicke_polarity": -0.35,
-      "energy_retention_vs_naive": 1.09,
-      "hf_std": 8.476
+      "energy_retention_vs_naive": 1.2866,
+      "hf_std": 9.965
     },
     {
       "dicke_polarity": 0.0,
       "energy_retention_vs_naive": 1.0,
-      "hf_std": 8.224,
+      "hf_std": 9.199,
       "toggle_off_max_abs_diff": 0.0
     },
     {
       "dicke_polarity": 0.35,
-      "energy_retention_vs_naive": 1.0263,
-      "hf_std": 7.981
+      "energy_retention_vs_naive": 1.1092,
+      "hf_std": 8.591
     },
     {
       "dicke_polarity": 0.65,
-      "energy_retention_vs_naive": 1.0088,
-      "hf_std": 7.845
+      "energy_retention_vs_naive": 1.0671,
+      "hf_std": 8.265
     },
     {
       "dicke_polarity": 0.85,
-      "energy_retention_vs_naive": 1.0022,
-      "hf_std": 7.793
+      "energy_retention_vs_naive": 1.0534,
+      "hf_std": 8.159
     },
     {
       "dicke_polarity": 1.0,
-      "energy_retention_vs_naive": 0.9999,
-      "hf_std": 7.775
+      "energy_retention_vs_naive": 1.0511,
+      "hf_std": 8.141
     }
   ],
   "dicke_hinge_sharpness_sweep": [
     {
       "hinge_sharpness": 0.0,
-      "energy_retention_vs_naive": 1.0243,
-      "hf_std": 7.965
+      "energy_retention_vs_naive": 1.0996,
+      "hf_std": 8.516
     },
     {
       "hinge_sharpness": 0.25,
-      "energy_retention_vs_naive": 1.0113,
-      "hf_std": 7.864
+      "energy_retention_vs_naive": 1.0637,
+      "hf_std": 8.238
     },
     {
       "hinge_sharpness": 0.5,
-      "energy_retention_vs_naive": 1.0037,
-      "hf_std": 7.805
+      "energy_retention_vs_naive": 1.046,
+      "hf_std": 8.102
     },
     {
       "hinge_sharpness": 0.75,
-      "energy_retention_vs_naive": 1.0015,
-      "hf_std": 7.788
+      "energy_retention_vs_naive": 1.0475,
+      "hf_std": 8.113
     },
     {
       "hinge_sharpness": 1.0,
-      "energy_retention_vs_naive": 1.0048,
-      "hf_std": 7.813
+      "energy_retention_vs_naive": 1.068,
+      "hf_std": 8.272
     }
   ],
   "kubelka_munk_vs_naive_rgb_sweep": [
@@ -694,11 +694,11 @@
     },
     "DaVinci_PlatonicStyleControl_Node": {
       "toggle_off_diff": 0.0,
-      "on_changed_l1": 0.014091
+      "on_changed_l1": 0.034556
     },
     "DaVinci_DickeSwitch_Fusion_Node": {
       "toggle_off_diff": 0.0,
-      "on_changed_l1": 0.007301
+      "on_changed_l1": 0.009036
     },
     "DaVinci_MoltAndBolt_KeyManager_Node": {
       "action": "molt_blend",
@@ -733,6 +733,6 @@
     "media/sound_deck_4family_no_wrap.wav",
     "media/sound_deck_4family_percussion_wrap.wav"
   ],
-  "elapsed_s": 0.95,
+  "elapsed_s": 0.89,
   "certifies_zero_unknowns": false
 }
