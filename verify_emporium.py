@@ -178,6 +178,15 @@ def verify_core_and_nodes() -> None:
     chk_bad = np.clip(sc_base + 0.04 * (((-1.0) ** (xx_l + yy_l))[..., None]), 0.0, 1.0)
     g_bad = residual_lattice_gate_np(chk_bad, sc_base)
     assert g_bad["pass_gate"] is False and g_bad["nyquist_corner_z"] > 100.0, f"Lattice gate missed stride-2: {g_bad}"
+    yy63, xx63 = np.mgrid[0:63, 0:63]
+    b63 = 0.5 + 0.2 * np.sin(2.0 * np.pi * xx63 / 17.0)
+    g63 = residual_lattice_gate_np(b63 + 0.04 * np.cos(2.0 * np.pi * xx63 / 4.0) * np.cos(2.0 * np.pi * yy63 / 4.0), b63)
+    assert g63["nyquist_corner_z"] == 0.0 and g63["pass_gate"] is False
+    try:
+        residual_lattice_gate_np(np.full((32, 32), np.nan), np.zeros((32, 32)))
+        raise AssertionError("Expected fail-closed NaN rejection")
+    except ValueError:
+        pass
     assert (ROOT / "docs" / "index.html").exists() and "<audio controls" in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 
     # All 10 ComfyUI nodes smoke + Toggle-OFF = 0.0
