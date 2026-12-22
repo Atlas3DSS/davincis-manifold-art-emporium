@@ -34,6 +34,7 @@ from davincis_dicke_fusion.dicke_switch import PRESETS, dicke_fuse_audio_handoff
 from davincis_sound_deck.etudes import ETUDES, render_etude
 from davincis_sound_deck.orchestral_manifold import NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
 from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
+from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -130,6 +131,12 @@ def verify_core_and_nodes() -> None:
         assert sc.shape == (128, 128, 3) and sc.dtype == np.uint8
         rec_off, _ = apply_curve_style_physical(sc, style="impasto_palette_knife", strength=0.0)
         assert np.array_equal(rec_off, sc)
+        ml_off, _ = apply_multi_lens_medium(sc, style="charcoal_chiaroscuro", strength=0.0)
+        assert np.array_equal(ml_off, sc)
+        ml_on, ml_info = apply_multi_lens_medium(sc, style="charcoal_chiaroscuro", strength=1.0)
+        assert ml_info["atlas"] == "multi_lens_6face" and float(np.max(np.abs(ml_on.astype(int) - sc.astype(int)))) > 10
+        assert render_lens_decomposition_map(sc).shape == (128, 128, 3)
+    assert (ROOT / "docs" / "index.html").exists() and "<audio controls" in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 
     # All 8 ComfyUI nodes smoke + Toggle-OFF = 0.0
     o1, _ = NODE_CLASS_MAPPINGS["DaVinci_Framer4Mat_OpticalBlend_Node"]().execute(img_f, "zero_chrome", 0.0)

@@ -46,6 +46,7 @@ from davincis_sound_deck.orchestral_manifold import (
     synth_note_on_manifold,
 )
 from davincis_visual_deck.canvas_scenes import PAINTER_RECIPES, make_painter_scene
+from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium
 from davincis_visual_deck.visual_manifold import (
     apply_curve_style_physical,
     apply_framer_4mat_optical_blend,
@@ -206,10 +207,10 @@ def render_visual_api(payload: Dict[str, Any]) -> Dict[str, Any]:
             "toggle_off": 0.0,
         }
     elif tool == "single_style":
-        out, info = apply_curve_style_physical(base, style=style_a, strength=strength)
+        out, info = apply_multi_lens_medium(base, style=style_a, strength=strength)
     else:
-        im_a, _ = apply_curve_style_physical(base, style=style_a, strength=strength)
-        im_b, _ = apply_curve_style_physical(base, style=style_b, strength=strength)
+        im_a, _ = apply_multi_lens_medium(base, style=style_a, strength=strength)
+        im_b, _ = apply_multi_lens_medium(base, style=style_b, strength=strength)
         if polarity == 0.0:
             out = im_a.copy()
             info = {"toggle_off": 0.0, "dicke_polarity": 0.0, "energy_retention_vs_naive": 1.0}

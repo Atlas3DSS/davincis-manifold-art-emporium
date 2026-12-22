@@ -25,6 +25,7 @@ if str(REPO_ROOT) not in sys.path:
 from davincis_sound_deck.etudes import ETUDES, render_etude
 from davincis_sound_deck.orchestral_manifold import SR
 from davincis_visual_deck.canvas_scenes import make_painter_scene
+from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
 from davincis_visual_deck.visual_manifold import apply_curve_style_physical
 from experiments.run_knee_sweep_and_sound_deck_audit import stft_mag_image
 
@@ -89,12 +90,59 @@ def build_visual_showcase(out_png: Path) -> None:
         d.text((18, y0 + cell // 2 - 20), rlabel, fill=(238, 230, 214), font=f_row)
         for ci, (st_key, _, _) in enumerate(styles):
             x0 = left_w + ci * (cell + pad)
-            im = base if st_key is None else apply_curve_style_physical(base, style=st_key, strength=1.40)[0]
-            canvas.paste(Image.fromarray(im).resize((cell, cell), Image.NEAREST), (x0, y0))
+            im = base if st_key is None else apply_multi_lens_medium(base, style=st_key, strength=1.15)[0]
+            canvas.paste(Image.fromarray(im).resize((cell, cell), Image.BICUBIC), (x0, y0))
             d.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], outline=(58, 52, 42), width=1)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out_png)
+
+
+def build_multi_lens_ablation(out_png: Path) -> None:
+    """Side-by-side proof: Monolithic 1-Lens (boxy grid + dead-center noise) vs Non-Monolithic Multi-Lens Atlas."""
+    scenes = [
+        ("candlelit_plaster_bust", "Candlelit Amphora\n(Charcoal Study)", "charcoal_chiaroscuro"),
+        ("sunlit_tuscan_arch", "Sunlit Tuscan Arch\n(Woodblock Ink)", "ukiyo_woodblock_ink"),
+        ("coastal_wave_lantern", "Midnight Wave\n(Thick Oil Knife)", "impasto_palette_knife"),
+        ("sunday_garden_bouquet", "Sunflowers & Vase\n(Seurat 6-Gon Dots)", "pointillist_4mat_optical"),
+    ]
+    cols = [
+        ("0. Original Subject", "Untouched base"),
+        ("1. Old Monolithic 1-Lens", "Boxy XY grid + dead-center noise"),
+        ("2. Multi-Lens 6-Face Atlas", "Angled strokes + clean center fovea"),
+        ("3. Active Partial Lenses", "Red=Rim | Teal=Fovea | Blue=Shadow"),
+    ]
+    cell, left_w, pad, hdr = 224, 175, 12, 92
+    W = left_w + len(cols) * (cell + pad) + pad
+    H = hdr + len(scenes) * (cell + pad) + pad
+    img = Image.new("RGB", (W, H), (20, 18, 15))
+    d = ImageDraw.Draw(img)
+    f_h1 = _font("DejaVuSans-Bold.ttf", 21)
+    f_sub = _font("DejaVuSans.ttf", 13)
+    f_col = _font("DejaVuSans-Bold.ttf", 14)
+    f_cap = _font("DejaVuSans.ttf", 11)
+    f_row = _font("DejaVuSans-Bold.ttf", 13)
+
+    d.text((18, 14), "Why Even Dense Cube Maps Cannot Be Monolithic — Partial Lenses Fix Dead-Center Loss", fill=(238, 210, 134), font=f_h1)
+    d.text((18, 42), "6-Face Hexagonal Dense Map + Minor Tonal Maps + Center-Fovea & Boundary-Rim Partial Lenses (Toggle-OFF = 0.0).", fill=(185, 175, 156), font=f_sub)
+    for ci, (t, c) in enumerate(cols):
+        x0 = left_w + ci * (cell + pad)
+        d.text((x0 + 2, 64), t, fill=(240, 234, 220), font=f_col)
+        d.text((x0 + 2, 80), c, fill=(162, 152, 134), font=f_cap)
+
+    for ri, (sid, rlbl, st_key) in enumerate(scenes):
+        y0 = hdr + pad + ri * (cell + pad)
+        base = make_painter_scene(sid, size=256)
+        old_mono, _ = apply_curve_style_physical(base, style=st_key, strength=1.35)
+        new_multi, _ = apply_multi_lens_medium(base, style=st_key, strength=1.15)
+        lens_map = render_lens_decomposition_map(base)
+        d.text((16, y0 + cell // 2 - 22), rlbl, fill=(238, 230, 214), font=f_row)
+        for ci, im in enumerate((base, old_mono, new_multi, lens_map)):
+            x0 = left_w + ci * (cell + pad)
+            img.paste(Image.fromarray(im).resize((cell, cell), Image.BICUBIC), (x0, y0))
+            d.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], outline=(58, 52, 42), width=1)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_png)
 
 
 def build_sound_etudes_showcase(etude_dir: Path, out_png: Path) -> Dict[str, object]:
@@ -172,9 +220,11 @@ def main() -> None:
     med = REPO_ROOT / "media"
     etude_dir = med / "etudes"
     vis_png = med / "play_visual_recipes_showcase.png"
+    ab_png = med / "multi_lens_vs_monolithic_qa.png"
     aud_png = med / "play_sound_etudes_showcase.png"
 
     build_visual_showcase(vis_png)
+    build_multi_lens_ablation(ab_png)
     etudes_meta = build_sound_etudes_showcase(etude_dir, aud_png)
 
     out_json = REPO_ROOT / "results" / "playable_showcases_manifest.json"

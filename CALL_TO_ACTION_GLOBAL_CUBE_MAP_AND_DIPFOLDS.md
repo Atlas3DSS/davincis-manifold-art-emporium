@@ -64,10 +64,15 @@ We have built the starter workbench in this repository—4 visual mediums, 4 orc
 - **Playable Études (not sterile test tones):** Every new instrument Bolt should ship with a 4–8 second original playable étude and an instant `0% Flat Score` vs `100% Living Instrument` toggle so anyone can *hear* the craft in five seconds.
 - **Weird sonic hinges wanted:** Percussion or textural wraps that bridge incompatible tunings, timbres, or tempos cleanly without harsh digital crossfade mud.
 
-### Track C — A Better Global Cube Map
-- Our current `CDF 5/3 + YCoCg-R` visual cube map and `SMS` audio frame are clean, lossless starting points—not the final word. We invite mathematicians, color scientists, luthiers, and toolmakers to propose better invertible reference frames (e.g., perceptually uniform spectral pigment spaces, anisotropic curvelets, non-equal-temperament acoustic frames) that preserve two non-negotiable guarantees:
+### Track C — A Better Non-Monolithic Global Cube Map (Minor Dense Maps & Partial Lenses)
+- **Why even dense cube maps cannot be monolithic:** A single wide global cube map—or a single giant wide-angle lens—inevitably drops structure at the **dead center** (where smooth interior gradients approach zero, causing a `0/0` orientation umbilic singularity that sprays noisy stripes across lit cheeks, skies, or quiet passages) while introducing Cartesian axis bias near boundaries.
+- **Minimal viable non-monolithic atlas:** Our starter [`davincis_visual_deck/multi_lens_atlas.py`](davincis_visual_deck/multi_lens_atlas.py) splits the dense cube map into a smooth, toggleable Partition of Unity of smaller overlapping charts:
+  1. **6-Face Hexagonal Dense Orientation Map** (`0°, 30°, 60°, 90°, 120°, 150°`, matching `A_2` `6-gon` symmetry so charcoal and oil flow diagonally instead of locking onto a pixel grid).
+  2. **Minor Dense Tonal Maps** (independent Shadow cross-hatching, Midtone form-turning, and Highlight protection sub-atlases).
+  3. **Partial Lenses** (**Center-Fovea Partial Lens** giving smooth interiors velvety stump/paper-tooth craft instead of `0/0` noise; **Boundary-Rim Partial Lens** locking clean sumi-e ink contours onto true silhouettes without haloing flat skies).
+- We invite mathematicians, color scientists, luthiers, and toolmakers to build richer **minor dense maps and partial lenses** (anisotropic curvelets, spectral pigment atlases, non-equal-temperament acoustic charts) preserving two non-negotiable guarantees:
   1. **Zero forced scraping:** Every Bolt is authored from physical rules, artist-owned craft demonstrations, or explicitly consented recordings.
-  2. **Non-destructive sovereignty (`Toggle-OFF = 0.0`):** Every Bolt plugs in cleanly, inspects transparently, and detaches with zero residual alteration to the artist's work.
+  2. **Non-destructive sovereignty (`Toggle-OFF = 0.0`):** Every partial lens and Bolt plugs in cleanly, inspects transparently, and detaches with zero residual alteration to the artist's work.
 
 ---
 

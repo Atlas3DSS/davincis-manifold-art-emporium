@@ -2,7 +2,8 @@
 
 **Playable Paint, Woodblock Ink, Optical Color, and Live 4-Family Orchestral Études — Zero Scraped IP, Bit-Exact `0%` Off-Switch, `17–26 KB` Portable Craft Bolts.**
 
-> **Read the Manifesto & Invitation:** **[Call to Action for Artists, Musicians, and Craft Guilds: Building an Open Global Cube Map, Local Manifolds, and Dipfolds](CALL_TO_ACTION_GLOBAL_CUBE_MAP_AND_DIPFOLDS.md)** — *why one lab cannot map human craft, and how to preserve local context, local preference, and weird, otherwise dissonant local fusions.*
+> **Play Live in Your Browser (Zero Install, Inline Audio Etudes + Multi-Lens Visuals):** **[https://atlas3dss.github.io/davincis-manifold-art-emporium/](https://atlas3dss.github.io/davincis-manifold-art-emporium/)**  
+> **Read the Manifesto & Invitation:** **[Call to Action for Artists, Musicians, and Craft Guilds: Building an Open Global Cube Map, Local Manifolds, and Dipfolds](CALL_TO_ACTION_GLOBAL_CUBE_MAP_AND_DIPFOLDS.md)** — *why one lab cannot map human craft, why even dense cube maps cannot be monolithic (minor dense maps + partial lenses), and how to preserve weird, otherwise dissonant local fusions.*
 
 ---
 
@@ -25,6 +26,10 @@ Start in **Artist Workshop (Simple)** mode to click recipes and play études imm
 
 ![Da Vinci's Painting Bench — 4 Painter Subjects x 5 Mediums](media/play_visual_recipes_showcase.png)
 
+**Why Even Dense Cube Maps Cannot Be Monolithic (Partial Lenses Fix Dead-Center Loss):**
+
+![Monolithic 1-Lens vs Non-Monolithic Multi-Lens 6-Face Atlas](media/multi_lens_vs_monolithic_qa.png)
+
 | One-Click Recipe in Studio | Plain-English Effect (What to Watch) | Why It Matters |
 |---|---|---|
 | **Thick Oil on Tuscan Stone** | Carves raking-light palette-knife paint ridges right along the stone arch edges. | Leaves your original colors & composition untouched (`0%` = exact original). |
@@ -38,7 +43,7 @@ Start in **Artist Workshop (Simple)** mode to click recipes and play études imm
 
 ### B. Da Vinci's Sound Deck — Five Playable Orchestral Études (`44.1 kHz`)
 
-Hit play on any of the pre-rendered `.wav` études in [`media/etudes/`](media/etudes/), or click them live inside the browser Sound Deck to A/B **Flat MIDI Score (`0%`)** against **Living Instrument (`100%`)**:
+Hit play inline on our live browser player (**[https://atlas3dss.github.io/davincis-manifold-art-emporium/](https://atlas3dss.github.io/davincis-manifold-art-emporium/)** — GitHub markdown does not render raw `.wav` players inline), download from [`media/etudes/`](media/etudes/), or launch `ux_studio/davinci_ux_server.py` locally to A/B **Flat MIDI Score (`0%`)** against **Living Instrument (`100%`)**:
 
 ![Da Vinci's Sound Deck — Five Playable Orchestral Etudes](media/play_sound_etudes_showcase.png)
 
