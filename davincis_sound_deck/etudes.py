@@ -289,6 +289,29 @@ ETUDES: Dict[str, EtudeSpec] = {
         ),
         wrap_percussion_hinges=True,
     ),
+    "world_and_extended_physics": EtudeSpec(
+        id="world_and_extended_physics",
+        title="Etude VIII: World & Extended Acoustic Physics",
+        family_focus="Didgeridoo, Khoomei, Sitar, Shakuhachi, Kalimba, Bowl, Yodel",
+        subtitle="Open physical acoustics only (Tarnopolsky/Wolfe Nature 2005, Burridge SIAM 1982, Levin/Edgerton, Terwagne/Bush MIT, Titze; CARE/AIATSIS/ICIP compliant, zero restricted repertoire).",
+        what_to_listen_for="Hear vocal-tract formant sweeps on the drone tube, biphonic overtone whistling, curved-bridge sitar jawari buzz, notched bamboo meri glide, 6.27x kalimba tines, beating bronze bowl doublets, and M1<->M2 yodel flip.",
+        events=tuple(
+            _seq("world_and_extended", "didgeridoo", [("D2", 0.00, 2.05, 0.86)])
+            + _seq("world_and_extended", "kalimba_mbira", [
+                ("D4", 0.45, 0.55, 0.76), ("A4", 0.80, 0.55, 0.78), ("F#4", 1.15, 0.55, 0.76), ("D5", 1.50, 0.65, 0.82),
+            ])
+            + _seq("world_and_extended", "khoomei_overtone_voice", [("D3", 2.15, 2.00, 0.86)])
+            + _seq("world_and_extended", "singing_bowl", [("D4", 2.10, 2.25, 0.55)])
+            + _seq("world_and_extended", "sitar", [
+                ("D3", 4.25, 1.35, 0.84), ("A3", 4.75, 1.15, 0.82), ("D4", 5.20, 1.20, 0.86),
+            ])
+            + _seq("world_and_extended", "shakuhachi", [
+                ("A4", 4.45, 0.90, 0.80), ("F#4", 5.30, 0.95, 0.82),
+            ])
+            + _seq("world_and_extended", "yodel_register_flip", [("G3", 6.30, 1.55, 0.84)])
+            + _seq("world_and_extended", "singing_bowl", [("G4", 6.35, 1.75, 0.50)])
+        ),
+    ),
 }
 
 

@@ -256,7 +256,7 @@ class DaVinci_SoundDeck_OrchestralVoice_Node:
     def INPUT_TYPES(cls) -> Dict[str, Any]:
         return {
             "required": {
-                "family": (["woodwinds", "brass", "strings", "plucked_struck", "percussion"], {"default": "strings"}),
+                "family": (["woodwinds", "brass", "strings", "plucked_struck", "percussion", "world_and_extended"], {"default": "strings"}),
                 "instrument": (sorted(PHD_INSTRUMENT_ATLAS.keys()), {"default": "violin"}),
                 "freq_hz": ("FLOAT", {"default": 523.25, "min": 32.0, "max": 3520.0, "step": 1.0}),
                 "dur_s": ("FLOAT", {"default": 1.5, "min": 0.1, "max": 10.0, "step": 0.1}),

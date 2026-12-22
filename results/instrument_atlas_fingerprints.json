@@ -1,0 +1,573 @@
+{
+  "schema": "davinci_phd_instrument_atlas/v1",
+  "n_instruments": 30,
+  "n_families": 6,
+  "certifies_zero_unknowns": false,
+  "instruments": {
+    "horn": {
+      "family": "brass",
+      "display_name": "French Horn",
+      "solo_wav": "media/instruments/brass_horn.wav",
+      "ref_hz": 349.2,
+      "centroid_hz": 407.8,
+      "pct_below_900hz": 96.9,
+      "pct_900_2000hz": 3.0,
+      "pct_2000_4500hz": 0.1,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 96.9,
+      "phd_lineage": [
+        "Jean-Claude Risset (1969, brass velocity-coupled harmonic onset delay)",
+        "Jurgen Meyer (2009, backward-facing wide flared bell damping >1.5 kHz)",
+        "Murray Campbell, Clive Greated & Joel Gilbert (Edinburgh / CNRS Le Mans, horn acoustics)"
+      ],
+      "key_physics": "Long conical narrow bore + hand-in-bell backward radiation strongly damps >1.5 kHz, producing velvety golden low-mid warmth (340/750 Hz) with smooth late brassy bloom only at fortissimo.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "trombone": {
+      "family": "brass",
+      "display_name": "Tenor Trombone",
+      "solo_wav": "media/instruments/brass_trombone.wav",
+      "ref_hz": 116.5,
+      "centroid_hz": 306.7,
+      "pct_below_900hz": 96.1,
+      "pct_900_2000hz": 3.9,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 29.2,
+      "phd_lineage": [
+        "Joel Gilbert & Murray Campbell (nonlinear shock propagation in cylindrical slide bore)",
+        "Arthur H. Benade (1976); Jurgen Meyer (2009); Jean-Claude Risset (1969)"
+      ],
+      "key_physics": "Long cylindrical slide bore creates dramatic nonlinear brassy flare at forte (520 Hz core + 1.45 kHz brass bite) and warm dark noble sustain at piano.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "trumpet": {
+      "family": "brass",
+      "display_name": "Bb Trumpet",
+      "solo_wav": "media/instruments/brass_trumpet.wav",
+      "ref_hz": 349.2,
+      "centroid_hz": 1029.2,
+      "pct_below_900hz": 54.1,
+      "pct_900_2000hz": 31.4,
+      "pct_2000_4500hz": 14.5,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 29.9,
+      "phd_lineage": [
+        "Jean-Claude Risset (1969, dynamic brass spectral flare)",
+        "Joel Gilbert, Murray Campbell & Arnold Myers (CNRS Le Mans / Edinburgh, nonlinear cuivre shock waves)",
+        "Arthur H. Benade (1976); Jurgen Meyer (2009, directional bell beaming >1.2 kHz)"
+      ],
+      "key_physics": "Cylindrical bore drives nonlinear Gilbert-Campbell shock-wave steepening at high velocity: sharp delayed upper harmonics (1.2-5.5 kHz), crisp lip-buzz onset, directional bell sting.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "tuba": {
+      "family": "brass",
+      "display_name": "Concert Tuba",
+      "solo_wav": "media/instruments/brass_tuba.wav",
+      "ref_hz": 87.3,
+      "centroid_hz": 140.4,
+      "pct_below_900hz": 100.0,
+      "pct_900_2000hz": 0.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Arnold Myers & Murray Campbell (University of Edinburgh, wide conical bass brass classification)",
+        "Arthur H. Benade (1976); Jurgen Meyer (2009)"
+      ],
+      "key_physics": "Very wide conical bore suppresses shock-wave harshness and beams warm deep 180-500 Hz pedal warmth with slow rounded lip-buzz bloom.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "cymbal": {
+      "family": "percussion",
+      "display_name": "Suspended Bronze Cymbal",
+      "solo_wav": "media/instruments/percussion_cymbal.wav",
+      "ref_hz": 392.0,
+      "centroid_hz": 4762.6,
+      "pct_below_900hz": 2.9,
+      "pct_900_2000hz": 12.5,
+      "pct_2000_4500hz": 30.4,
+      "pct_above_4500hz": 54.3,
+      "signature_band_pct": 77.5,
+      "phd_lineage": [
+        "Thomas D. Rossing & R. B. Shepherd (1983, JASA, acoustics of cymbals)",
+        "Cyril Touze & Antoine Chaigne (2000, ENSTA Paris, nonlinear energy cascade to broadband shimmer)",
+        "Perry R. Cook (1997, PhISM)"
+      ],
+      "key_physics": "Thin bronze plate transitions via Touze-Chaigne nonlinear modal coupling from metallic partials into dense silky high-frequency shimmer (3-9 kHz).",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "marimba": {
+      "family": "percussion",
+      "display_name": "Rosewood Marimba",
+      "solo_wav": "media/instruments/percussion_marimba.wav",
+      "ref_hz": 523.3,
+      "centroid_hz": 523.3,
+      "pct_below_900hz": 100.0,
+      "pct_900_2000hz": 0.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Thomas D. Rossing (1976, 2000, Science of Percussion Instruments, arch-cut 1:4:10 bar tuning)",
+        "Antoine Chaigne & Vincent Doutaut (1997, JASA, wooden bar & tube resonator physics)",
+        "Perry R. Cook (1997, PhISM)"
+      ],
+      "key_physics": "Deeply undercut rosewood bar tunes 2nd bending mode to exact 4.0*f0 (2 octaves) with warm tubular resonator sustaining the fundamental while upper wood thump decays rapidly.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "snare": {
+      "family": "percussion",
+      "display_name": "Brushed / Concert Snare",
+      "solo_wav": "media/instruments/percussion_snare.wav",
+      "ref_hz": 293.7,
+      "centroid_hz": 3138.3,
+      "pct_below_900hz": 4.2,
+      "pct_900_2000hz": 9.2,
+      "pct_2000_4500hz": 73.5,
+      "pct_above_4500hz": 13.1,
+      "signature_band_pct": 86.8,
+      "phd_lineage": [
+        "Thomas D. Rossing, I. Bork, H. Zhao & D. O. Fystrom (1992, JASA, acoustics of snare drums)",
+        "Perry R. Cook (1997, PhISM stochastic snare-wire excitation)"
+      ],
+      "key_physics": "Coupled batter/snare membranes plus stochastic metal snare-wire rattle burst (2.4-6.5 kHz) with sharp transient envelope.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "timpani": {
+      "family": "percussion",
+      "display_name": "Concert Timpani",
+      "solo_wav": "media/instruments/percussion_timpani.wav",
+      "ref_hz": 130.8,
+      "centroid_hz": 150.7,
+      "pct_below_900hz": 100.0,
+      "pct_900_2000hz": 0.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Lord Rayleigh (1877, Theory of Sound, circular membrane Bessel ratios 1:1.594:2.136:2.296)",
+        "Thomas D. Rossing (1982, kettle air-loading harmonizing modes toward 1:1.5:2.0:2.5)",
+        "Antoine Chaigne & Patrick Rucz (ENSTA Paris, time-domain timpani acoustics); Perry R. Cook (1997)"
+      ],
+      "key_physics": "Air-loaded circular membrane over copper kettle shifts preferred modes near harmonic 1:1.5:2.0 ratios with characteristic tension-release pitch drop after mallet strike.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "tubular_bells": {
+      "family": "percussion",
+      "display_name": "Tubular Bells (Chimes)",
+      "solo_wav": "media/instruments/percussion_tubular_bells.wav",
+      "ref_hz": 523.3,
+      "centroid_hz": 636.2,
+      "pct_below_900hz": 88.6,
+      "pct_900_2000hz": 11.4,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 11.4,
+      "phd_lineage": [
+        "Thomas D. Rossing & Robert Perrin (1987, Applied Acoustics, chime virtual strike-tone modes)",
+        "Lord Rayleigh (1890, bell partial physics); Fletcher & Rossing (1991)"
+      ],
+      "key_physics": "Hollow brass tube modes (0.50, 1.00, 1.50, 2.00, 2.76, 3.76) produce the classic cathedral virtual strike-tone illusion with long metallic shimmer.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "vibraphone": {
+      "family": "percussion",
+      "display_name": "Vibraphone",
+      "solo_wav": "media/instruments/percussion_vibraphone.wav",
+      "ref_hz": 659.3,
+      "centroid_hz": 669.7,
+      "pct_below_900hz": 99.5,
+      "pct_900_2000hz": 0.0,
+      "pct_2000_4500hz": 0.5,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Thomas D. Rossing (2000, aluminum arch-cut bar 1:4:10 modes & butterfly-valve tremolo)",
+        "Fletcher & Rossing (1991); Perry R. Cook (1997)"
+      ],
+      "key_physics": "Low-damping aluminum bar (1 : 4.0 : 9.98 ratios) rings with crystalline long sustain modulated by motorized 5.5 Hz butterfly-valve tremolo inside the resonator tubes.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "guitar": {
+      "family": "plucked_struck",
+      "display_name": "Classical Nylon Guitar",
+      "solo_wav": "media/instruments/plucked_struck_guitar.wav",
+      "ref_hz": 110.0,
+      "centroid_hz": 154.5,
+      "pct_below_900hz": 100.0,
+      "pct_900_2000hz": 0.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 32.7,
+      "phd_lineage": [
+        "Bernard E. Richardson (Cardiff University, classical guitar coupled T(1,1) air-top plate modes)",
+        "Erik V. Jansson (1971); Neville H. Fletcher & Thomas D. Rossing (1991)",
+        "Matti Karjalainen & Vesa Valimaki (Aalto University, plucked nylon guitar waveguide modeling)"
+      ],
+      "key_physics": "Nylon string plucked near soundhole (beta=0.18) with sharp nail-click transient, strong coupled A0 (98 Hz) + T(1,1) spruce top (205 Hz) wood body, and progressive high-harmonic damping.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "harp": {
+      "family": "plucked_struck",
+      "display_name": "Concert Pedal Harp",
+      "solo_wav": "media/instruments/plucked_struck_harp.wav",
+      "ref_hz": 261.6,
+      "centroid_hz": 303.7,
+      "pct_below_900hz": 99.6,
+      "pct_900_2000hz": 0.4,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Jean-Loic Le Carrou, Francois Gautier & Emmanuel Foltete (Sorbonne / Institut d'Alembert, concert harp A0/T1 soundboard coupling)",
+        "Neville H. Fletcher & Thomas D. Rossing (1991, plucked string beta-comb & gut damping)",
+        "Kevin Karplus & Alex Strong (1983); Julius O. Smith III (Stanford CCRMA)"
+      ],
+      "key_physics": "Soft finger pluck near beta=0.28 suppresses every 3rd-4th partial for crystalline rounded warmth, rapid upper-harmonic damping with long singing fundamental, and coupled A0/T1 soundbox resonance.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "harpsichord": {
+      "family": "plucked_struck",
+      "display_name": "Harpsichord",
+      "solo_wav": "media/instruments/plucked_struck_harpsichord.wav",
+      "ref_hz": 392.0,
+      "centroid_hz": 802.7,
+      "pct_below_900hz": 74.2,
+      "pct_900_2000hz": 22.0,
+      "pct_2000_4500hz": 3.3,
+      "pct_above_4500hz": 0.4,
+      "signature_band_pct": 3.8,
+      "phd_lineage": [
+        "Neville H. Fletcher (1977, JASA, harpsichord plectrum pluck & bridge coupling)",
+        "Vesa Valimaki, Henri Penttinen & Mikael Laurson (Aalto University, harpsichord plectrum & jack return)",
+        "Edward L. Kottick (University of Iowa, harpsichord acoustics)"
+      ],
+      "key_physics": "Stiff quill plectrum plucks very close to bridge (beta=0.11), unleashing brilliant metallic upper harmonics up to 10 kHz, crisp jack-pluck transient, and zero velocity-dynamics compression.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "piano": {
+      "family": "plucked_struck",
+      "display_name": "Concert Grand Piano",
+      "solo_wav": "media/instruments/plucked_struck_piano.wav",
+      "ref_hz": 261.6,
+      "centroid_hz": 340.5,
+      "pct_below_900hz": 98.0,
+      "pct_900_2000hz": 2.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 100.0,
+      "phd_lineage": [
+        "Neville H. Fletcher (1964, JASA, piano string stiffness inharmonicity B*k^2)",
+        "Gabriel Weinreich (1977, JASA, coupled unison strings two-stage prompt+aftersound decay)",
+        "Anders Askenfelt & Erik V. Jansson (1990-1993, KTH Stockholm, nonlinear felt hammer contact)",
+        "Antoine Chaigne & Anders Askenfelt (1994, JASA, time-domain struck string model)"
+      ],
+      "key_physics": "Stiff-string stretched partials f_k = k*f0*sqrt(1 + B*k^2) + Weinreich 3-string unison beating & two-stage decay (fast prompt attack + slow singing aftersound) + velocity-coupled felt hammer brightness + spruce soundboard.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "cello": {
+      "family": "strings",
+      "display_name": "Cello",
+      "solo_wav": "media/instruments/strings_cello.wav",
+      "ref_hz": 146.8,
+      "centroid_hz": 850.0,
+      "pct_below_900hz": 67.5,
+      "pct_900_2000hz": 18.9,
+      "pct_2000_4500hz": 13.3,
+      "pct_above_4500hz": 0.2,
+      "signature_band_pct": 30.3,
+      "phd_lineage": [
+        "Hermann von Helmholtz (1863); Jim Woodhouse (1983)",
+        "Neville H. Fletcher & Thomas D. Rossing (1991, cello A0 ~100 Hz & B1 ~195 Hz)",
+        "Jurgen Meyer (2009); Colin Gough (2015, cello corpus & wolf-note coupling)"
+      ],
+      "key_physics": "Deep wooden chest resonance (A0 104 Hz, B1 205 Hz) with k=1 radiation attenuation, 480 Hz hollow wood dip (cutting horn bulge), and singing 1.18/2.65 kHz Bridge Hill bow grit.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "double_bass": {
+      "family": "strings",
+      "display_name": "Double Bass",
+      "solo_wav": "media/instruments/strings_double_bass.wav",
+      "ref_hz": 73.4,
+      "centroid_hz": 334.6,
+      "pct_below_900hz": 90.5,
+      "pct_900_2000hz": 9.0,
+      "pct_2000_4500hz": 0.5,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 19.7,
+      "phd_lineage": [
+        "Anders Askenfelt (1982, KTH Stockholm, double bass modal & bow-force acoustics)",
+        "Fletcher & Rossing (1991); Colin Gough (2015); Jurgen Meyer (2009)"
+      ],
+      "key_physics": "Heavy low-tension strings with strong rosin bite on slow bow onset, massive A0 (64 Hz) & B1 (118 Hz) wood resonances, and woody 580 Hz bridge projection.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "viola": {
+      "family": "strings",
+      "display_name": "Viola",
+      "solo_wav": "media/instruments/strings_viola.wav",
+      "ref_hz": 440.0,
+      "centroid_hz": 1666.4,
+      "pct_below_900hz": 27.5,
+      "pct_900_2000hz": 51.5,
+      "pct_2000_4500hz": 18.1,
+      "pct_above_4500hz": 2.9,
+      "signature_band_pct": 65.8,
+      "phd_lineage": [
+        "Carleen Maley Hutchins (1983, Sci. Am., viola acoustic scaling & A0/B1 mismatch)",
+        "Erik V. Jansson (1997); George Bissinger (2008); Jim Woodhouse (1983)",
+        "Jurgen Meyer (2009, Acoustics and the Performance of Music, warm dark alto formant)"
+      ],
+      "key_physics": "Slightly undersized corpus relative to C3 pitch shifts A0/B1 up to 230/385 Hz with dark velvety 1.85 kHz Bridge Hill and rich nasal alto warmth.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "violin": {
+      "family": "strings",
+      "display_name": "Violin",
+      "solo_wav": "media/instruments/strings_violin.wav",
+      "ref_hz": 880.0,
+      "centroid_hz": 2836.2,
+      "pct_below_900hz": 5.7,
+      "pct_900_2000hz": 8.2,
+      "pct_2000_4500hz": 79.5,
+      "pct_above_4500hz": 6.6,
+      "signature_band_pct": 79.5,
+      "phd_lineage": [
+        "Hermann von Helmholtz (1863, stick-slip sawtooth corner)",
+        "Max V. Mathews & J. Kohut (1973, wood-box resonances & vibrato AM)",
+        "M. E. McIntyre, R. T. Schumacher & Jim Woodhouse (1983, JASA, bow-hair friction)",
+        "Erik V. Jansson (1997, Violin Bridge Hill 2.4-3.2 kHz & A0/B1 modes)",
+        "Carleen Maley Hutchins (1983); George Bissinger (2008); Claudia Fritz (CNRS)"
+      ],
+      "key_physics": "26-harmonic Helmholtz sawtooth + beta=1/9 bow-point comb + attenuated k=1 box radiation + 1.18 kHz mid-box dip + 2.7 kHz Bridge Hill + continuous rosin silk & 22 Hz bow-hair micro-jitter.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "bassoon": {
+      "family": "woodwinds",
+      "display_name": "Bassoon",
+      "solo_wav": "media/instruments/woodwinds_bassoon.wav",
+      "ref_hz": 146.8,
+      "centroid_hz": 607.0,
+      "pct_below_900hz": 80.1,
+      "pct_900_2000hz": 18.3,
+      "pct_2000_4500hz": 1.5,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 66.7,
+      "phd_lineage": [
+        "Jurgen Meyer (2009, fixed bassoon formants ~460 Hz & 1.2 kHz)",
+        "Fletcher & Rossing (1991); Arthur H. Benade (1976); Andre Almeida & Joe Wolfe (UNSW)"
+      ],
+      "key_physics": "Long folded conical double-reed bore: attenuated fundamental below 150 Hz, rich nasal woody main formant at 470 Hz + secondary 1.18 kHz buzz, crisp double-reed articulation.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "clarinet": {
+      "family": "woodwinds",
+      "display_name": "Bb Clarinet",
+      "solo_wav": "media/instruments/woodwinds_clarinet.wav",
+      "ref_hz": 392.0,
+      "centroid_hz": 627.7,
+      "pct_below_900hz": 84.5,
+      "pct_900_2000hz": 11.2,
+      "pct_2000_4500hz": 4.0,
+      "pct_above_4500hz": 0.3,
+      "signature_band_pct": 11.8,
+      "phd_lineage": [
+        "Arthur H. Benade (1976, tone-hole lattice cutoff frequency f_c ~ 1.5 kHz)",
+        "Joe Wolfe & John Smith (UNSW Sydney, clarinet bore impedance & chalumeau/clarion transition)",
+        "Jean Kergomard & Philippe Guillemain (LMA CNRS, cylindrical reed waveguides)",
+        "Jurgen Meyer (2009)"
+      ],
+      "key_physics": "Stopped cylindrical bore suppresses EVEN harmonics strictly below Benade's 1.5 kHz tone-hole cutoff while smoothly admitting even harmonics above 1.5 kHz (woody hollow chalumeau without square-wave buzz).",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "flute": {
+      "family": "woodwinds",
+      "display_name": "Concert Flute",
+      "solo_wav": "media/instruments/woodwinds_flute.wav",
+      "ref_hz": 587.3,
+      "centroid_hz": 708.6,
+      "pct_below_900hz": 88.3,
+      "pct_900_2000hz": 9.9,
+      "pct_2000_4500hz": 1.4,
+      "pct_above_4500hz": 0.4,
+      "signature_band_pct": 1.7,
+      "phd_lineage": [
+        "Arthur H. Benade (1976, Fundamentals of Musical Acoustics)",
+        "Benoit Fabre & Avraham Hirschberg (2000, Acustica, jet-drive edge-tone aeroacoustics)",
+        "Joe Wolfe & John Smith (UNSW Sydney, flute acoustic impedance & register overblow)",
+        "Neville H. Fletcher & Thomas D. Rossing (1991)"
+      ],
+      "key_physics": "Fabre-Hirschberg edge-tone octave-overblow chiff (2*f0 spikes in first 35 ms before f0 locks) + continuous airy jet breath turbulence (1.8-6 kHz) + pure low-order open-pipe harmonics.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "oboe": {
+      "family": "woodwinds",
+      "display_name": "Oboe",
+      "solo_wav": "media/instruments/woodwinds_oboe.wav",
+      "ref_hz": 440.0,
+      "centroid_hz": 1733.6,
+      "pct_below_900hz": 43.9,
+      "pct_900_2000hz": 22.5,
+      "pct_2000_4500hz": 29.9,
+      "pct_above_4500hz": 3.7,
+      "signature_band_pct": 45.7,
+      "phd_lineage": [
+        "Jurgen Meyer (2009, iconic twin double-reed formants at 1.1 kHz & 2.85 kHz)",
+        "Arthur H. Benade (1976); Fletcher & Rossing (1991)",
+        "Joe Wolfe & John Smith (UNSW Sydney, conical double-reed impedance); Andre Almeida (UNSW)"
+      ],
+      "key_physics": "Narrow conical double-reed bore with weakened fundamental k=1, sharp twin fixed formants (1.12 kHz nasal core + 2.85 kHz singing brilliance), and brief double-reed crow onset.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "saxophone": {
+      "family": "woodwinds",
+      "display_name": "Alto / Tenor Saxophone",
+      "solo_wav": "media/instruments/woodwinds_saxophone.wav",
+      "ref_hz": 523.3,
+      "centroid_hz": 1088.9,
+      "pct_below_900hz": 59.6,
+      "pct_900_2000hz": 26.6,
+      "pct_2000_4500hz": 12.2,
+      "pct_above_4500hz": 1.5,
+      "signature_band_pct": 91.1,
+      "phd_lineage": [
+        "Arthur H. Benade (1976, wide conical single-reed acoustics)",
+        "Gary Scavone (McGill University, saxophone waveguide & vocal-tract coupling)",
+        "Joe Wolfe, John Smith & Jer Ming Chen (UNSW Sydney, saxophone impedance & altissimo)"
+      ],
+      "key_physics": "Wide conical single-reed bore supports full even+odd harmonics, warm velvety 640 Hz body + expressive 1.65 kHz brassy-reed edge, continuous subtle reed air, and vocal pitch scoop.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "didgeridoo": {
+      "family": "world_and_extended",
+      "display_name": "Vocal-Tract Drone Tube (Didgeridoo Physics)",
+      "solo_wav": "media/instruments/world_and_extended_didgeridoo.wav",
+      "ref_hz": 73.4,
+      "centroid_hz": 744.4,
+      "pct_below_900hz": 60.8,
+      "pct_900_2000hz": 29.7,
+      "pct_2000_4500hz": 9.5,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 39.0,
+      "phd_lineage": [
+        "Alex Tarnopolsky, Neville H. Fletcher, Lloyd Hollenberg, Benjamin Lange, John Smith & Joe Wolfe (2005, Nature 436:39; JASA 2006 \u2014 vocal-tract impedance minima carve moving spectral formants)",
+        "Neville H. Fletcher (1996, Australian J. Phys., lip-reed conical drone tube acoustics)"
+      ],
+      "key_physics": "Low lip-reed drone (~68-82 Hz) coupled directly to the player's vocal tract: vocal-tract impedance minima carve dramatic sweeping vowel-formant diphthongs (700-2,400 Hz) while lip-buzz pulses drive rich harmonics up to 4 kHz.",
+      "sovereignty_scope": "AIATSIS_ICIP_PHYSICS_ONLY: Models published UNSW/Nature 2005 vocal-tract drone acoustics only; excludes all Yolngu ceremonial songs, clan rhythms, and restricted repertoire."
+    },
+    "kalimba_mbira": {
+      "family": "world_and_extended",
+      "display_name": "Cantilevered Tine Lamellophone (Kalimba / Mbira)",
+      "solo_wav": "media/instruments/world_and_extended_kalimba_mbira.wav",
+      "ref_hz": 293.7,
+      "centroid_hz": 300.0,
+      "pct_below_900hz": 99.8,
+      "pct_900_2000hz": 0.1,
+      "pct_2000_4500hz": 0.1,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 99.9,
+      "phd_lineage": [
+        "Thomas D. Rossing (2000, Science of Percussion Instruments, clamped-free bar ratios 1.00 : 6.27 : 17.55)",
+        "Andrew Tracey & Paul Berliner (ethnomusicology & acoustics of African lamellophones & buzzers)"
+      ],
+      "key_physics": "Clamped cantilevered metal tine rings with unmistakable non-harmonic 6.27*f0 metallic click on onset over a pure singing fundamental resonated by a warm 320 Hz wood/gourd cavity + subtle bottle-cap buzz shimmer.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "khoomei_overtone_voice": {
+      "family": "world_and_extended",
+      "display_name": "Biphonic Overtone Voice (Khoomei Physics)",
+      "solo_wav": "media/instruments/world_and_extended_khoomei_overtone_voice.wav",
+      "ref_hz": 146.8,
+      "centroid_hz": 1245.8,
+      "pct_below_900hz": 4.4,
+      "pct_900_2000hz": 95.5,
+      "pct_2000_4500hz": 0.2,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 96.1,
+      "phd_lineage": [
+        "Theodore C. Levin & Michael E. Edgerton (1999, Scientific American 281:80-87 \u2014 Tuvan biphonic overtone acoustics)",
+        "Ken-Ichi Sakakibara, Hiroshi Imagawa, Seiji Niimi & Johan Sundberg (KTH Stockholm \u2014 double-cavity vocal-tract filtering)",
+        "Bernard Lortat-Jacob & Tran Quang Hai (CNRS \u2014 overtone singing harmonics)"
+      ],
+      "key_physics": "Simultaneous glottal fundamental drone (~110-140 Hz) plus a razor-sharp vocal-tract resonance (Q ~ 16-24) isolating a single high harmonic (k = 6..12, 700-1,800 Hz) as a clear whistling melody above the drone.",
+      "sovereignty_scope": "OPEN_BIOMECHANICAL_OVERTONE_PHYSICS: Generic biphonic glottal+tract physics; excludes sacred/lineage-restricted ceremonial chants."
+    },
+    "shakuhachi": {
+      "family": "world_and_extended",
+      "display_name": "Notched End-Blown Bamboo Flute (Shakuhachi)",
+      "solo_wav": "media/instruments/world_and_extended_shakuhachi.wav",
+      "ref_hz": 440.0,
+      "centroid_hz": 1010.3,
+      "pct_below_900hz": 71.5,
+      "pct_900_2000hz": 13.8,
+      "pct_2000_4500hz": 12.9,
+      "pct_above_4500hz": 1.8,
+      "signature_band_pct": 15.1,
+      "phd_lineage": [
+        "Yoshinori Ando (1986, J. Acoust. Soc. Jpn., shakuhachi bore & utaguchi edge acoustics)",
+        "Neville H. Fletcher & Thomas D. Rossing (1991, end-blown notched flute aeroacoustics)",
+        "Joe Wolfe & John Smith (UNSW Sydney \u2014 bamboo bore impedance & meri/kari pitch-timbre bending)"
+      ],
+      "key_physics": "Wide open utaguchi bamboo edge creates rich muraiki breath-jet turbulence (1.6-5.5 kHz) coupled to expressive meri/kari pitch-bend diphthongs (up to +-100 cents) and warm hollow bamboo odd-tilted harmonics.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "singing_bowl": {
+      "family": "world_and_extended",
+      "display_name": "Coupled-Doublet Bronze Shell (Singing Bowl)",
+      "solo_wav": "media/instruments/world_and_extended_singing_bowl.wav",
+      "ref_hz": 293.7,
+      "centroid_hz": 491.5,
+      "pct_below_900hz": 94.0,
+      "pct_900_2000hz": 6.0,
+      "pct_2000_4500hz": 0.0,
+      "pct_above_4500hz": 0.0,
+      "signature_band_pct": 29.0,
+      "phd_lineage": [
+        "Octavio Inacio, Luis L. Henrique & Jose Antunes (2006, Acta Acustica united with Acustica, singing bowl modal dynamics)",
+        "Denis Terwagne & John W. M. Bush (2011, Nonlinearity 24:R51-R66, MIT \u2014 Tibetan singing bowl acoustics & Faraday modes)"
+      ],
+      "key_physics": "Near-degenerate bronze shell mode doublets (1.00, 2.76, 5.40, each split by 2.4-4.8 Hz rim asymmetry) create hypnotic slow acoustic beating with long singing decay and zero harshness.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "sitar": {
+      "family": "world_and_extended",
+      "display_name": "Curved-Bridge Plucked String (Sitar Jawari)",
+      "solo_wav": "media/instruments/world_and_extended_sitar.wav",
+      "ref_hz": 146.8,
+      "centroid_hz": 1560.7,
+      "pct_below_900hz": 39.7,
+      "pct_900_2000hz": 32.2,
+      "pct_2000_4500hz": 27.0,
+      "pct_above_4500hz": 1.1,
+      "signature_band_pct": 46.5,
+      "phd_lineage": [
+        "C. V. Raman (1921, Proc. Indian Assoc. Cult. Sci., tanpura/sitar grazing-bridge harmonics)",
+        "R. Burridge, J. Kappraff & C. Morshedi (1982, SIAM J. Appl. Math. 42:1231 \u2014 one-sided parabolic jawari bridge constraint)",
+        "Siddharth, Vesa Valimaki & Julius O. Smith III (Stanford CCRMA \u2014 nonlinear jawari waveguide & taraf sympathetic shimmer)"
+      ],
+      "key_physics": "Parabolic jawari bridge wraps/unwraps against the plucked wire, transferring energy INTO upper harmonics (1.5-6 kHz) AFTER onset (late-blooming metallic buzz) plus sympathetic taraf resonance & meend pitch glide.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    },
+    "yodel_register_flip": {
+      "family": "world_and_extended",
+      "display_name": "Biomechanical M1<->M2 Register Flip (Yodel Physics)",
+      "solo_wav": "media/instruments/world_and_extended_yodel_register_flip.wav",
+      "ref_hz": 196.0,
+      "centroid_hz": 432.4,
+      "pct_below_900hz": 93.3,
+      "pct_900_2000hz": 5.8,
+      "pct_2000_4500hz": 0.8,
+      "pct_above_4500hz": 0.1,
+      "signature_band_pct": 20.5,
+      "phd_lineage": [
+        "Ingo R. Titze (NCVS, Principles of Voice Production \u2014 nonlinear glottal register bifurcation M1 chest <-> M2 falsetto)",
+        "Christian T. Herbst (University of Vienna, electroglottography of laryngeal register breaks)",
+        "Johan Sundberg (KTH Stockholm \u2014 vocal tract formant tracking across registers)"
+      ],
+      "key_physics": "Abrupt 15 ms biomechanical glottal jump from rich chest voice M1 (warm 12-harmonic vowel spectrum at f0) up a major sixth/octave into airy flute-like falsetto M2 (pure low-harmonic spectrum at 1.68*f0) and back.",
+      "sovereignty_scope": "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
+    }
+  }
+}

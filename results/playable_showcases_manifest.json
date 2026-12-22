@@ -1,5 +1,5 @@
 {
-  "schema": "davinci_playable_showcases/v1",
+  "schema": "davinci_playable_showcases/v2",
   "visual_showcase_png": "media/play_visual_recipes_showcase.png",
   "sound_etudes_showcase_png": "media/play_sound_etudes_showcase.png",
   "etudes": {
@@ -143,7 +143,26 @@
         "acoustic_atlas": "phd_21instrument_5family_schroeder"
       },
       "flat_off_delta_rms": 0.35876
+    },
+    "world_and_extended_physics": {
+      "wav_living": "media/etudes/etude_08_world_and_extended_physics_living.wav",
+      "living_meta": {
+        "etude_id": "world_and_extended_physics",
+        "title": "Etude VIII: World & Extended Acoustic Physics",
+        "family_focus": "Didgeridoo, Khoomei, Sitar, Shakuhachi, Kalimba, Bowl, Yodel",
+        "duration_s": 8.5,
+        "n_notes": 14,
+        "diphthong_bolt": 1.0,
+        "wrap_percussion_hinges": false,
+        "n_families": 1,
+        "n_handoffs": 0,
+        "pitched_interfamily_overlap": 0.0,
+        "crest_factor": 4.901,
+        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+      },
+      "flat_off_delta_rms": 0.3851
     }
   },
+  "n_solo_instruments": 30,
   "certifies_zero_unknowns": false
 }

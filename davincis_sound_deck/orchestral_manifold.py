@@ -359,6 +359,131 @@ def synth_note_on_manifold(
             )
             body = apply_body_resonator_bank(det, "marimba", velocity=ev.velocity)
             rich = body * 0.85 * ev.velocity
+
+    elif ev.family == "world_and_extended":
+        # 6th Family: World, Non-Standard & Extended Vocalization Physics (Open Acoustics Only, CARE/AIATSIS/ICIP!)
+        if inst == "didgeridoo":
+            # Tarnopolsky, Fletcher, Hollenberg, Lange, Smith & Wolfe (Nature 2005):
+            # Low lip-reed drone (~68-82 Hz) modulated by sweeping vocal-tract impedance minima!
+            f_drone = ev.freq_hz * (1.0 + 0.008 * np.sin(2.0 * np.pi * 2.2 * t))
+            ph = 2.0 * np.pi * np.cumsum(f_drone) / SR
+            max_k = min(38, max(14, int(3800.0 / max(ev.freq_hz, 50.0))))
+            # Dynamic vocal-tract formant sweep (simulates rhythmic circular-breathing tongue diphthong!)
+            f_formant1 = 920.0 + 520.0 * np.sin(2.0 * np.pi * 1.85 * t)
+            f_formant2 = 1950.0 + 580.0 * np.cos(2.0 * np.pi * 2.75 * t + 0.6)
+            det = np.zeros(n, dtype=np.float64)
+            for k in range(1, max_k + 1):
+                fk = k * ev.freq_hz
+                # Vocal-tract impedance passband windows (max output at vocal-tract impedance minima!)
+                g1 = np.exp(-0.5 * ((fk - f_formant1) / 210.0) ** 2)
+                g2 = 0.72 * np.exp(-0.5 * ((fk - f_formant2) / 280.0) ** 2)
+                drone_base = 1.15 if k <= 2 else (0.35 / (k ** 0.70))
+                amp_k = drone_base + (1.35 / (k ** 0.35)) * (g1 + g2)
+                det += amp_k * np.sin(k * ph + 0.2 * k)
+            # Subtle rhythmic cheek-air pulse & lip-reed buzz texture
+            air_pulse = (0.07 + 0.05 * np.sin(2.0 * np.pi * 3.7 * t)) * shape_attack_band_noise(rng.standard_normal(n), 1500.0, q=1.5)
+            body = apply_body_resonator_bank(det / max(float(np.std(det)), 1e-6) * 0.42 + air_pulse, "didgeridoo", velocity=ev.velocity)
+            rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+        elif inst == "khoomei_overtone_voice":
+            # Levin & Edgerton (Sci. Am. 1999) / Sakakibara / Sundberg:
+            # Simultaneous glottal drone (f0) + razor-sharp moving vocal-tract harmonic isolate (k = 6 -> 10 -> 8)!
+            ph = 2.0 * np.pi * ev.freq_hz * t
+            # Stepwise pentatonic overtone melody carved out of the exact harmonic series of f0!
+            prog = t / max(ev.dur_s, 0.1)
+            k_target = np.where(prog < 0.25, 6.0, np.where(prog < 0.50, 8.0, np.where(prog < 0.75, 9.0, 10.0)))
+            # Smooth glottal transition between selected harmonics
+            sm = max(16, int(0.045 * SR))
+            k_smooth = np.convolve(k_target, np.ones(sm) / sm, mode="same")
+            f_whistle = k_smooth * ev.freq_hz
+            det = np.zeros(n, dtype=np.float64)
+            for k in range(1, 15):
+                fk = k * ev.freq_hz
+                # Razor-sharp double-cavity vocal-tract resonance (bandwidth ~ 45 Hz!)
+                whistle_gain = 3.2 * np.exp(-0.5 * ((fk - f_whistle) / 48.0) ** 2)
+                drone_w = (0.85 if k <= 3 else 0.20) / (k ** 0.65)
+                det += (drone_w + whistle_gain) * np.sin(k * ph)
+            breath = 0.04 * shape_attack_band_noise(rng.standard_normal(n), 2200.0, q=1.8)
+            body = apply_body_resonator_bank(det / max(float(np.std(det)), 1e-6) * 0.42 + breath, "khoomei_overtone_voice", velocity=ev.velocity)
+            rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+        elif inst == "sitar":
+            # Raman (1921) / Burridge, Kappraff & Morshedi (SIAM 1982):
+            # Curved parabolic jawari bridge transfers fundamental energy UPWARD into shimmering
+            # upper harmonics (1.5-5.5 kHz) AFTER onset + sympathetic taraf shimmer + meend glide!
+            f_meend = ev.freq_hz * (1.0 - 0.035 * np.exp(-t / 0.085))
+            ph = 2.0 * np.pi * np.cumsum(f_meend) / SR
+            max_k = min(32, max(16, int(7200.0 / max(ev.freq_hz, 90.0))))
+            det = np.zeros(n, dtype=np.float64)
+            for k in range(1, max_k + 1):
+                if k <= 3:
+                    # Fundamental stays present but restrained as jawari transfers energy upward!
+                    w_k = 0.45 / (k ** 0.4)
+                    env_k = np.exp(-t / (1.10 / (k ** 0.35)))
+                else:
+                    # Burridge jawari late bloom: grazing impact injects strong bright buzz into k=4..28!
+                    w_k = 0.95 / ((k - 2) ** 0.38)
+                    bloom = 1.0 - np.exp(-t / (0.032 + 0.005 * k))
+                    env_k = bloom * np.exp(-t / max(0.95 / ((k - 2) ** 0.32), 0.14))
+                det += w_k * env_k * np.sin(k * ph + 0.35 * k)
+            # High sympathetic taraf wire shimmer (12th + 2-octave metallic sustain)
+            taraf = 0.12 * np.exp(-t / 1.25) * (np.sin(2.0 * np.pi * 3.0 * ev.freq_hz * t) + 0.8 * np.sin(2.0 * np.pi * 4.0 * ev.freq_hz * t))
+            mizrab = 0.28 * np.exp(-t / 0.008) * shape_attack_band_noise(rng.standard_normal(n), 3400.0, q=1.4)
+            atk_s = np.sin(np.minimum(t / 0.004, 1.0) * (np.pi / 2.0))
+            excited = atk_s * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.82 + taraf + mizrab)
+            body = apply_body_resonator_bank(excited, "sitar", velocity=ev.velocity)
+            rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+        elif inst == "shakuhachi":
+            # Ando (1986) / Fletcher & Rossing (1991) / Wolfe & Smith (UNSW):
+            # Wide meri/kari pitch-timbre bend diphthong + dramatic muraiki bamboo edge wind!
+            f_meri = ev.freq_hz * (1.0 - 0.048 * np.exp(-t / 0.11) + 0.011 * np.clip((t - 0.18) / 0.20, 0.0, 1.0) * np.sin(2.0 * np.pi * 4.6 * t))
+            ph = 2.0 * np.pi * np.cumsum(f_meri) / SR
+            det = 1.0 * np.sin(ph) + 0.22 * np.sin(2.0 * ph) + 0.38 * np.sin(3.0 * ph) + 0.14 * np.sin(5.0 * ph)
+            muraiki = (0.45 * np.exp(-t / 0.065) + 0.14) * shape_attack_band_noise(rng.standard_normal(n), 2800.0, q=1.1)
+            body = apply_body_resonator_bank(det / max(float(np.std(det)), 1e-6) * 0.42 + muraiki, "shakuhachi", velocity=ev.velocity)
+            rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82) * ev.velocity
+
+        elif inst == "kalimba_mbira":
+            # Rossing (2000) / Tracey / Berliner: cantilevered clamped-free tine (1.00 : 6.27 : 17.55) + buzz shimmer!
+            atk_s = np.sin(np.minimum(t / 0.003, 1.0) * (np.pi / 2.0))
+            ph = 2.0 * np.pi * ev.freq_hz * t
+            det = atk_s * (
+                1.00 * np.exp(-t / 0.65) * np.sin(ph)
+                + 0.44 * np.exp(-t / 0.11) * np.sin(6.27 * ph)    # Iconic clamped-bar 6.27x metallic overtone!
+                + 0.14 * np.exp(-t / 0.030) * np.sin(17.55 * ph)
+            )
+            buzz = 0.14 * np.exp(-t / 0.24) * shape_attack_band_noise(rng.standard_normal(n), 4200.0, q=1.3) * (0.5 + 0.5 * np.sin(ph))
+            body = apply_body_resonator_bank(det + buzz, "kalimba_mbira", velocity=ev.velocity)
+            rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+        elif inst == "singing_bowl":
+            # Inacio et al. (2006) / Terwagne & Bush (MIT, Nonlinearity 2011):
+            # Split near-degenerate shell mode doublets (1.00, 2.76, 5.40) beating slowly at 2.4-4.8 Hz!
+            atk_s = np.sin(np.minimum(t / 0.015, 1.0) * (np.pi / 2.0))
+            det = np.zeros(n, dtype=np.float64)
+            for ratio, amp, tau, df_beat in [(1.00, 0.90, 1.85, 2.4), (2.76, 0.58, 1.35, 3.7), (5.40, 0.25, 0.75, 4.9)]:
+                f1 = ev.freq_hz * ratio
+                if f1 + df_beat < SR * 0.44:
+                    det += amp * np.exp(-t / tau) * (0.52 * np.sin(2.0 * np.pi * f1 * t) + 0.48 * np.sin(2.0 * np.pi * (f1 + df_beat) * t + 0.5))
+            body = apply_body_resonator_bank(atk_s * det, "singing_bowl", velocity=ev.velocity)
+            rich = (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
+
+        else:
+            # Yodel Biomechanical M1 <-> M2 Register Flip (Titze / Herbst / Sundberg):
+            # Abrupt 15 ms jump from rich M1 chest voice (f0) to pure airy M2 falsetto (1.68*f0) and back!
+            prog = t / max(ev.dur_s, 0.1)
+            # Smooth 15ms bifurcation step: M1 -> M2 -> M1 -> M2
+            is_m2 = ((prog >= 0.28) & (prog < 0.55)) | (prog >= 0.74)
+            m2_mask = np.convolve(is_m2.astype(np.float64), np.ones(max(8, int(0.015 * SR))) / max(8, int(0.015 * SR)), mode="same")
+            f_inst = ev.freq_hz * (1.0 + 0.6818 * m2_mask) * (1.0 + 0.007 * np.sin(2.0 * np.pi * 5.5 * t))
+            ph = 2.0 * np.pi * np.cumsum(f_inst) / SR
+            # M1 chest: rich 10-harmonic glottal pulse; M2 falsetto: pure flute-like 2-harmonic sine + breath air!
+            m1_sig = sum((1.0 / (k ** 0.95)) * np.sin(k * ph) for k in range(1, 11))
+            m2_sig = 1.0 * np.sin(ph) + 0.16 * np.sin(2.0 * ph) + 0.08 * shape_attack_band_noise(rng.standard_normal(n), 2600.0, q=1.5)
+            det = (1.0 - m2_mask) * (m1_sig / max(float(np.std(m1_sig)), 1e-6)) + m2_mask * (m2_sig / max(float(np.std(m2_sig)), 1e-6))
+            body = apply_body_resonator_bank(det * 0.42, "yodel_register_flip", velocity=ev.velocity)
+            rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.84) * ev.velocity
     else:
         raise ValueError(f"Unknown family: {ev.family}")
 

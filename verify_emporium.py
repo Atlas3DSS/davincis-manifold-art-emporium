@@ -112,16 +112,18 @@ def verify_core_and_nodes() -> None:
     hfo, _ = dicke_fuse_hf_visual(hfa, hfb, dicke_polarity=0.0)
     assert np.array_equal(hfo, hfa)
 
-    # Sound Deck 5-family, 23-instrument PhD acoustic atlas verification + Toggle-OFF = 0.0
-    assert len(PHD_INSTRUMENT_ATLAS) == 23
+    # Sound Deck 6-family, 30-instrument PhD acoustic atlas verification + Toggle-OFF = 0.0
+    assert len(PHD_INSTRUMENT_ATLAS) == 30
+    assert len({s.family for s in PHD_INSTRUMENT_ATLAS.values()}) == 6
     for inst_name, spec in PHD_INSTRUMENT_ATLAS.items():
         assert len(spec.phd_lineage) >= 2, f"Missing PhD lineage for {inst_name}"
         f_test = max(spec.typical_range_hz[0] * 1.4, min(spec.typical_range_hz[1] * 0.6, 440.0))
         w0 = synth_note_on_manifold(NoteEvent(spec.family, inst_name, f_test, 0.0, 0.5, 0.8), diphthong_bolt=0.0)
         w1 = synth_note_on_manifold(NoteEvent(spec.family, inst_name, f_test, 0.0, 0.5, 0.8), diphthong_bolt=1.0)
         assert float(np.max(np.abs(w1 - w0))) > 1e-3, f"Zero manifold effect for {inst_name}"
+        assert (ROOT / "docs" / "media" / "instruments" / f"{spec.family}_{inst_name}.wav").exists(), f"Missing solo WAV for {inst_name}"
 
-    # Anti-Horn-Collapse Acoustic Separation Gate (Human-Ear QA Regression Guard!)
+    # Anti-Horn-Collapse & World-Physics Acoustic Separation Gates
     def _band_frac(sig: np.ndarray, lo: float, hi: float) -> float:
         y = sig.astype(np.float64)
         nfft = 1 << (len(y) - 1).bit_length()
@@ -134,6 +136,10 @@ def verify_core_and_nodes() -> None:
     assert _band_frac(v_a4, 1800.0, 4500.0) > _band_frac(h_a4, 1800.0, 4500.0) * 15.0, "Violin collapsed toward Horn!"
     c_d3 = synth_note_on_manifold(NoteEvent("strings", "cello", 146.83, 0.0, 0.8, 0.82), diphthong_bolt=1.0)
     assert _band_frac(c_d3, 900.0, 4500.0) > 0.22, "Cello too dark/horn-like!"
+    didge = synth_note_on_manifold(NoteEvent("world_and_extended", "didgeridoo", 73.42, 0.0, 1.0, 0.85), diphthong_bolt=1.0)
+    assert _band_frac(didge, 700.0, 3200.0) > 0.25, "Didgeridoo missing Tarnopolsky/Wolfe vocal-tract formants!"
+    sitar = synth_note_on_manifold(NoteEvent("world_and_extended", "sitar", 146.83, 0.0, 1.0, 0.85), diphthong_bolt=1.0)
+    assert _band_frac(sitar, 1500.0, 6000.0) > 0.30, "Sitar missing Burridge jawari upper-harmonic bloom!"
 
     evs = [
         NoteEvent("woodwinds", "flute", 587.33, 0.0, 1.15, 0.85),
@@ -145,8 +151,8 @@ def verify_core_and_nodes() -> None:
     _, m_yes = render_orchestral_passage_with_percussion_wrap(evs, wrap_percussion_hinges=True, diphthong_bolt=1.0)
     assert m_yes["pitched_interfamily_overlap"] < m_no["pitched_interfamily_overlap"] * 0.05
 
-    # Verify all 7 playable musical etudes + Toggle-OFF = 0.0 determinism + 4 painter scenes
-    assert len(ETUDES) == 7 and len(PAINTER_RECIPES) == 6
+    # Verify all 8 playable musical etudes + Toggle-OFF = 0.0 determinism + 4 painter scenes
+    assert len(ETUDES) == 8 and len(PAINTER_RECIPES) == 6
     for eid in ETUDES:
         w_on, m_on = render_etude(eid, diphthong_bolt=1.0)
         w_off1, _ = render_etude(eid, diphthong_bolt=0.0)

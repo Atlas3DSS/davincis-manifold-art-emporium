@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """
-PhD-Grounded Acoustic Manifold Atlas for Da Vinci's Sound Deck (23 Instruments, 5 Families).
+PhD-Grounded Acoustic Manifold Atlas for Da Vinci's Sound Deck (30 Instruments, 6 Families).
 
 Every instrument's dense local acoustic chart (body/bore formants, anti-resonance notches,
-excitation mechanism, and controllable local-manifold parameters) is explicitly grounded in
-peer-reviewed musical acoustics literature (pre-2009 root ancestors + modern PhDs).
+excitation mechanism, cultural sovereignty status, and controllable local-manifold parameters)
+is explicitly grounded in peer-reviewed musical acoustics literature (pre-2009 root ancestors + modern PhDs).
+
+Cultural Sovereignty & CARE / AIATSIS / ICIP Guardrail:
+  For non-Western and Indigenous acoustic traditions (e.g., didgeridoo/yidaki, overtone throat
+  singing, mbira, shakuhachi, sitar, singing bowls), this atlas models ONLY published, open
+  physical acoustics equations (vocal-tract impedance, curved bridge mechanics, shell modes)
+  with original non-ceremonial demonstrations. Sacred songs, restricted clan rhythms, and
+  anything a community designates as closed ("not this") are strictly excluded.
 
 Design principle (Theorem of Generality, Not Universality):
   - Sparse global prior: harmonic pitch + musical ADSR score (Toggle-OFF = 0.0).
@@ -31,6 +38,8 @@ class InstrumentPhDSpec:
     body_filters: Tuple[Tuple[str, float, float, float], ...]
     # Signature verification band (lo_hz, hi_hz) distinguishing this local chart
     signature_band_hz: Tuple[float, float]
+    # Explicit CARE / AIATSIS / ICIP sovereignty scope note
+    sovereignty_scope: str = "OPEN_PHYSICAL_ACOUSTICS_ONLY_NO_RESTRICTED_REPERTOIRE"
 
 
 PHD_INSTRUMENT_ATLAS: Dict[str, InstrumentPhDSpec] = {
@@ -495,6 +504,146 @@ PHD_INSTRUMENT_ATLAS: Dict[str, InstrumentPhDSpec] = {
             ("lowpass", 10200.0, 0.75, 0.0),
         ),
         signature_band_hz=(3000.0, 9500.0),
+    ),
+
+    # ======================== 6. WORLD, NON-STANDARD & EXTENDED VOCAL PHYSICS (7 — NEW!) ========================
+    "didgeridoo": InstrumentPhDSpec(
+        instrument="didgeridoo",
+        family="world_and_extended",
+        display_name="Vocal-Tract Drone Tube (Didgeridoo Physics)",
+        phd_lineage=(
+            "Alex Tarnopolsky, Neville H. Fletcher, Lloyd Hollenberg, Benjamin Lange, John Smith & Joe Wolfe (2005, Nature 436:39; JASA 2006 — vocal-tract impedance minima carve moving spectral formants)",
+            "Neville H. Fletcher (1996, Australian J. Phys., lip-reed conical drone tube acoustics)",
+        ),
+        key_physics="Low lip-reed drone (~68-82 Hz) coupled directly to the player's vocal tract: vocal-tract impedance minima carve dramatic sweeping vowel-formant diphthongs (700-2,400 Hz) while lip-buzz pulses drive rich harmonics up to 4 kHz.",
+        typical_range_hz=(55.0, 110.0),
+        body_filters=(
+            ("highpass", 48.0, 0.80, 0.0),
+            ("peak", 74.0, 3.2, 5.5),       # Wooden tube fundamental drone
+            ("peak", 480.0, 2.2, -5.0),     # Vocal-tract impedance anti-resonance notch
+            ("peak", 1350.0, 3.6, 9.0),     # Active vocal-tract formant passband (Tarnopolsky et al. 2005)
+            ("peak", 2450.0, 3.0, 6.5),     # Upper tongue-constriction formant brilliance
+            ("lowpass", 4800.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(900.0, 3000.0),
+        sovereignty_scope="AIATSIS_ICIP_PHYSICS_ONLY: Models published UNSW/Nature 2005 vocal-tract drone acoustics only; excludes all Yolngu ceremonial songs, clan rhythms, and restricted repertoire.",
+    ),
+    "khoomei_overtone_voice": InstrumentPhDSpec(
+        instrument="khoomei_overtone_voice",
+        family="world_and_extended",
+        display_name="Biphonic Overtone Voice (Khoomei Physics)",
+        phd_lineage=(
+            "Theodore C. Levin & Michael E. Edgerton (1999, Scientific American 281:80-87 — Tuvan biphonic overtone acoustics)",
+            "Ken-Ichi Sakakibara, Hiroshi Imagawa, Seiji Niimi & Johan Sundberg (KTH Stockholm — double-cavity vocal-tract filtering)",
+            "Bernard Lortat-Jacob & Tran Quang Hai (CNRS — overtone singing harmonics)",
+        ),
+        key_physics="Simultaneous glottal fundamental drone (~110-140 Hz) plus a razor-sharp vocal-tract resonance (Q ~ 16-24) isolating a single high harmonic (k = 6..12, 700-1,800 Hz) as a clear whistling melody above the drone.",
+        typical_range_hz=(90.0, 180.0),
+        body_filters=(
+            ("highpass", 75.0, 0.80, 0.0),
+            ("peak", 125.0, 2.5, 4.0),      # Glottal drone body
+            ("peak", 520.0, 2.2, -7.0),     # Suppressed mid-spectrum separating drone from whistling overtone!
+            ("peak", 1320.0, 4.5, 8.5),     # Focused double-cavity overtone window
+            ("lowpass", 5200.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(700.0, 2400.0),
+        sovereignty_scope="OPEN_BIOMECHANICAL_OVERTONE_PHYSICS: Generic biphonic glottal+tract physics; excludes sacred/lineage-restricted ceremonial chants.",
+    ),
+    "sitar": InstrumentPhDSpec(
+        instrument="sitar",
+        family="world_and_extended",
+        display_name="Curved-Bridge Plucked String (Sitar Jawari)",
+        phd_lineage=(
+            "C. V. Raman (1921, Proc. Indian Assoc. Cult. Sci., tanpura/sitar grazing-bridge harmonics)",
+            "R. Burridge, J. Kappraff & C. Morshedi (1982, SIAM J. Appl. Math. 42:1231 — one-sided parabolic jawari bridge constraint)",
+            "Siddharth, Vesa Valimaki & Julius O. Smith III (Stanford CCRMA — nonlinear jawari waveguide & taraf sympathetic shimmer)",
+        ),
+        key_physics="Parabolic jawari bridge wraps/unwraps against the plucked wire, transferring energy INTO upper harmonics (1.5-6 kHz) AFTER onset (late-blooming metallic buzz) plus sympathetic taraf resonance & meend pitch glide.",
+        typical_range_hz=(110.0, 880.0),
+        body_filters=(
+            ("highpass", 95.0, 0.80, 0.0),
+            ("peak", 240.0, 2.6, 3.5),      # Tumba gourd resonance
+            ("peak", 1850.0, 2.8, 7.5),     # Jawari grazing-bridge upper-harmonic bloom
+            ("peak", 3850.0, 2.4, 7.0),     # Metallic taraf sympathetic shimmer
+            ("lowpass", 8800.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(1500.0, 6000.0),
+    ),
+    "shakuhachi": InstrumentPhDSpec(
+        instrument="shakuhachi",
+        family="world_and_extended",
+        display_name="Notched End-Blown Bamboo Flute (Shakuhachi)",
+        phd_lineage=(
+            "Yoshinori Ando (1986, J. Acoust. Soc. Jpn., shakuhachi bore & utaguchi edge acoustics)",
+            "Neville H. Fletcher & Thomas D. Rossing (1991, end-blown notched flute aeroacoustics)",
+            "Joe Wolfe & John Smith (UNSW Sydney — bamboo bore impedance & meri/kari pitch-timbre bending)",
+        ),
+        key_physics="Wide open utaguchi bamboo edge creates rich muraiki breath-jet turbulence (1.6-5.5 kHz) coupled to expressive meri/kari pitch-bend diphthongs (up to +-100 cents) and warm hollow bamboo odd-tilted harmonics.",
+        typical_range_hz=(261.6, 1568.0),
+        body_filters=(
+            ("highpass", 220.0, 0.80, 0.0),
+            ("peak", 580.0, 2.0, 4.0),      # Hollow bamboo body core
+            ("peak", 1650.0, 2.2, 4.5),     # Utaguchi edge-tone projection
+            ("peak", 3400.0, 1.5, 5.5),     # Muraiki breath-jet wind halo
+            ("lowpass", 7400.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(1500.0, 5500.0),
+    ),
+    "kalimba_mbira": InstrumentPhDSpec(
+        instrument="kalimba_mbira",
+        family="world_and_extended",
+        display_name="Cantilevered Tine Lamellophone (Kalimba / Mbira)",
+        phd_lineage=(
+            "Thomas D. Rossing (2000, Science of Percussion Instruments, clamped-free bar ratios 1.00 : 6.27 : 17.55)",
+            "Andrew Tracey & Paul Berliner (ethnomusicology & acoustics of African lamellophones & buzzers)",
+        ),
+        key_physics="Clamped cantilevered metal tine rings with unmistakable non-harmonic 6.27*f0 metallic click on onset over a pure singing fundamental resonated by a warm 320 Hz wood/gourd cavity + subtle bottle-cap buzz shimmer.",
+        typical_range_hz=(196.0, 1397.0),
+        body_filters=(
+            ("highpass", 150.0, 0.80, 0.0),
+            ("peak", 320.0, 2.8, 5.5),      # Wood/gourd resonator cavity
+            ("peak", 2600.0, 2.0, 4.5),     # Clamped-tine 6.27x metallic plink & buzz ring
+            ("lowpass", 7800.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(250.0, 4000.0),
+    ),
+    "singing_bowl": InstrumentPhDSpec(
+        instrument="singing_bowl",
+        family="world_and_extended",
+        display_name="Coupled-Doublet Bronze Shell (Singing Bowl)",
+        phd_lineage=(
+            "Octavio Inacio, Luis L. Henrique & Jose Antunes (2006, Acta Acustica united with Acustica, singing bowl modal dynamics)",
+            "Denis Terwagne & John W. M. Bush (2011, Nonlinearity 24:R51-R66, MIT — Tibetan singing bowl acoustics & Faraday modes)",
+        ),
+        key_physics="Near-degenerate bronze shell mode doublets (1.00, 2.76, 5.40, each split by 2.4-4.8 Hz rim asymmetry) create hypnotic slow acoustic beating with long singing decay and zero harshness.",
+        typical_range_hz=(180.0, 880.0),
+        body_filters=(
+            ("highpass", 140.0, 0.80, 0.0),
+            ("peak", 520.0, 2.2, 3.5),
+            ("peak", 1650.0, 2.4, 4.5),     # Bronze upper rim ring
+            ("lowpass", 6800.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(300.0, 3500.0),
+    ),
+    "yodel_register_flip": InstrumentPhDSpec(
+        instrument="yodel_register_flip",
+        family="world_and_extended",
+        display_name="Biomechanical M1<->M2 Register Flip (Yodel Physics)",
+        phd_lineage=(
+            "Ingo R. Titze (NCVS, Principles of Voice Production — nonlinear glottal register bifurcation M1 chest <-> M2 falsetto)",
+            "Christian T. Herbst (University of Vienna, electroglottography of laryngeal register breaks)",
+            "Johan Sundberg (KTH Stockholm — vocal tract formant tracking across registers)",
+        ),
+        key_physics="Abrupt 15 ms biomechanical glottal jump from rich chest voice M1 (warm 12-harmonic vowel spectrum at f0) up a major sixth/octave into airy flute-like falsetto M2 (pure low-harmonic spectrum at 1.68*f0) and back.",
+        typical_range_hz=(140.0, 440.0),
+        body_filters=(
+            ("highpass", 110.0, 0.80, 0.0),
+            ("peak", 680.0, 3.2, 6.0),      # Open-throat F1 vowel formant
+            ("peak", 1350.0, 3.0, 4.5),     # F2 vowel projection
+            ("peak", 2950.0, 3.0, 4.5),     # Singer's formant cluster (Sundberg)
+            ("lowpass", 6200.0, 0.72, 0.0),
+        ),
+        signature_band_hz=(400.0, 3200.0),
     ),
 }
 
