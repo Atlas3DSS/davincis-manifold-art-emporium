@@ -16,9 +16,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 3.656
+        "crest_factor": 3.648,
+        "acoustic_atlas": "multi_filter_4stage_schroeder"
       },
-      "flat_off_delta_rms": 0.45473
+      "flat_off_delta_rms": 0.47092
     },
     "brass_fanfare": {
       "wav_living": "media/etudes/etude_02_brass_fanfare_living.wav",
@@ -33,9 +34,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.06
+        "crest_factor": 4.008,
+        "acoustic_atlas": "multi_filter_4stage_schroeder"
       },
-      "flat_off_delta_rms": 0.32286
+      "flat_off_delta_rms": 0.33591
     },
     "strings_nocturne": {
       "wav_living": "media/etudes/etude_03_strings_nocturne_living.wav",
@@ -50,9 +52,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 3.308
+        "crest_factor": 2.884,
+        "acoustic_atlas": "multi_filter_4stage_schroeder"
       },
-      "flat_off_delta_rms": 0.29402
+      "flat_off_delta_rms": 0.27284
     },
     "percussion_clockwork": {
       "wav_living": "media/etudes/etude_04_percussion_clockwork_living.wav",
@@ -67,9 +70,10 @@
         "n_families": 0,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 6.321
+        "crest_factor": 5.551,
+        "acoustic_atlas": "multi_filter_4stage_schroeder"
       },
-      "flat_off_delta_rms": 0.29305
+      "flat_off_delta_rms": 0.29266
     },
     "full_overture": {
       "wav_living": "media/etudes/etude_05_full_overture_living.wav",
@@ -84,9 +88,10 @@
         "n_families": 3,
         "n_handoffs": 3,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.245
+        "crest_factor": 3.815,
+        "acoustic_atlas": "multi_filter_4stage_schroeder"
       },
-      "flat_off_delta_rms": 0.47345,
+      "flat_off_delta_rms": 0.47905,
       "wav_flat_score_off": "media/etudes/etude_05_full_overture_flat_score_off.wav",
       "flat_score_meta": {
         "etude_id": "full_overture",
@@ -99,7 +104,8 @@
         "n_families": 3,
         "n_handoffs": 3,
         "pitched_interfamily_overlap": 0.001665,
-        "crest_factor": 3.333
+        "crest_factor": 3.333,
+        "acoustic_atlas": "flat_scaffold_off"
       }
     }
   },

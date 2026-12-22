@@ -1,6 +1,6 @@
 {
   "schema": "davincis_manifold_art_emporium_audit/v1",
-  "created_utc": "2026-12-22T17:49:01Z",
+  "created_utc": "2026-12-22T18:02:08Z",
   "zero_scraped_ip": true,
   "dicke_visual_polarity_knee_sweep": [
     {
@@ -154,8 +154,8 @@
       "base_freq_hz": 587.33,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 587.41,
-      "full_manifold_centroid_hz": 1061.33,
-      "centroid_lift_ratio": 1.807,
+      "full_manifold_centroid_hz": 905.67,
+      "centroid_lift_ratio": 1.542,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -165,27 +165,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 872.72,
-          "rms": 0.27829,
-          "delta_rms_vs_flat": 0.09378
+          "spectral_centroid_hz": 768.06,
+          "rms": 0.29308,
+          "delta_rms_vs_flat": 0.09223
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 987.99,
-          "rms": 0.29414,
-          "delta_rms_vs_flat": 0.18756
+          "spectral_centroid_hz": 848.56,
+          "rms": 0.32068,
+          "delta_rms_vs_flat": 0.18446
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 1038.79,
-          "rms": 0.33642,
-          "delta_rms_vs_flat": 0.28133
+          "spectral_centroid_hz": 886.69,
+          "rms": 0.36985,
+          "delta_rms_vs_flat": 0.27669
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 1061.33,
-          "rms": 0.39677,
-          "delta_rms_vs_flat": 0.37511
+          "spectral_centroid_hz": 905.67,
+          "rms": 0.43331,
+          "delta_rms_vs_flat": 0.36892
         }
       ]
     },
@@ -193,8 +193,8 @@
       "base_freq_hz": 392.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 392.1,
-      "full_manifold_centroid_hz": 1248.93,
-      "centroid_lift_ratio": 3.185,
+      "full_manifold_centroid_hz": 1028.84,
+      "centroid_lift_ratio": 2.624,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -204,27 +204,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 958.21,
-          "rms": 0.29473,
-          "delta_rms_vs_flat": 0.08236
+          "spectral_centroid_hz": 794.39,
+          "rms": 0.31825,
+          "delta_rms_vs_flat": 0.08727
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 1131.38,
-          "rms": 0.31834,
-          "delta_rms_vs_flat": 0.16473
+          "spectral_centroid_hz": 930.44,
+          "rms": 0.36308,
+          "delta_rms_vs_flat": 0.17454
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 1208.69,
-          "rms": 0.35969,
-          "delta_rms_vs_flat": 0.24709
+          "spectral_centroid_hz": 994.01,
+          "rms": 0.42144,
+          "delta_rms_vs_flat": 0.26181
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 1248.93,
-          "rms": 0.41349,
-          "delta_rms_vs_flat": 0.32945
+          "spectral_centroid_hz": 1028.84,
+          "rms": 0.48849,
+          "delta_rms_vs_flat": 0.34908
         }
       ]
     },
@@ -232,8 +232,8 @@
       "base_freq_hz": 440.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 440.06,
-      "full_manifold_centroid_hz": 1266.23,
-      "centroid_lift_ratio": 2.877,
+      "full_manifold_centroid_hz": 1216.22,
+      "centroid_lift_ratio": 2.764,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -243,27 +243,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 951.55,
-          "rms": 0.24658,
-          "delta_rms_vs_flat": 0.08488
+          "spectral_centroid_hz": 899.84,
+          "rms": 0.2475,
+          "delta_rms_vs_flat": 0.08757
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 1131.32,
-          "rms": 0.22372,
-          "delta_rms_vs_flat": 0.16976
+          "spectral_centroid_hz": 1075.85,
+          "rms": 0.22779,
+          "delta_rms_vs_flat": 0.17514
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 1219.84,
-          "rms": 0.23174,
-          "delta_rms_vs_flat": 0.25464
+          "spectral_centroid_hz": 1166.33,
+          "rms": 0.24053,
+          "delta_rms_vs_flat": 0.2627
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 1266.23,
-          "rms": 0.2679,
-          "delta_rms_vs_flat": 0.33952
+          "spectral_centroid_hz": 1216.22,
+          "rms": 0.28134,
+          "delta_rms_vs_flat": 0.35027
         }
       ]
     },
@@ -271,8 +271,8 @@
       "base_freq_hz": 196.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 196.05,
-      "full_manifold_centroid_hz": 310.06,
-      "centroid_lift_ratio": 1.582,
+      "full_manifold_centroid_hz": 283.62,
+      "centroid_lift_ratio": 1.447,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -282,27 +282,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 249.2,
-          "rms": 0.26612,
-          "delta_rms_vs_flat": 0.06212
+          "spectral_centroid_hz": 236.05,
+          "rms": 0.26556,
+          "delta_rms_vs_flat": 0.06353
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 278.93,
-          "rms": 0.25179,
-          "delta_rms_vs_flat": 0.12424
+          "spectral_centroid_hz": 259.0,
+          "rms": 0.25131,
+          "delta_rms_vs_flat": 0.12706
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 297.59,
-          "rms": 0.25237,
-          "delta_rms_vs_flat": 0.18636
+          "spectral_centroid_hz": 273.66,
+          "rms": 0.2527,
+          "delta_rms_vs_flat": 0.19059
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 310.06,
-          "rms": 0.26777,
-          "delta_rms_vs_flat": 0.24848
+          "spectral_centroid_hz": 283.62,
+          "rms": 0.2695,
+          "delta_rms_vs_flat": 0.25412
         }
       ]
     },
@@ -310,8 +310,8 @@
       "base_freq_hz": 349.23,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 349.3,
-      "full_manifold_centroid_hz": 926.86,
-      "centroid_lift_ratio": 2.653,
+      "full_manifold_centroid_hz": 740.14,
+      "centroid_lift_ratio": 2.119,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -321,27 +321,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 673.27,
-          "rms": 0.27754,
-          "delta_rms_vs_flat": 0.06249
+          "spectral_centroid_hz": 565.91,
+          "rms": 0.30191,
+          "delta_rms_vs_flat": 0.0645
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 810.83,
-          "rms": 0.2755,
-          "delta_rms_vs_flat": 0.12498
+          "spectral_centroid_hz": 660.19,
+          "rms": 0.32351,
+          "delta_rms_vs_flat": 0.12901
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 883.81,
-          "rms": 0.28737,
-          "delta_rms_vs_flat": 0.18746
+          "spectral_centroid_hz": 710.31,
+          "rms": 0.35565,
+          "delta_rms_vs_flat": 0.19351
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 926.86,
-          "rms": 0.31156,
-          "delta_rms_vs_flat": 0.24995
+          "spectral_centroid_hz": 740.14,
+          "rms": 0.39578,
+          "delta_rms_vs_flat": 0.25801
         }
       ]
     },
@@ -349,8 +349,8 @@
       "base_freq_hz": 523.25,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 523.31,
-      "full_manifold_centroid_hz": 1765.13,
-      "centroid_lift_ratio": 3.373,
+      "full_manifold_centroid_hz": 1713.12,
+      "centroid_lift_ratio": 3.274,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -360,27 +360,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 1320.07,
-          "rms": 0.26398,
-          "delta_rms_vs_flat": 0.07479
+          "spectral_centroid_hz": 1265.41,
+          "rms": 0.25851,
+          "delta_rms_vs_flat": 0.07607
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 1585.7,
-          "rms": 0.25414,
-          "delta_rms_vs_flat": 0.14957
+          "spectral_centroid_hz": 1529.2,
+          "rms": 0.24344,
+          "delta_rms_vs_flat": 0.15213
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 1705.92,
-          "rms": 0.26585,
-          "delta_rms_vs_flat": 0.22436
+          "spectral_centroid_hz": 1652.34,
+          "rms": 0.25154,
+          "delta_rms_vs_flat": 0.2282
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 1765.13,
-          "rms": 0.29657,
-          "delta_rms_vs_flat": 0.29914
+          "spectral_centroid_hz": 1713.12,
+          "rms": 0.2808,
+          "delta_rms_vs_flat": 0.30426
         }
       ]
     },
@@ -388,8 +388,8 @@
       "base_freq_hz": 440.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 440.06,
-      "full_manifold_centroid_hz": 1704.79,
-      "centroid_lift_ratio": 3.874,
+      "full_manifold_centroid_hz": 1678.91,
+      "centroid_lift_ratio": 3.815,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -399,27 +399,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 1330.37,
-          "rms": 0.28021,
-          "delta_rms_vs_flat": 0.06224
+          "spectral_centroid_hz": 1284.84,
+          "rms": 0.2899,
+          "delta_rms_vs_flat": 0.05295
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 1549.34,
-          "rms": 0.28075,
-          "delta_rms_vs_flat": 0.12447
+          "spectral_centroid_hz": 1512.27,
+          "rms": 0.29618,
+          "delta_rms_vs_flat": 0.10591
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 1648.36,
-          "rms": 0.29473,
-          "delta_rms_vs_flat": 0.18671
+          "spectral_centroid_hz": 1617.92,
+          "rms": 0.31147,
+          "delta_rms_vs_flat": 0.15886
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 1704.79,
-          "rms": 0.32041,
-          "delta_rms_vs_flat": 0.24894
+          "spectral_centroid_hz": 1678.91,
+          "rms": 0.33454,
+          "delta_rms_vs_flat": 0.21181
         }
       ]
     },
@@ -427,8 +427,8 @@
       "base_freq_hz": 220.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 220.1,
-      "full_manifold_centroid_hz": 943.01,
-      "centroid_lift_ratio": 4.284,
+      "full_manifold_centroid_hz": 765.96,
+      "centroid_lift_ratio": 3.48,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -438,27 +438,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 683.93,
-          "rms": 0.2842,
-          "delta_rms_vs_flat": 0.0592
+          "spectral_centroid_hz": 559.19,
+          "rms": 0.31392,
+          "delta_rms_vs_flat": 0.04906
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 829.57,
-          "rms": 0.28738,
-          "delta_rms_vs_flat": 0.11839
+          "spectral_centroid_hz": 673.78,
+          "rms": 0.34051,
+          "delta_rms_vs_flat": 0.09812
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 900.79,
-          "rms": 0.30234,
-          "delta_rms_vs_flat": 0.17759
+          "spectral_centroid_hz": 731.34,
+          "rms": 0.37169,
+          "delta_rms_vs_flat": 0.14718
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 943.01,
-          "rms": 0.32747,
-          "delta_rms_vs_flat": 0.23678
+          "spectral_centroid_hz": 765.96,
+          "rms": 0.40642,
+          "delta_rms_vs_flat": 0.19624
         }
       ]
     },
@@ -466,8 +466,8 @@
       "base_freq_hz": 110.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 110.05,
-      "full_manifold_centroid_hz": 150.06,
-      "centroid_lift_ratio": 1.364,
+      "full_manifold_centroid_hz": 143.8,
+      "centroid_lift_ratio": 1.307,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -477,27 +477,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 148.12,
-          "rms": 0.06342,
-          "delta_rms_vs_flat": 0.04492
+          "spectral_centroid_hz": 142.23,
+          "rms": 0.06425,
+          "delta_rms_vs_flat": 0.0468
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 149.61,
-          "rms": 0.10038,
-          "delta_rms_vs_flat": 0.08985
+          "spectral_centroid_hz": 143.42,
+          "rms": 0.10312,
+          "delta_rms_vs_flat": 0.0936
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 150.04,
-          "rms": 0.14201,
-          "delta_rms_vs_flat": 0.13477
+          "spectral_centroid_hz": 143.77,
+          "rms": 0.1467,
+          "delta_rms_vs_flat": 0.14041
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 150.06,
-          "rms": 0.18519,
-          "delta_rms_vs_flat": 0.17969
+          "spectral_centroid_hz": 143.8,
+          "rms": 0.1918,
+          "delta_rms_vs_flat": 0.18721
         }
       ]
     },
@@ -505,8 +505,8 @@
       "base_freq_hz": 440.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 440.02,
-      "full_manifold_centroid_hz": 7199.55,
-      "centroid_lift_ratio": 16.362,
+      "full_manifold_centroid_hz": 5754.16,
+      "centroid_lift_ratio": 13.077,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -516,27 +516,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 7195.05,
-          "rms": 0.05259,
-          "delta_rms_vs_flat": 0.03829
+          "spectral_centroid_hz": 5744.23,
+          "rms": 0.04831,
+          "delta_rms_vs_flat": 0.03507
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 7198.89,
-          "rms": 0.08036,
-          "delta_rms_vs_flat": 0.07659
+          "spectral_centroid_hz": 5751.95,
+          "rms": 0.07156,
+          "delta_rms_vs_flat": 0.07015
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 7199.4,
-          "rms": 0.11438,
-          "delta_rms_vs_flat": 0.11488
+          "spectral_centroid_hz": 5753.79,
+          "rms": 0.10183,
+          "delta_rms_vs_flat": 0.10522
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 7199.55,
-          "rms": 0.15047,
-          "delta_rms_vs_flat": 0.15318
+          "spectral_centroid_hz": 5754.16,
+          "rms": 0.13445,
+          "delta_rms_vs_flat": 0.14029
         }
       ]
     },
@@ -544,8 +544,8 @@
       "base_freq_hz": 220.0,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 220.03,
-      "full_manifold_centroid_hz": 7308.11,
-      "centroid_lift_ratio": 33.214,
+      "full_manifold_centroid_hz": 4228.46,
+      "centroid_lift_ratio": 19.218,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -555,27 +555,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 7225.23,
-          "rms": 0.04926,
-          "delta_rms_vs_flat": 0.02198
+          "spectral_centroid_hz": 4144.8,
+          "rms": 0.04536,
+          "delta_rms_vs_flat": 0.02034
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 7281.49,
-          "rms": 0.06176,
-          "delta_rms_vs_flat": 0.04397
+          "spectral_centroid_hz": 4200.71,
+          "rms": 0.0542,
+          "delta_rms_vs_flat": 0.04068
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 7299.43,
-          "rms": 0.07854,
-          "delta_rms_vs_flat": 0.06595
+          "spectral_centroid_hz": 4219.32,
+          "rms": 0.06815,
+          "delta_rms_vs_flat": 0.06102
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 7308.11,
-          "rms": 0.09741,
-          "delta_rms_vs_flat": 0.08793
+          "spectral_centroid_hz": 4228.46,
+          "rms": 0.08472,
+          "delta_rms_vs_flat": 0.08137
         }
       ]
     },
@@ -583,8 +583,8 @@
       "base_freq_hz": 329.63,
       "toggle_off_deterministic_diff": 0.0,
       "flat_centroid_hz": 329.65,
-      "full_manifold_centroid_hz": 345.41,
-      "centroid_lift_ratio": 1.048,
+      "full_manifold_centroid_hz": 343.9,
+      "centroid_lift_ratio": 1.043,
       "knee_sweep": [
         {
           "diphthong_bolt": 0.0,
@@ -594,27 +594,27 @@
         },
         {
           "diphthong_bolt": 0.25,
-          "spectral_centroid_hz": 344.75,
-          "rms": 0.06866,
-          "delta_rms_vs_flat": 0.03266
+          "spectral_centroid_hz": 343.47,
+          "rms": 0.07024,
+          "delta_rms_vs_flat": 0.03512
         },
         {
           "diphthong_bolt": 0.5,
-          "spectral_centroid_hz": 345.24,
-          "rms": 0.09774,
-          "delta_rms_vs_flat": 0.06532
+          "spectral_centroid_hz": 343.8,
+          "rms": 0.10163,
+          "delta_rms_vs_flat": 0.07024
         },
         {
           "diphthong_bolt": 0.75,
-          "spectral_centroid_hz": 345.36,
-          "rms": 0.12856,
-          "delta_rms_vs_flat": 0.09797
+          "spectral_centroid_hz": 343.87,
+          "rms": 0.13486,
+          "delta_rms_vs_flat": 0.10535
         },
         {
           "diphthong_bolt": 1.0,
-          "spectral_centroid_hz": 345.41,
-          "rms": 0.1601,
-          "delta_rms_vs_flat": 0.13063
+          "spectral_centroid_hz": 343.9,
+          "rms": 0.16887,
+          "delta_rms_vs_flat": 0.14047
         }
       ]
     }
@@ -624,19 +624,22 @@
       "n_families": 3,
       "n_handoffs": 3,
       "pitched_interfamily_overlap": 0.007184,
-      "crest_factor": 2.839
+      "crest_factor": 2.839,
+      "acoustic_atlas": "flat_scaffold_off"
     },
     "direct_unwrapped_clash": {
       "n_families": 3,
       "n_handoffs": 3,
-      "pitched_interfamily_overlap": 0.005888,
-      "crest_factor": 4.191
+      "pitched_interfamily_overlap": 0.009086,
+      "crest_factor": 3.528,
+      "acoustic_atlas": "multi_filter_4stage_schroeder"
     },
     "percussion_wrap_hinge": {
       "n_families": 3,
       "n_handoffs": 3,
       "pitched_interfamily_overlap": 0.0,
-      "crest_factor": 3.864
+      "crest_factor": 3.417,
+      "acoustic_atlas": "multi_filter_4stage_schroeder"
     },
     "pitched_overlap_reduction_pct": 100.0
   },
@@ -722,7 +725,8 @@
       "n_families": 3,
       "n_handoffs": 3,
       "pitched_interfamily_overlap": 0.0,
-      "crest_factor": 3.858,
+      "crest_factor": 3.383,
+      "acoustic_atlas": "multi_filter_4stage_schroeder",
       "mode": "zero_chrome"
     }
   },
@@ -733,6 +737,6 @@
     "media/sound_deck_4family_no_wrap.wav",
     "media/sound_deck_4family_percussion_wrap.wav"
   ],
-  "elapsed_s": 0.89,
+  "elapsed_s": 1.31,
   "certifies_zero_unknowns": false
 }

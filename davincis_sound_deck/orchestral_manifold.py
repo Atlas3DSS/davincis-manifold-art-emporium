@@ -29,6 +29,12 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
+from .multi_filter_atlas import (
+    apply_body_resonator_bank,
+    apply_chamber_air_reflections,
+    shape_attack_band_noise,
+)
+
 SR = 44100
 
 
@@ -84,88 +90,94 @@ def synth_note_on_manifold(
     if diphthong_bolt == 0.0:
         return flat.astype(np.float32)
 
-    # 2) Thick Local Curve-Manifold Acoustic Diphthongs (by orchestral family)
+    # 2) Thick Local Curve-Manifold Acoustic Diphthongs + Non-Monolithic 4-Filter Acoustic Atlas
     inst = ev.instrument.lower()
     if ev.family == "woodwinds":
-        # Embouchure onset diphthong: breath chiff (stochastic) + slight upward pitch settle + vibrato bloom
-        vib_delay = np.clip((t - 0.12) / 0.20, 0.0, 1.0)
-        pitch_curve = ev.freq_hz * (1.0 - 0.014 * np.exp(-t / 0.022) + 0.008 * vib_delay * np.sin(2.0 * np.pi * 5.4 * t))
+        # Embouchure onset diphthong: bandpass-shaped breath chiff + gentle pitch settle + vibrato bloom
+        vib_delay = np.clip((t - 0.14) / 0.22, 0.0, 1.0)
+        pitch_curve = ev.freq_hz * (1.0 - 0.012 * np.exp(-t / 0.024) + 0.006 * vib_delay * np.sin(2.0 * np.pi * 5.2 * t))
         ph = 2.0 * np.pi * np.cumsum(pitch_curve) / SR
         if inst == "flute":
-            det = 1.0 * np.sin(ph) + 0.32 * np.sin(2 * ph + 0.2) + 0.09 * np.sin(3 * ph)
-            chiff = 0.24 * np.exp(-t / 0.035) * _band_noise(rng, n, smooth_k=5)
+            det = 1.0 * np.sin(ph) + 0.26 * np.sin(2 * ph + 0.2) + 0.07 * np.sin(3 * ph)
+            chiff = 0.22 * np.exp(-t / 0.032) * shape_attack_band_noise(rng.standard_normal(n), 2400.0, q=2.4)
         elif inst == "clarinet":
-            # Cylindrical closed-open bore -> odd harmonics dominant (Helmholtz / Fletcher & Rossing)
-            det = 1.0 * np.sin(ph) + 0.06 * np.sin(2 * ph) + 0.58 * np.sin(3 * ph) + 0.28 * np.sin(5 * ph) + 0.14 * np.sin(7 * ph)
-            chiff = 0.15 * np.exp(-t / 0.025) * _band_noise(rng, n, smooth_k=9)
+            det = 1.0 * np.sin(ph) + 0.05 * np.sin(2 * ph) + 0.52 * np.sin(3 * ph) + 0.22 * np.sin(5 * ph) + 0.09 * np.sin(7 * ph)
+            chiff = 0.12 * np.exp(-t / 0.022) * shape_attack_band_noise(rng.standard_normal(n), 1500.0, q=2.8)
         elif inst in ("oboe", "bassoon"):
-            # Conical double-reed formant cluster
             f_mult = 0.5 if inst == "bassoon" else 1.0
             ph2 = ph * f_mult
-            det = 0.55 * np.sin(ph2) + 0.90 * np.sin(2 * ph2) + 0.72 * np.sin(3 * ph2 + 0.4) + 0.45 * np.sin(4 * ph2) + 0.20 * np.sin(5 * ph2)
-            chiff = 0.14 * np.exp(-t / 0.020) * _band_noise(rng, n, smooth_k=7)
+            det = 0.55 * np.sin(ph2) + 0.85 * np.sin(2 * ph2) + 0.65 * np.sin(3 * ph2 + 0.4) + 0.35 * np.sin(4 * ph2) + 0.14 * np.sin(5 * ph2)
+            chiff = 0.11 * np.exp(-t / 0.018) * shape_attack_band_noise(rng.standard_normal(n), 1200.0 if inst == "oboe" else 620.0, q=2.6)
         else:
             det = np.sin(ph)
             chiff = np.zeros(n)
-        rich = env_flat * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.75 + chiff) * ev.velocity
+        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
+        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.78 + chiff) * ev.velocity
 
     elif ev.family == "brass":
-        # Risset (1969) nonlinear brightness flare + lip-buzz pitch scoop onset diphthong
-        swell = np.sin(np.minimum(t / max(ev.dur_s * 0.35, 0.06), 1.0) * (np.pi / 2.0))
-        lip_scoop = ev.freq_hz * (1.0 - 0.025 * np.exp(-t / 0.018) + 0.004 * np.sin(2.0 * np.pi * 4.6 * t))
+        # Risset (1969) nonlinear brightness flare + lip-buzz scoop + resonant brass bell filter
+        swell = np.sin(np.minimum(t / max(ev.dur_s * 0.38, 0.07), 1.0) * (np.pi / 2.0))
+        lip_scoop = ev.freq_hz * (1.0 - 0.022 * np.exp(-t / 0.020) + 0.0035 * np.sin(2.0 * np.pi * 4.5 * t))
         ph = 2.0 * np.pi * np.cumsum(lip_scoop) / SR
         n_harm = 7 if inst == "trumpet" else (5 if inst == "horn" else 6)
         det = np.zeros(n, dtype=np.float64)
         for k in range(1, n_harm + 1):
-            # Higher harmonics bloom LATER with velocity * swell (Risset dynamic brass curve!)
-            hk_env = (swell ** (0.45 * k)) * (ev.velocity ** (0.25 * (k - 1)))
-            det += (hk_env / (k ** 0.75)) * np.sin(k * ph + 0.1 * k)
-        buzz = 0.12 * np.exp(-t / 0.022) * _band_noise(rng, n, smooth_k=11)
-        rich = env_flat * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.80 + buzz) * ev.velocity
+            hk_env = (swell ** (0.48 * k)) * (ev.velocity ** (0.28 * (k - 1)))
+            det += (hk_env / (k ** 0.85)) * np.sin(k * ph + 0.1 * k)
+        buzz = 0.10 * np.exp(-t / 0.020) * shape_attack_band_noise(rng.standard_normal(n), 1300.0 if inst == "trumpet" else 650.0, q=2.5)
+        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
+        rich = env_flat * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.82 + buzz) * ev.velocity
 
     elif ev.family == "strings":
-        # Helmholtz stick-slip bow-rosin onset diphthong + continuous vibrato curve + wood-body bloom
-        bow_bite = np.exp(-t / 0.045) * _band_noise(rng, n, smooth_k=9) * 0.20
-        vib_env = np.clip((t - 0.09) / 0.18, 0.0, 1.0)
-        f_bow = ev.freq_hz * (1.0 + 0.011 * vib_env * np.sin(2.0 * np.pi * 5.8 * t))
+        # Helmholtz stick-slip bow-rosin onset + real wooden violin/cello body resonator bank (A0, B1, Bridge Hill)
+        bow_bite = np.exp(-t / 0.042) * shape_attack_band_noise(rng.standard_normal(n), 2100.0 if inst == "violin" else 900.0, q=2.2) * 0.16
+        vib_env = np.clip((t - 0.11) / 0.20, 0.0, 1.0)
+        f_bow = ev.freq_hz * (1.0 + 0.0085 * vib_env * np.sin(2.0 * np.pi * 5.6 * t))
         ph = 2.0 * np.pi * np.cumsum(f_bow) / SR
-        # Sawtooth-like Helmholtz string spectrum shaped by violin/cello body resonance
         det = np.zeros(n, dtype=np.float64)
         for k in range(1, 9):
-            body_gain = 1.35 if (inst == "cello" and k in (2, 3)) else (1.30 if (inst == "violin" and k in (3, 4)) else 1.0)
-            det += (body_gain / k) * np.sin(k * ph)
-        rich = env_flat * (det / max(float(np.max(np.abs(det))), 1e-6) * 0.78 + bow_bite) * ev.velocity
+            det += (1.0 / (k ** 1.05)) * np.sin(k * ph)
+        body = apply_body_resonator_bank(det, inst, velocity=ev.velocity)
+        # Soft bow attack curve (50ms smooth bow catch instead of sharp digital click)
+        bow_env = env_flat.copy()
+        b_atk = min(int(0.055 * SR), n // 3)
+        if b_atk > 0:
+            bow_env[:b_atk] = np.sin(np.linspace(0.0, np.pi / 2.0, b_atk))
+        rich = bow_env * (body / max(float(np.max(np.abs(body))), 1e-6) * 0.80 + bow_bite) * ev.velocity
 
     elif ev.family == "percussion":
-        # Perry Cook PhISM multi-DOF modal synthesis (circular membrane Bessel modes / bar modes / shimmer veil)
+        # Perry Cook PhISM multi-DOF modal synthesis + acoustic kettle/bar/wire body resonators
         if inst == "timpani":
-            # Circular membrane tension glide + Bessel overtone ratios (1.0, 1.594, 2.136, 2.296)
             f_glide = ev.freq_hz * (1.14 - 0.14 * np.exp(-t / 0.045))
             ph = 2.0 * np.pi * np.cumsum(f_glide) / SR
             atk_s = np.sin(np.minimum(t / 0.018, 1.0) * (np.pi / 2.0))
             det = (
-                1.00 * np.exp(-t / 0.22) * np.sin(ph)
-                + 0.48 * np.exp(-t / 0.14) * np.sin(1.594 * ph)
-                + 0.25 * np.exp(-t / 0.09) * np.sin(2.136 * ph)
-                + 0.15 * np.exp(-t / 0.06) * np.sin(2.296 * ph)
+                1.00 * np.exp(-t / 0.24) * np.sin(ph)
+                + 0.45 * np.exp(-t / 0.15) * np.sin(1.594 * ph)
+                + 0.22 * np.exp(-t / 0.09) * np.sin(2.136 * ph)
+                + 0.12 * np.exp(-t / 0.06) * np.sin(2.296 * ph)
             )
-            rich = atk_s * det * 0.85 * ev.velocity
+            body = apply_body_resonator_bank(atk_s * det, "timpani", velocity=ev.velocity)
+            rich = body * 0.85 * ev.velocity
         elif inst == "cymbal":
-            # Inharmonic metallic modal cluster + broadband shimmer veil (low crest glare!)
             atk_s = np.sin(np.minimum(t / 0.040, 1.0) * (np.pi / 2.0))
-            sh = _band_noise(rng, n, smooth_k=3) * np.exp(-t / 0.28) * 0.55
-            modes = sum(0.18 * np.exp(-t / (0.20 + 0.04 * i)) * np.sin(2.0 * np.pi * (ev.freq_hz * r) * t)
+            sh = shape_attack_band_noise(rng.standard_normal(n), 4600.0, q=1.2) * np.exp(-t / 0.30) * 0.50
+            modes = sum(0.16 * np.exp(-t / (0.22 + 0.04 * i)) * np.sin(2.0 * np.pi * (ev.freq_hz * r) * t)
                         for i, r in enumerate((1.0, 1.47, 2.09, 2.86, 3.71, 4.93)))
-            rich = atk_s * (sh + modes) * 0.75 * ev.velocity
+            body = apply_body_resonator_bank(atk_s * (sh + modes), "cymbal", velocity=ev.velocity)
+            rich = body * 0.72 * ev.velocity
         elif inst == "snare":
             atk_s = np.sin(np.minimum(t / 0.008, 1.0) * (np.pi / 2.0))
-            shell = 0.55 * np.exp(-t / 0.055) * np.sin(2.0 * np.pi * ev.freq_hz * t)
-            wires = 0.60 * np.exp(-t / 0.085) * _band_noise(rng, n, smooth_k=3)
-            rich = atk_s * (shell + wires) * 0.80 * ev.velocity
-        else:  # marimba wooden bar modes (1.0, 4.0, 10.0)
+            shell = 0.50 * np.exp(-t / 0.055) * np.sin(2.0 * np.pi * ev.freq_hz * t)
+            wires = 0.55 * np.exp(-t / 0.085) * shape_attack_band_noise(rng.standard_normal(n), 2800.0, q=1.5)
+            body = apply_body_resonator_bank(atk_s * (shell + wires), "snare", velocity=ev.velocity)
+            rich = body * 0.78 * ev.velocity
+        else:
             atk_s = np.sin(np.minimum(t / 0.005, 1.0) * (np.pi / 2.0))
             ph = 2.0 * np.pi * ev.freq_hz * t
-            rich = atk_s * (np.exp(-t / 0.18) * np.sin(ph) + 0.22 * np.exp(-t / 0.04) * np.sin(4.0 * ph)) * 0.85 * ev.velocity
+            det = atk_s * (np.exp(-t / 0.20) * np.sin(ph) + 0.20 * np.exp(-t / 0.045) * np.sin(4.0 * ph))
+            body = apply_body_resonator_bank(det, "marimba", velocity=ev.velocity)
+            rich = body * 0.85 * ev.velocity
     else:
         raise ValueError(f"Unknown family: {ev.family}")
 
@@ -238,6 +250,10 @@ def render_orchestral_passage_with_percussion_wrap(
         for j in range(i + 1, len(fams)):
             overlap += float(np.mean(fam_envs[fams[i]] * fam_envs[fams[j]]))
 
+    # Apply subtle wooden-chamber early reflections strictly when diphthong_bolt > 0 (Toggle-OFF = 0.0!)
+    if diphthong_bolt > 0.0:
+        mix = apply_chamber_air_reflections(mix, wet=0.22 * float(diphthong_bolt)).astype(np.float64)
+
     peak = max(float(np.max(np.abs(mix))), 1e-6)
     rms = float(np.sqrt(np.mean(mix * mix)))
     return mix.astype(np.float32), {
@@ -245,4 +261,5 @@ def render_orchestral_passage_with_percussion_wrap(
         "n_handoffs": len(handoffs),
         "pitched_interfamily_overlap": round(overlap, 6),
         "crest_factor": round(peak / max(rms, 1e-6), 3),
+        "acoustic_atlas": "multi_filter_4stage_schroeder" if diphthong_bolt > 0.0 else "flat_scaffold_off",
     }
