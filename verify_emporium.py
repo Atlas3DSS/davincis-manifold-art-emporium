@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import threading
 import urllib.request
@@ -61,8 +62,8 @@ def verify_hygiene() -> None:
             for tok in ("walk the dogs", "4 dogs", "dog-1", "dog-2", "dog-3", "dog-4", "monkeyism"):
                 if tok in low:
                     raise AssertionError(f"Forbidden token '{tok}' in {p}")
-            if "/home/orwel" in txt:
-                raise AssertionError(f"Home path leak in {p}")
+            if re.search(r"/home/[A-Za-z0-9._-]+/", txt):
+                raise AssertionError(f"Absolute home path leak in {p}")
 
 
 def verify_bolts() -> int:
