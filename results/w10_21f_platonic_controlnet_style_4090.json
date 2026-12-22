@@ -1,0 +1,90 @@
+{
+  "schema": "w10_21f_platonic_controlnet_style/v2",
+  "created_utc": "2026-12-22T17:02:00Z",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "styles": {
+    "impasto_palette_knife": {
+      "key_6gon_xz_kb": 24.35,
+      "key_xz_sha256": "501017a42fb5b6130dc747187f57d5d9178bae4eacd9a2b54abc76844f8e66c1",
+      "train_s": 6.45,
+      "infer_ms_per_512": 23.09,
+      "toggle_off_max_abs_diff": 0.0,
+      "post_gamut_ll_mean_l1": 0.7782,
+      "unseen_hf_l1_vs_oracle": 0.8362
+    },
+    "ukiyo_woodblock_ink": {
+      "key_6gon_xz_kb": 23.54,
+      "key_xz_sha256": "7dd4cdbe7de7645144e53e51caf1798aa8c82128cdcd4ba5d2e7418c6761de7c",
+      "train_s": 5.24,
+      "infer_ms_per_512": 17.35,
+      "toggle_off_max_abs_diff": 0.0,
+      "post_gamut_ll_mean_l1": 0.4043,
+      "unseen_hf_l1_vs_oracle": 1.2023
+    },
+    "pointillist_4mat_optical": {
+      "key_6gon_xz_kb": 25.64,
+      "key_xz_sha256": "645482f4e191f97398f49f5e38e01e8b7168d4fe9a552b3c01502dd124d1b480",
+      "train_s": 5.01,
+      "infer_ms_per_512": 17.34,
+      "toggle_off_max_abs_diff": 0.0,
+      "post_gamut_ll_mean_l1": 0.6688,
+      "unseen_hf_l1_vs_oracle": 1.0013
+    },
+    "charcoal_chiaroscuro": {
+      "key_6gon_xz_kb": 26.16,
+      "key_xz_sha256": "3bb65aebc2c63940f15ec5dc408a6231e67d8039a38e82fd29e822b83fdf6083",
+      "train_s": 5.33,
+      "infer_ms_per_512": 17.74,
+      "toggle_off_max_abs_diff": 0.0,
+      "post_gamut_ll_mean_l1": 0.3043,
+      "unseen_hf_l1_vs_oracle": 1.0507
+    }
+  },
+  "curve_ll_vs_flat_ll_ablation": {
+    "impasto_palette_knife": {
+      "flat_ll_3ch_hf_l1": 1.9918,
+      "curve_ll_15ch_hf_l1": 0.8362,
+      "curve_ll_improvement_pct": 58.02
+    },
+    "charcoal_chiaroscuro": {
+      "flat_ll_3ch_hf_l1": 1.9937,
+      "curve_ll_15ch_hf_l1": 1.0507,
+      "curve_ll_improvement_pct": 47.3
+    }
+  },
+  "cross_style_4x4_hf_l1": {
+    "impasto_palette_knife": {
+      "impasto_palette_knife": 0.8362,
+      "ukiyo_woodblock_ink": 3.02,
+      "pointillist_4mat_optical": 8.5027,
+      "charcoal_chiaroscuro": 2.8177
+    },
+    "ukiyo_woodblock_ink": {
+      "impasto_palette_knife": 2.8554,
+      "ukiyo_woodblock_ink": 1.2023,
+      "pointillist_4mat_optical": 7.6586,
+      "charcoal_chiaroscuro": 2.9067
+    },
+    "pointillist_4mat_optical": {
+      "impasto_palette_knife": 8.446,
+      "ukiyo_woodblock_ink": 7.6187,
+      "pointillist_4mat_optical": 1.0013,
+      "charcoal_chiaroscuro": 8.4767
+    },
+    "charcoal_chiaroscuro": {
+      "impasto_palette_knife": 2.7234,
+      "ukiyo_woodblock_ink": 2.8102,
+      "pointillist_4mat_optical": 8.4567,
+      "charcoal_chiaroscuro": 1.0507
+    }
+  },
+  "cross_style_diag_wins": "4/4",
+  "palette_knife_hinge_vs_soft_blend": {
+    "hinge_seam_hf_std": 5.457,
+    "soft_blend_seam_hf_std": 5.116,
+    "hinge_preserves_more_seam_energy": true
+  },
+  "visual_qa_png": "media/w10_21f_platonic_controlnet_style_qa.png",
+  "elapsed_s": 36.28,
+  "certifies_zero_unknowns": false
+}

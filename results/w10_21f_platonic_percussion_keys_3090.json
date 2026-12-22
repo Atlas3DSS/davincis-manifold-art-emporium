@@ -1,0 +1,42 @@
+{
+  "schema": "w10_21f_platonic_percussion_keys/v1",
+  "created_utc": "2026-12-22T16:56:47Z",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "sample_rate_hz": 44100,
+  "n_unseen_symphonic_transitions": 12,
+  "key_6gon_xz_kb": 17.32,
+  "key_xz_sha256": "49fd937178eacb20096543ae44c51f9a195067579d82dcc9648bb0cc9b75e95d",
+  "train_s": 3.03,
+  "infer_ms_per_3s_transition": 23.63,
+  "toggle_off_max_abs_diff": 0.0,
+  "arms_12_unseen_mean": {
+    "direct_crossfade": {
+      "pitched_harmonic_overlap": 0.022222,
+      "handoff_crest_factor_glare": 2.3875,
+      "broadband_transient_flux": 0.047197
+    },
+    "flat_1bit_x_score": {
+      "pitched_harmonic_overlap": 0.022222,
+      "handoff_crest_factor_glare": 8.257167,
+      "broadband_transient_flux": 0.050301
+    },
+    "oracle_physical_wrap": {
+      "pitched_harmonic_overlap": 0.0,
+      "handoff_crest_factor_glare": 3.253583,
+      "broadband_transient_flux": 0.035705
+    },
+    "platonic_6gon_percussion_key": {
+      "pitched_harmonic_overlap": 0.001016,
+      "handoff_crest_factor_glare": 3.189917,
+      "broadband_transient_flux": 0.036367
+    }
+  },
+  "summary_wins": {
+    "pitched_harmonic_overlap_reduction_pct": 95.43,
+    "crest_factor_glare_reduction_vs_1bit_x_pct": 61.37,
+    "honest_s0_broadband_flux_ratio_vs_direct": 0.771
+  },
+  "visual_qa_png": "media/w10_21f_platonic_percussion_qa.png",
+  "elapsed_s": 5.55,
+  "certifies_zero_unknowns": false
+}
