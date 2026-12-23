@@ -16,10 +16,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 3.944,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 4.422,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.36002
+      "flat_off_delta_rms": 0.42006
     },
     "brass_fanfare": {
       "wav_living": "media/etudes/etude_02_brass_fanfare_living.wav",
@@ -34,10 +34,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.089,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 5.743,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.34679
+      "flat_off_delta_rms": 0.43128
     },
     "strings_nocturne": {
       "wav_living": "media/etudes/etude_03_strings_nocturne_living.wav",
@@ -52,10 +52,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 5.148,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 5.165,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.45935
+      "flat_off_delta_rms": 0.50532
     },
     "percussion_clockwork": {
       "wav_living": "media/etudes/etude_04_percussion_clockwork_living.wav",
@@ -70,10 +70,10 @@
         "n_families": 0,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 5.965,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 7.031,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.3254
+      "flat_off_delta_rms": 0.31438
     },
     "full_overture": {
       "wav_living": "media/etudes/etude_05_full_overture_living.wav",
@@ -88,10 +88,10 @@
         "n_families": 3,
         "n_handoffs": 3,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.302,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 5.171,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.41726,
+      "flat_off_delta_rms": 0.4493,
       "wav_flat_score_off": "media/etudes/etude_05_full_overture_flat_score_off.wav",
       "flat_score_meta": {
         "etude_id": "full_overture",
@@ -121,10 +121,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 7.348,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 5.798,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.26108
+      "flat_off_delta_rms": 0.33382
     },
     "reeds_and_low_brass": {
       "wav_living": "media/etudes/etude_07_reeds_and_low_brass_living.wav",
@@ -138,11 +138,11 @@
         "wrap_percussion_hinges": false,
         "n_families": 2,
         "n_handoffs": 9,
-        "pitched_interfamily_overlap": 0.060999,
-        "crest_factor": 4.016,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "pitched_interfamily_overlap": 0.033871,
+        "crest_factor": 4.941,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.35876
+      "flat_off_delta_rms": 0.44464
     },
     "world_and_extended_physics": {
       "wav_living": "media/etudes/etude_08_world_and_extended_physics_living.wav",
@@ -157,10 +157,10 @@
         "n_families": 1,
         "n_handoffs": 0,
         "pitched_interfamily_overlap": 0.0,
-        "crest_factor": 4.901,
-        "acoustic_atlas": "phd_21instrument_5family_schroeder"
+        "crest_factor": 5.623,
+        "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2"
       },
-      "flat_off_delta_rms": 0.3851
+      "flat_off_delta_rms": 0.40084
     }
   },
   "n_solo_instruments": 30,
