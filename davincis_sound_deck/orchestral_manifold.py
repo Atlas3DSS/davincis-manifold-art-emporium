@@ -34,7 +34,9 @@ relative to the flat printed-score scaffold!
 from __future__ import annotations
 
 import math
+import wave
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
@@ -629,3 +631,16 @@ def render_orchestral_passage_with_percussion_wrap(
         "crest_factor": round(peak / max(rms, 1e-6), 3),
         "acoustic_atlas": "phd_30instrument_6family_causal_modal_hadamard_fdn_v2" if diphthong_bolt > 0.0 else "flat_scaffold_off",
     }
+
+
+def write_wav_mono_pcm16(path: Path, samples: np.ndarray, sr: int = SR, headroom: float = 0.90) -> None:
+    """Write normalized mono 16-bit PCM WAV using pure stdlib wave + NumPy."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    peak = max(float(np.max(np.abs(samples))), 1e-6)
+    scaled = np.clip(samples / max(peak, 1.0) * headroom, -1.0, 1.0)
+    pcm = np.round(scaled * 32767.0).astype(np.int16)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm.tobytes())

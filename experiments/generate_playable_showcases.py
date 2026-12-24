@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import sys
-import wave
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -23,7 +22,13 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from davincis_sound_deck.etudes import ETUDES, hz, render_etude
-from davincis_sound_deck.orchestral_manifold import SR, NoteEvent, render_orchestral_passage_with_percussion_wrap, synth_note_on_manifold
+from davincis_sound_deck.orchestral_manifold import (
+    SR,
+    NoteEvent,
+    render_orchestral_passage_with_percussion_wrap,
+    synth_note_on_manifold,
+    write_wav_mono_pcm16,
+)
 from davincis_sound_deck.phd_instrument_atlas import PHD_INSTRUMENT_ATLAS
 from davincis_visual_deck.canvas_scenes import make_painter_scene
 from davincis_visual_deck.multi_lens_atlas import apply_multi_lens_medium, render_lens_decomposition_map
@@ -34,18 +39,6 @@ from experiments.run_knee_sweep_and_sound_deck_audit import stft_mag_image
 def _font(name: str, sz: int):
     p = Path("/usr/share/fonts/truetype/dejavu") / name
     return ImageFont.truetype(str(p), sz) if p.exists() else ImageFont.load_default()
-
-
-def write_wav(path: Path, samples: np.ndarray, sr: int = SR) -> None:
-    peak = max(float(np.max(np.abs(samples))), 1e-6)
-    scaled = np.clip(samples / max(peak, 1.0) * 0.92, -1.0, 1.0)
-    pcm = np.round(scaled * 32767.0).astype(np.int16)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(pcm.tobytes())
 
 
 def build_visual_showcase(out_png: Path) -> None:
@@ -165,7 +158,7 @@ def build_sound_etudes_showcase(etude_dir: Path, out_png: Path) -> Dict[str, obj
         wav_on, meta_on = render_etude(eid, diphthong_bolt=1.0)
         wav_off, meta_off = render_etude(eid, diphthong_bolt=0.0)
         fn_on = f"etude_0{idx}_{eid}_living.wav"
-        write_wav(etude_dir / fn_on, wav_on)
+        write_wav_mono_pcm16(etude_dir / fn_on, wav_on, headroom=0.92)
         row_info = {
             "wav_living": f"media/etudes/{fn_on}",
             "living_meta": meta_on,
@@ -173,7 +166,7 @@ def build_sound_etudes_showcase(etude_dir: Path, out_png: Path) -> Dict[str, obj
         }
         if eid == "full_overture":
             fn_off = f"etude_0{idx}_{eid}_flat_score_off.wav"
-            write_wav(etude_dir / fn_off, wav_off)
+            write_wav_mono_pcm16(etude_dir / fn_off, wav_off, headroom=0.92)
             row_info["wav_flat_score_off"] = f"media/etudes/{fn_off}"
             row_info["flat_score_meta"] = meta_off
         rows_meta[eid] = row_info
@@ -261,7 +254,7 @@ def build_30_instrument_solo_gallery(inst_dir: Path) -> Dict[str, object]:
         evs = [NoteEvent(spec.family, inst_name, hz(p), t0, dur, vel) for p, t0, dur, vel in seq]
         wav, _ = render_orchestral_passage_with_percussion_wrap(evs, wrap_percussion_hinges=False, diphthong_bolt=1.0)
         fn = f"{spec.family}_{inst_name}.wav"
-        write_wav(inst_dir / fn, wav)
+        write_wav_mono_pcm16(inst_dir / fn, wav, headroom=0.92)
         # Measure single-note spectral fingerprint at representative frequency
         f_ref = hz(seq[0][0])
         y = synth_note_on_manifold(NoteEvent(spec.family, inst_name, f_ref, 0.0, 0.80, 0.84), diphthong_bolt=1.0).astype(np.float64)

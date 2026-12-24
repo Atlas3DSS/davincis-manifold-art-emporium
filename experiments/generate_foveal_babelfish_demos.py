@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import os
 import sys
-import wave
 from pathlib import Path
 
 import numpy as np
@@ -23,19 +22,7 @@ from davincis_sound_deck.babel_fish_deck import (
     render_babel_fish_utterance,
 )
 from davincis_sound_deck.foveal_fusion_gauge import gauge_instrument_pair
-from davincis_sound_deck.orchestral_manifold import SR
-
-
-def write_wav(path: Path, sig: np.ndarray) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    peak = max(float(np.max(np.abs(sig))), 1e-6)
-    scaled = np.clip(sig / max(peak, 1.0) * 0.90, -1.0, 1.0)
-    pcm = np.round(scaled * 32767.0).astype(np.int16)
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(pcm.tobytes())
+from davincis_sound_deck.orchestral_manifold import SR, write_wav_mono_pcm16 as write_wav
 
 
 def load_font(sz: int, bold: bool = False):
