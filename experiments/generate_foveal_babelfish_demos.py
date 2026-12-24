@@ -186,6 +186,7 @@ def main() -> None:
     img.save(out_png, "PNG")
     # Also save structured summary JSON
     summary = {
+        "certifies_zero_unknowns": False,
         "foveal_gauge_pairs": {lbl.replace("\n", " "): m for lbl, m in gauge_rows},
         "babelfish_cross_lingual_f0_corr": corrs,
         "audiobook_dialogue_audit": sep,

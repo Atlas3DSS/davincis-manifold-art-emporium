@@ -84,24 +84,38 @@ Nothing mathematical was removed to make the shop playable. Every recipe and ét
 
 ### C. Verified Live-GPU `6-gon` Bolts (`presets_and_bolts/`, `128 KB` Total)
 
-#### Platonic ControlNet Curve-Style Keys (`W10-21F-VIS v2`, RTX 4090, `36.28 s`, `diag = 4/4`)
+#### Platonic ControlNet Curve-Style Keys (`W10-21F-VIS v2`, RTX 4090 `24 GiB` VRAM, `36.28 s` total / `5.01–6.45 s` train per style, `diag = 4/4`)
 
-| Shipped Bolt (`presets_and_bolts/`) | Size | Infer (`512x512`) | `Toggle-OFF` | Unseen Kodak HF L1 | Curve-LL+Phase 15ch vs Flat-LL 3ch |
-|---|---:|---:|---:|---:|---:|
-| `platonic_style_impasto_palette_knife_6gon.key.xz` | **`24.35 KB`** | `23.09 ms` | `0.0` | `0.8362` | **`+58.02%` lower error** (`1.9918 -> 0.8362`) |
-| `platonic_style_ukiyo_woodblock_ink_6gon.key.xz` | **`23.54 KB`** | `17.35 ms` | `0.0` | `1.2023` | `diag 4/4` win |
-| `platonic_style_pointillist_4mat_optical_6gon.key.xz` | **`25.64 KB`** | `17.34 ms` | `0.0` | `1.0013` | `diag 4/4` win |
-| `platonic_style_charcoal_chiaroscuro_6gon.key.xz` | **`26.16 KB`** | `17.74 ms` | `0.0` | `1.0507` | **`+47.30%` lower error** (`1.9937 -> 1.0507`) |
+*Hardware & precision provenance ([`results/w10_21f_platonic_controlnet_style_4090.json`](results/w10_21f_platonic_controlnet_style_4090.json)):* `NVIDIA GeForce RTX 4090` (`24 GiB` VRAM); per-style training wall time `6.45 s` (impasto), `5.24 s` (ukiyo), `5.01 s` (pointillist), `5.33 s` (charcoal); total sweep `36.28 s`. Compressed model footprint is `23.54–26.16 KB` (`6-gon 3.0-bpw`). Peak runtime VRAM, host RAM, and training floating-point dtype were not logged inside the archived JSON artifact (`[00]`).
+*PVF kill criteria & baselines:* Claim is killed if `Toggle-OFF > 0.0`, cross-style diagonal win rate `< 4/4`, `15ch` Curve-LL+Phase fails to beat the `3ch` Flat-LL ablation on unseen Kodak HF L1, or native-`1x` residual lattice gate fails (`z_4fold >= 20.0`). Measured baselines are internal (`3ch` Flat-LL, soft crossfade vs palette-knife hinge); matched-hardware head-to-head runs against external neural style-transfer / ControlNet SDXL/Flux adapters (`~100 MB–2.5 GB`) are not yet measured in this repository (`[00]`).
+
+| Shipped Bolt (`presets_and_bolts/`) | Size | Train (`s`) | Infer (`512x512`) | `Toggle-OFF` | Unseen Kodak HF L1 | Curve-LL+Phase 15ch vs Flat-LL 3ch |
+|---|---:|---:|---:|---:|---:|---:|
+| `platonic_style_impasto_palette_knife_6gon.key.xz` | **`24.35 KB`** | `6.45 s` | `23.09 ms` | `0.0` | `0.8362` | **`+58.02%` lower error** (`1.9918 -> 0.8362`) |
+| `platonic_style_ukiyo_woodblock_ink_6gon.key.xz` | **`23.54 KB`** | `5.24 s` | `17.35 ms` | `0.0` | `1.2023` | `diag 4/4` win |
+| `platonic_style_pointillist_4mat_optical_6gon.key.xz` | **`25.64 KB`** | `5.01 s` | `17.34 ms` | `0.0` | `1.0013` | `diag 4/4` win |
+| `platonic_style_charcoal_chiaroscuro_6gon.key.xz` | **`26.16 KB`** | `5.33 s` | `17.74 ms` | `0.0` | `1.0507` | **`+47.30%` lower error** (`1.9937 -> 1.0507`) |
 
 ![W10-21F-VIS v2 Curve-Style Keys & Palette-Knife Split QA](media/w10_21f_platonic_controlnet_style_qa.png)
 
-#### Symphonic Percussion-Wrap Key (`W10-21F-AUD`, 44.1 kHz, 12 Unseen Transitions)
+#### Symphonic Percussion-Wrap Key (`W10-21F-AUD`, NVIDIA RTX PRO 6000 Blackwell `97,887 MiB` VRAM, `3.03 s` train / `5.55 s` total, `44.1 kHz`, 12 Unseen Transitions)
 
-| Shipped Bolt (`presets_and_bolts/`) | Size | Infer (`3 s`) | `Toggle-OFF` | Pitched Overlap | Crest Glare vs 1-Bit `"x"` | Broadband Flux vs Crossfade |
-|---|---:|---:|---:|---:|---:|---:|
-| `platonic_percussion_wrap_6gon.key.xz` | **`17.32 KB`** | `23.63 ms` | `0.0` | **`-95.43%`** (`0.02222 -> 0.00102`) | **`-61.37%`** (`8.26 -> 3.19`) | **`0.771x`** (`0.0364` vs `0.0472`) |
+*Hardware & provenance note ([`results/w10_21f_platonic_percussion_keys_blackwell_pro6000.json`](results/w10_21f_platonic_percussion_keys_blackwell_pro6000.json)):* Executed on `NVIDIA RTX PRO 6000 Blackwell Workstation Edition` (`97,887 MiB` VRAM; host `AMD Ryzen 9 5900XT 16-Core`, `62 GiB` RAM, Ubuntu 24.04 Linux `6.8.0-149-generic`), `train_s = 3.03 s`, `elapsed_s = 5.55 s`, inference `23.63 ms` per `3 s` `44.1 kHz` transition, compressed Bolt size `17.32 KB`. Peak runtime VRAM and tensor precision were not separately logged in the archived JSON (`[00]`). This frozen evidence file was originally committed under the mislabeled filename `w10_21f_platonic_percussion_keys_3090.json` and renamed without altering a single byte (`SHA-256 = 7cae421c1a3327b980a871a97166fb797db696fd6f74497056fd861f577ee45c`) to match its recorded Blackwell GPU.
+*PVF kill criteria & baselines:* Claim is killed if `Toggle-OFF > 0.0`, pitched harmonic overlap fails to drop below direct crossfade (`0.02222`), or handoff crest glare exceeds the 1-bit `"x"` score baseline (`8.26`). Measured baselines are direct crossfade, flat 1-bit `"x"` tick, and oracle physical wrap (`0.0` overlap); matched-hardware external neural audio synthesis / diffusion codec baselines remain unmeasured in this repository (`[00]`).
+
+| Shipped Bolt (`presets_and_bolts/`) | Size | Train (`s`) | Infer (`3 s`) | `Toggle-OFF` | Pitched Overlap | Crest Glare vs 1-Bit `"x"` | Broadband Flux vs Crossfade |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `platonic_percussion_wrap_6gon.key.xz` | **`17.32 KB`** | `3.03 s` | `23.63 ms` | `0.0` | **`-95.43%`** (`0.02222 -> 0.00102`) | **`-61.37%`** (`8.26 -> 3.19`) | **`0.771x`** (`0.0364` vs `0.0472`) |
 
 ![W10-21F-AUD Symphonic Percussion-Wrap Spectrogram QA](media/w10_21f_platonic_percussion_qa.png)
+
+### D. Limitations, Failure Walls & Scope Boundaries
+
+- **Synthetic / Procedural Local Chart:** All 4 painter scenes (`davincis_visual_deck/canvas_scenes.py`) and 30 instrument / 8 étude waveforms (`davincis_sound_deck/`) are deterministic procedural and physical-modeling syntheses (Serra SMS, Cook PhISM, Kubelka–Munk) with zero scraped artist or studio audio datasets; results do not claim perceptual parity with human acoustic recordings or licensed studio sample libraries (`[00]`).
+- **Bounded Post-Gamut LL Drift:** Pre-downcast `ker(LL)` edits preserve coarse `LL` exactly, whereas final 8-bit sRGB gamut clamping (`[0, 255]`) introduces bounded coarse `LL` L1 drift (`0.3043–0.7782` across the 4 styles in `results/w10_21f_platonic_controlnet_style_4090.json`).
+- **Dissonant Clash & Consent Hard Walls:** Critical-band dissonant pairs (e.g., Trumpet A4 vs Oboe Bb4 minor-2nd, `critical_band_roughness_nogood = 0.307`) cannot be cleanly blended by linear crossfade and require a percussion wrap or abstain; unconsented voice profiles are rejected fail-closed (`PermissionError`).
+- **Unlogged Archived GPU Telemetry & Unmeasured External Neural Baselines:** Peak VRAM/RAM and training dtype were not persisted inside the archived `W10-21F` GPU JSON logs, and matched-hardware comparisons against external neural style-transfer / neural audio-synthesis engines are not yet run (`[00]`).
+- **Epistemic Tag:** `certifies_zero_unknowns: false`.
 
 ---
 

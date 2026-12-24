@@ -1,4 +1,5 @@
 {
+  "certifies_zero_unknowns": false,
   "foveal_gauge_pairs": {
     "Violin x Viola (A4 Unison)": {
       "goal": "fuse",
